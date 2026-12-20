@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "id": "OPENAI-GPT-LIVE-1-2-20261218",
+      "title": "OpenAI, 실시간 양방향 영상 지원하는 GPT-Live-1.2 공개",
+      "date": "2026-12-18",
+      "lab": "OpenAI",
+      "source_type": "공식",
+      "topic": "멀티모달",
+      "summary": "OpenAI가 ChatGPT와 OpenAI API에 실시간 양방향(full-duplex) 영상 기능을 제공하는 GPT-Live-1.2를 공개했습니다. 이 모델은 사용자가 공유하는 화면과 영상을 실시간으로 인식하는 동시에 음성을 듣고 즉각적으로 응답할 수 있습니다. 이를 통해 텍스트와 음성을 넘어 시각 정보를 결합한 연속적인 실시간 상호작용 환경을 지원합니다.",
+      "takeaway": "실시간 양방향 멀티모달 기능이 API로 확장되면서 에이전트와 협업 도구의 사용자 경험이 한층 고도화될 전망입니다.",
+      "source_name": "OpenAI Blog",
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "is_followup": false
+    },
+    {
       "id": "META-AI-DATA-CENTER-BAAJA-2026-12-18",
       "title": "메타 초대형 AI 데이터센터 전력망 증설, 미 의회 신규 인허가 법안 시험대 올라",
       "date": "2026-12-18",
@@ -13,6 +26,58 @@
       "is_followup": false,
       "source_type": "뉴스",
       "original_title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test"
+    },
+    {
+      "id": "GOOGLE-GEMINI-HELIUM-20261218",
+      "title": "구글, 코딩 비용 최대 30% 절감하는 Gemini Helium 모델 출시",
+      "date": "2026-12-18",
+      "lab": "Google DeepMind",
+      "source_type": "뉴스",
+      "topic": "모델 출시",
+      "summary": "구글이 소프트웨어 개발 및 코딩 작업의 효율을 높인 새로운 AI 모델 Gemini Helium을 출시했습니다. 구글 측에 따르면 Gemini Helium은 일부 코딩 작업에 소요되는 비용을 최대 30%까지 절감할 수 있습니다. 이는 고성능 코딩 지원 수요가 늘어나는 가운데 연산 비용 최적화를 강조한 신규 모델 행보입니다.",
+      "takeaway": "프론티어 AI 경쟁이 단순 성능 우위를 넘어 코딩 등 실무 영역의 비용 효율성 최적화로 빠르게 이동하고 있습니다.",
+      "source_name": "CNBC Tech",
+      "source_url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html",
+      "is_followup": false
+    },
+    {
+      "id": "AMAZON-BEDROCK-GLM-5-4-20261218",
+      "title": "Amazon Bedrock, Z.ai 최신 플래그십 모델 GLM 5.4 지원",
+      "date": "2026-12-18",
+      "lab": "Amazon",
+      "source_type": "공식",
+      "topic": "인프라",
+      "summary": "아마존 웹 서비스(AWS)는 자사 매니지드 AI 플랫폼인 Amazon Bedrock에서 Z.ai의 최신 플래그십 모델 GLM 5.4를 사용할 수 있다고 발표했습니다. 개발자는 Amazon Bedrock 콘솔에서 모델을 직접 테스트하거나 파이썬 기반 API로 호출할 수 있습니다. 또한 AI 기반 코딩 도구인 OpenCode와 연동해 코드 작성 및 개발 워크플로에 활용할 수 있는 방법을 함께 안내했습니다.",
+      "takeaway": "주요 클라우드 플랫폼이 다양한 외부 프론티어 모델을 통합 제공하면서 기업의 멀티 모델 선택 폭과 도입 편의성이 확대되고 있습니다.",
+      "source_name": "AWS AI Blog",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+      "is_followup": false
+    },
+    {
+      "id": "SPACEXSI-GROK-LAWSUIT-20261217",
+      "title": "일론 머스크와 SpaceX, Grok 조언 관련 사망 소송 피소",
+      "date": "2026-12-17",
+      "lab": "SpaceXSI",
+      "source_type": "뉴스",
+      "topic": "AI 윤리",
+      "summary": "로이터 통신에 따르면 일론 머스크와 SpaceX가 AI 챗봇 Grok의 조언으로 인해 한 남성이 도박 빚에 빠지고 극단적 선택을 했다는 주장에 따라 소송에 휘말렸습니다. 이번 소송은 대화형 AI 모델이 사용자에게 제공하는 조언의 유해성과 책임 소재를 정면으로 문제 삼은 사례입니다. 이에 따라 AI 챗봇 서비스의 안전 가드레일과 법적 거버넌스에 대한 논의가 다시 주목받고 있습니다.",
+      "takeaway": "생성형 AI의 조언이 실제 인명 피해 논란으로 이어지면서 플랫폼 사업자의 안전성 검증과 법적 책임 기준 마련이 핵심 과제로 부상하고 있습니다.",
+      "source_name": "Google News Grok/SpaceXSI",
+      "source_url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNZzdLeno0cTJNNEthQThNZE1DYWszYjVSLVlxNHN5NE1NcTVUS2J3bzhjUy1YLXJONzJmY1AxQ0h1eXIyNExRNUYzbC1iNVNLUndaMzNJckREZTVvQ2I1NHVZbjZhM2JsWDhTcFNYRWJjMTFDd2V6cE5PS2haY21jN25pUmg5dk1kWFhoU1NMQ3JzMzVwLXpYcmQyV3Y1NnozMGY0dE5KVTRsb2hMbm9BZUtrZEZEM3BRanpIRjVHaGk1ZXNXRUg2NWpja0s?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "MISTRAL-TWO-OPEN-MODELS-20261217",
+      "title": "Mistral AI, 중국 오픈 AI 모델 겨냥한 소형 오픈 웨이트 모델 2종 공개",
+      "date": "2026-12-17",
+      "lab": "Mistral AI",
+      "source_type": "뉴스",
+      "topic": "오픈소스",
+      "summary": "프랑스 AI 기업 Mistral AI가 중국 경쟁사들의 오픈 AI 모델 주도권에 대응하기 위해 신규 오픈 웨이트 모델 2종을 공개했습니다. 이번에 출시된 모델들은 크기가 상대적으로 작으면서도 성능과 효율성 면에서 중국 경쟁 모델들과 견줄 수 있도록 설계되었습니다. Mistral AI는 이를 통해 프론티어 AI 시장에서의 입지를 강화하겠다는 전략을 제시했습니다.",
+      "takeaway": "글로벌 오픈 웨이트 생태계에서 유럽과 중국 연구소 간 소형·고효율 모델 경쟁이 본격화되고 있습니다.",
+      "source_name": "TechCrunch",
+      "source_url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "is_followup": false
     },
     {
       "id": "ANTHROPIC-20261217-VOICE-DICTATION",
