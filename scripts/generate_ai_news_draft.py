@@ -185,6 +185,32 @@ TIER3_MEDIA_MARKERS: tuple[str, ...] = (
 )
 
 
+def normalize_publisher_name(source_name: str, source_url: str = "") -> str:
+    """Normalize foreign-script or regional publisher aliases into canonical outlet names."""
+    cleaned = str(source_name or "").strip()
+    host = urlparse(str(source_url or "")).netloc.lower()
+    lowered = cleaned.lower()
+    if host.endswith("yna.co.kr") or any(k in cleaned for k in ("韓聯社", "韩联社")) or "yonhap" in lowered:
+        return "연합뉴스"
+    if host.endswith("reuters.com") or any(k in cleaned for k in ("路透社", "ロイター", "로이터")):
+        return "Reuters"
+    if host.endswith("bloomberg.com") or any(k in cleaned for k in ("彭博", "ブルームバーグ", "블룸버그")):
+        return "Bloomberg"
+    if host.endswith("ft.com") or any(k in cleaned for k in ("金融时报", "フィナンシャル・タイムズ")):
+        return "Financial Times"
+    if host.endswith("wsj.com") or any(k in cleaned for k in ("华尔街日报", "ウォール・ストリート・ジャーナル")):
+        return "WSJ"
+    if host.endswith("nikkei.com") or any(k in cleaned for k in ("日经", "日本経済新聞")):
+        return "Nikkei"
+    if host.endswith("nhk.or.jp"):
+        return "NHK"
+    if host.endswith("zdnet.co.kr"):
+        return "ZDNet Korea"
+    if host.endswith("etnews.com"):
+        return "전자신문"
+    return cleaned
+
+
 def classify_ai_source_tier(
     url: str,
     source_name: str,
@@ -612,7 +638,7 @@ def collect_ai_news_candidates(
         start_str, end_str = _month_bounds(target_month)
         queries = [
             ("Google News Labs Backfill", f"(OpenAI OR Anthropic OR DeepMind OR Gemini OR Claude OR GPT OR DeepSeek OR Kimi OR Grok OR Mistral OR Qwen OR Perplexity) after:{start_str} before:{end_str}", "hl=en-US&gl=US&ceid=US:en"),
-            ("Google News AI KR Backfill", f"(OpenAI OR 앤트로픽 OR 딥마인드 OR 제미나이 OR 클로드 OR 딥시크 OR AI 윤리 OR AI 규제) (site:yna.co.kr OR site:zdnet.co.kr OR site:etnews.com) after:{start_str} before:{end_str}", "hl=ko&gl=KR&ceid=KR:ko"),
+            ("Google News AI KR Backfill", f"(OpenAI OR 앤트로픽 OR 딥마인드 OR 제미나이 OR 클로드 OR 딥시크 OR AI 윤리 OR AI 규제) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com) after:{start_str} before:{end_str}", "hl=ko&gl=KR&ceid=KR:ko"),
             ("Google News AI CN Backfill", f"(DeepSeek OR Kimi OR Qwen OR 通义千问) (site:jiqizhixin.com OR site:qbitai.com OR site:36kr.com) after:{start_str} before:{end_str}", "hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
         ]
         feeds = [
@@ -646,7 +672,7 @@ def collect_ai_news_candidates(
         ("MIT Technology Review", "https://www.technologyreview.com/feed/"),
         ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
         ("CNBC Tech", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),
-        ("Google News 연합뉴스 AI", f"https://news.google.com/rss/search?q=(OpenAI+OR+%EC%95%A4%ED%8A%B8%EB%A1%9C%ED%94%BD+OR+%ED%81%B4%EB%A1%9C%EB%93%9C+OR+%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4+OR+%EB%94%A5%EC%8B%9C%ED%81%AC+OR+%EC%97%94%EB%B9%84%EB%94%94%EC%95%84+OR+AI)+site:yna.co.kr+when:{gn_days}d&hl=ko&gl=KR&ceid=KR:ko"),
+        ("Google News 연합뉴스 AI", f"https://news.google.com/rss/search?q=(OpenAI+OR+%EC%95%A4%ED%8A%B8%EB%A1%9C%ED%94%BD+OR+%ED%81%B4%EB%A1%9C%EB%93%9C+OR+%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4+OR+%EB%94%A5%EC%8B%9C%ED%81%AC+OR+%EC%97%94%EB%B9%84%EB%94%94%EC%95%84+OR+AI)+site:www.yna.co.kr+when:{gn_days}d&hl=ko&gl=KR&ceid=KR:ko"),
         ("NHK 과학·IT", "https://www3.nhk.or.jp/rss/news/cat3.xml"),
         ("Le Monde Tech", "https://www.lemonde.fr/technologies/rss_full.xml"),
         ("Google News China AI (zh-CN)", "https://news.google.com/rss/search?q=(DeepSeek+OR+Kimi+OR+%E9%80%9A%E4%B9%89%E5%8D%83%E9%97%AE+OR+Qwen+OR+Moonshot)+(site:jiqizhixin.com+OR+site:qbitai.com+OR+site:36kr.com+OR+site:reuters.com)&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
@@ -682,7 +708,10 @@ def collect_ai_news_candidates(
                 clean_desc = re.sub(r"<[^>]+>", " ", desc)[:320].strip()
                 if not is_frontier_candidate_text(f"{title} {clean_desc}"):
                     continue
-                effective_source = src_pub if src_pub else source_label
+                effective_source = normalize_publisher_name(
+                    src_pub if src_pub else source_label,
+                    src_url if src_url else link,
+                )
                 source_tier = classify_ai_source_tier(link, effective_source, title, publisher_url=src_url)
                 if source_tier is None:
                     continue
@@ -1443,7 +1472,7 @@ def main(argv: list[str] | None = None) -> int:
                 "topic": clean_topic,
                 "summary": item.summary,
                 "takeaway": item.takeaway,
-                "source_name": item.source_name,
+                "source_name": normalize_publisher_name(item.source_name, item.source_url),
                 "source_url": item.source_url,
                 "is_followup": is_followup,
             },
