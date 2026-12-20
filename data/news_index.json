@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "id": "OPENAI-MILLENNIUM-PRIZE-20261220",
+      "title": "OpenAI, 수학 밀레니엄 난제 추가 해결 주장",
+      "date": "2026-12-20",
+      "lab": "OpenAI",
+      "source_type": "뉴스",
+      "topic": "추론",
+      "summary": "OpenAI가 수십 년간 세계 최고 수준의 수학자들도 풀지 못했던 밀레니엄 난제 중 하나를 해결했다고 주장했습니다. The Verge 보도에 따르면 해당 주장이 공식적으로 검증될 경우, 수학 분야를 빠르게 뒤흔들고 있는 일련의 AI 성과에 또 다른 중대한 이정표가 더해지게 됩니다. 이번 발표는 고난도 추론 영역에서 AI의 역량이 학계의 기존 검증 및 대응 속도를 앞지르고 있음을 보여주는 사례로 주목받고 있습니다.",
+      "takeaway": "고난도 수학 난제에 대한 AI의 해결 시도가 이어지면서, 학계와 연구 기관의 공식 검증 체계 마련이 핵심 과제로 부상하고 있습니다.",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "is_followup": false
+    },
+    {
       "id": "ANTHROPIC-BLOOMSBURY-SETTLEMENT-20261219",
       "title": "영국 출판사 블룸스버리, 앤트로픽 저작권 소송 합의금 120억 원 수령",
       "date": "2026-12-19",
