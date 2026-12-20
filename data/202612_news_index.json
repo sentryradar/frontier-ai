@@ -14,6 +14,19 @@
       "is_followup": false
     },
     {
+      "id": "ANTHROPIC-BLOCK-CLAUDE-PRETRAIN-20261220",
+      "title": "Anthropic, 신규 AI 모델 사전학습에 Claude 활용 차단 방침",
+      "date": "2026-12-20",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "AI 윤리",
+      "summary": "CNBC 보도에 따르면 Anthropic이 자사의 AI 모델 Claude를 새로운 AI 모델의 사전학습(pretraining) 과정에 활용하는 것을 차단할 계획입니다. 이번 조치는 타사나 외부 개발자가 Claude의 출력 결과를 이용해 경쟁 모델을 학습시키는 행위를 제한하기 위한 정책적 대응입니다. Anthropic은 모델 자산의 무단 활용과 데이터 증류를 방지하는 방향으로 서비스 이용 통제를 강화하고 있습니다.",
+      "takeaway": "프론티어 AI 연구소들이 자사 모델의 출력 데이터를 보호하고 무단 학습을 차단하는 정책적 장벽을 높이는 흐름을 보여줍니다.",
+      "source_name": "CNBC",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5FLWxFX1paa0gxRnU5RGNtT1hvMUJhc29sdnItU3k0OUNuZFNVUElZVWNZV0lobWhQQW0yY1Rwc2h2Z2JKV212d21ac2lrTHE0c0ZiUk1rQXVXTVhRNmlvdEhZaFphWGPSAWxBVV95cUxNOEJIWXg3RkR5TkVQREkxc3BQWFliTzEwVFpUZ1lMZkEzdlBVWks1UkkyY1R5TUJGcUFKejJIUlBMUlpwRXhNRTR4QVBTTmJTSWdVa2JMdTc3d01SbHI0Wk8xM1BfMnVlcUowRXM?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "ANTHROPIC-BLOOMSBURY-SETTLEMENT-20261219",
       "title": "영국 출판사 블룸스버리, 앤트로픽 저작권 소송 합의금 120억 원 수령",
       "date": "2026-12-19",
