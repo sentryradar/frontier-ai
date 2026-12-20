@@ -185,7 +185,12 @@ TIER3_MEDIA_MARKERS: tuple[str, ...] = (
 )
 
 
-def classify_ai_source_tier(url: str, source_name: str, title: str = "") -> str | None:
+def classify_ai_source_tier(
+    url: str,
+    source_name: str,
+    title: str = "",
+    publisher_url: str = "",
+) -> str | None:
     """Classify candidate source into tier1_official, tier2_wire, tier3_media, or None (< tier3)."""
     host = urlparse(url).netloc.lower()
     if any(host == dom or host.endswith(f".{dom}") for dom in TIER1_OFFICIAL_DOMAINS):
@@ -195,9 +200,25 @@ def classify_ai_source_tier(url: str, source_name: str, title: str = "") -> str 
     if any(host == dom or host.endswith(f".{dom}") for dom in TIER3_MEDIA_DOMAINS):
         return "tier3_media"
     if host == "news.google.com" or host.endswith(".news.google.com"):
-        hint = f"{source_name} {title}".lower()
-        if any(m in hint for m in TIER1_OFFICIAL_MARKERS) and "google news" not in source_name.lower():
+        if publisher_url:
+            pub_host = urlparse(publisher_url).netloc.lower()
+            if any(pub_host == dom or pub_host.endswith(f".{dom}") for dom in TIER1_OFFICIAL_DOMAINS):
+                return "tier1_official"
+            if any(pub_host == dom or pub_host.endswith(f".{dom}") for dom in TIER2_WIRE_DOMAINS):
+                return "tier2_wire"
+            if any(pub_host == dom or pub_host.endswith(f".{dom}") for dom in TIER3_MEDIA_DOMAINS):
+                return "tier3_media"
+            return None
+        publisher_hint = (
+            title.rsplit(" - ", 1)[-1].strip().lower()
+            if " - " in title
+            else ""
+        )
+        source_lower = source_name.lower()
+        effective_pub = publisher_hint or ("" if "google news" in source_lower else source_lower)
+        if effective_pub and any(m in effective_pub for m in TIER1_OFFICIAL_MARKERS):
             return "tier1_official"
+        hint = f"{effective_pub} {title}".lower()
         if any(m in hint for m in TIER2_WIRE_MARKERS):
             return "tier2_wire"
         if any(m in hint for m in TIER3_MEDIA_MARKERS):
@@ -522,9 +543,11 @@ def is_frontier_candidate_text(text: str) -> bool:
     return any(keyword in lowered for keyword in FRONTIER_LAB_KEYWORDS)
 
 
-def _extract_feed_entries(root: ET.Element) -> list[tuple[str, str, str | None, str]]:
-    """Extract normalized (title, link, raw_date, desc) tuples from RSS or Atom XML."""
-    records: list[tuple[str, str, str | None, str]] = []
+def _extract_feed_entries(
+    root: ET.Element,
+) -> list[tuple[str, str, str | None, str, str, str]]:
+    """Extract normalized (title, link, raw_date, desc, source_pub, source_url) tuples from RSS or Atom XML."""
+    records: list[tuple[str, str, str | None, str, str, str]] = []
     rss_items = root.findall(".//item")
     if rss_items:
         for item_el in rss_items[:60]:
@@ -532,11 +555,14 @@ def _extract_feed_entries(root: ET.Element) -> list[tuple[str, str, str | None, 
             link_el = item_el.find("link")
             pub_el = item_el.find("pubDate")
             desc_el = item_el.find("description")
+            src_el = item_el.find("source")
             title = title_el.text.strip() if title_el is not None and title_el.text else ""
             link = link_el.text.strip() if link_el is not None and link_el.text else ""
             raw_date = pub_el.text if pub_el is not None else None
             desc = desc_el.text.strip() if desc_el is not None and desc_el.text else ""
-            records.append((title, link, raw_date, desc))
+            src_pub = src_el.text.strip() if src_el is not None and src_el.text else ""
+            src_url = (src_el.get("url") or "").strip() if src_el is not None else ""
+            records.append((title, link, raw_date, desc, src_pub, src_url))
         return records
 
     for entry_el in root.findall(f".//{ATOM_NS}entry")[:60]:
@@ -559,7 +585,7 @@ def _extract_feed_entries(root: ET.Element) -> list[tuple[str, str, str | None, 
         title = title_el.text.strip() if title_el is not None and title_el.text else ""
         raw_date = pub_el.text if pub_el is not None else None
         desc = summary_el.text.strip() if summary_el is not None and summary_el.text else ""
-        records.append((title, link, raw_date, desc))
+        records.append((title, link, raw_date, desc, "", ""))
     return records
 
 
@@ -594,8 +620,13 @@ def collect_ai_news_candidates(
             for lbl, q, loc in queries
         ]
     else:
+        gn_days = max(lookback_days, 3)
+        gn_official_days = max(lookback_days, 7)
         feeds = [
         ("OpenAI Blog", "https://openai.com/news/rss.xml"),
+        ("Google News Anthropic Official", f"https://news.google.com/rss/search?q=(site:anthropic.com+OR+site:claude.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Anthropic/Claude", f"https://news.google.com/rss/search?q=(Anthropic+OR+Claude)+(site:reuters.com+OR+site:bloomberg.com+OR+site:wsj.com+OR+site:ft.com+OR+site:techcrunch.com+OR+site:theverge.com+OR+site:cnbc.com)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Labs Coverage", f"https://news.google.com/rss/search?q=(Perplexity+OR+%22Moonshot+AI%22+OR+Kimi+OR+Qwen+OR+%22Alibaba+AI%22+OR+%22Microsoft+AI%22+OR+%22Apple+Intelligence%22)+(site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:theverge.com+OR+site:cnbc.com+OR+site:perplexity.ai+OR+site:apple.com+OR+site:microsoft.com+OR+site:alibabacloud.com+OR+site:moonshot.cn)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
         ("Google DeepMind", "https://deepmind.google/blog/rss.xml"),
         ("Google AI Blog", "https://blog.google/technology/ai/rss/"),
         ("Nvidia Blog", "https://blogs.nvidia.com/feed/"),
@@ -634,7 +665,7 @@ def collect_ai_news_candidates(
                 print(f"[Feed] {source_label}: HTTP {resp.status_code}", flush=True)
                 continue
             root = ET.fromstring(resp.text)
-            for title, link, raw_date, desc in _extract_feed_entries(root):
+            for title, link, raw_date, desc, src_pub, src_url in _extract_feed_entries(root):
                 if not title or not link or link in batch_urls:
                     continue
                 if link in reported_source_urls or link in seen_urls:
@@ -648,7 +679,8 @@ def collect_ai_news_candidates(
                 clean_desc = re.sub(r"<[^>]+>", " ", desc)[:320].strip()
                 if not is_frontier_candidate_text(f"{title} {clean_desc}"):
                     continue
-                source_tier = classify_ai_source_tier(link, source_label, title)
+                effective_source = src_pub if src_pub else source_label
+                source_tier = classify_ai_source_tier(link, effective_source, title, publisher_url=src_url)
                 if source_tier is None:
                     continue
                 batch_urls.add(link)
@@ -659,7 +691,7 @@ def collect_ai_news_candidates(
                 )
                 candidates.append(
                     {
-                        "source_name": source_label,
+                        "source_name": effective_source,
                         "source_tier": source_tier,
                         "title": title,
                         "url": link,
@@ -842,6 +874,7 @@ def is_daily_quota_error(exc: Exception) -> bool:
         m in msg
         for m in (
             "perday",
+            "per day",
             "per_day",
             "requestsperday",
             "daily",
