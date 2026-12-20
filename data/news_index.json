@@ -161,6 +161,19 @@
       "original_title": ""
     },
     {
+      "id": "ANTHROPIC-RUST-SDK-20261216",
+      "title": "Anthropic, Claude 플랫폼용 공식 Rust SDK 문서 공개",
+      "date": "2026-12-16",
+      "lab": "Anthropic",
+      "source_type": "공식",
+      "topic": "개발 도구",
+      "summary": "Anthropic이 자사 Claude 플랫폼 공식 문서를 통해 Rust SDK 페이지를 공개하였습니다. 이는 시스템 프로그래밍 및 고성능 백엔드 환경에서 Claude API를 연동하려는 개발자들을 위한 공식 소프트웨어 개발 키트 관련 안내입니다. 별도의 상세 수치나 신규 모델 스펙은 제공되지 않았으나, 다양한 언어 생태계에서 Claude 모델을 활용할 수 있는 공식 개발 도구 지원이 확인되었습니다.",
+      "takeaway": "성능과 안정성이 요구되는 서버 환경에서 Claude API를 직접 통합하려는 개발자들의 진입 장벽을 낮추는 조치입니다.",
+      "source_name": "Claude Platform",
+      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9jeGNGZEVHcTZhS0ZuLVFlMk9tbTFadVpZQ19nOXZFSzM5NEN5R1BhcHkyVUFNS0E3MlhWUk1NWHZGbnYzMmItYm5xRDV3b18xODdPam5mRGlVUTF0bXo5eHMxVkwyMnBmOVJiYzVQaGtIUQ?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "2026-12-16-ANTHROPIC-ARM-MODEL-HARDWARE-STANDARD",
       "title": "Anthropic, Arm과 모델 하드웨어 표준 고도화 추진",
       "date": "2026-12-16",
