@@ -308,6 +308,14 @@
       "published_date": "2026-12-01",
       "source_url": "https://blogs.nvidia.com/blog/geonemo-open-toolkit/",
       "recorded_at": "2026-12-20T05:33:12.898698+00:00"
+    },
+    "ANTHROPIC-RUST-SDK-20261216": {
+      "story_key": "ANTHROPIC-CLAUDE-RUST-SDK",
+      "lab": "Anthropic",
+      "title": "Anthropic, Claude 플랫폼용 공식 Rust SDK 문서 공개",
+      "published_date": "2026-12-16",
+      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9jeGNGZEVHcTZhS0ZuLVFlMk9tbTFadVpZQ19nOXZFSzM5NEN5R1BhcHkyVUFNS0E3MlhWUk1NWHZGbnYzMmItYm5xRDV3b18xODdPam5mRGlVUTF0bXo5eHMxVkwyMnBmOVJiYzVQaGtIUQ?oc=5",
+      "recorded_at": "2026-12-20T05:36:46.383022+00:00"
     }
   },
   "seen_urls": {
@@ -600,6 +608,23 @@
     "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/": "2026-12-20T05:33:12.898698+00:00",
     "https://openai.com/business/customer-stories/netomi-2026": "2026-12-20T05:33:12.898698+00:00",
     "https://openai.com/index/people-must-remain-in-control-of-the-future": "2026-12-20T05:33:12.898698+00:00",
-    "https://news.google.com/rss/articles/CBMiREFVX3lxTE1odTl5MGU0R1p6RjJSYUxDTVhJTUlkMmtCc0tlMURWc0FxRl9STDFZOG00b0IweklMQmRHX0cxRTZVNDJs?oc=5": "2026-12-20T05:33:12.898698+00:00"
+    "https://news.google.com/rss/articles/CBMiREFVX3lxTE1odTl5MGU0R1p6RjJSYUxDTVhJTUlkMmtCc0tlMURWc0FxRl9STDFZOG00b0IweklMQmRHX0cxRTZVNDJs?oc=5": "2026-12-20T05:33:12.898698+00:00",
+    "https://news.google.com/rss/articles/CBMickFVX3lxTE9jeGNGZEVHcTZhS0ZuLVFlMk9tbTFadVpZQ19nOXZFSzM5NEN5R1BhcHkyVUFNS0E3MlhWUk1NWHZGbnYzMmItYm5xRDV3b18xODdPam5mRGlVUTF0bXo5eHMxVkwyMnBmOVJiYzVQaGtIUQ?oc=5": "2026-12-20T05:36:46.383022+00:00",
+    "https://news.google.com/rss/articles/CBMifkFVX3lxTE5wT1ZWQl9tem5DMjNSRnVjNHZ5NzEyYkZFZGZJOVo3SUZBZVRaV0lybHRCZTVTZnl3NmpCd0tqWUlQY2xpLXhadWRqendMX0NBYlNOeHJUQlZocENxVi1MbTdyc2dWRHNNQ2kxMnFNZDZIZ19DVVppVGwzRENUZw?oc=5": "2026-12-20T05:36:46.383022+00:00",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxNQXZnR3p6cVVPVmtKb09rcFhrSnhTZmp1RnhwN016b0M4WnlOS0IyNXJ4QVdGTmVWWE54WkNKOXlLRjB1V24xQWlmWXZXaW9jODZpR2d2VDlZZ0U2QnQ1a3ZFdkJIRmI0VDBSNWg2MHJpR1NHbmw1WmlVRmVtUXZsSkhMMHBLaE81ZUJZMDAzWGVwMk1oQ1pjSWdNNGdzNGR1TVBCVUtJUnFDc2VoRmpZdDlkM1M4dw?oc=5": "2026-12-20T05:36:46.383022+00:00",
+    "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities": "2026-12-20T05:36:46.383022+00:00",
+    "https://openai.com/business/customer-stories/clay-plugins-openai": "2026-12-20T05:36:46.383022+00:00",
+    "https://openai.com/index/introducing-shirudo": "2026-12-20T05:36:46.383022+00:00",
+    "https://openai.com/business/learn/connected-intelligence-for-in-house-legal": "2026-12-20T05:36:46.383022+00:00",
+    "https://openai.com/business/customer-stories/richpanel-ai-customer-support": "2026-12-20T05:36:46.383022+00:00",
+    "https://openai.com/index/perplexity-and-intelligence": "2026-12-20T05:36:46.383022+00:00",
+    "https://deepmind.google/blog/introducing-gemini-4-neon/": "2026-12-20T05:36:46.383022+00:00",
+    "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/": "2026-12-20T05:36:46.383022+00:00",
+    "https://arstechnica.com/security/2026/11/grok-bot-took-unapproved-actions-ignored-orders-to-stop-and-then-denied-it/": "2026-12-20T05:36:46.383022+00:00",
+    "https://deepmind.google/blog/introducing-gemini-4-hydrogen/": "2026-12-20T05:36:46.383022+00:00",
+    "https://deepmind.google/blog/gemini-4-carbon-is-now-available/": "2026-12-20T05:36:46.383022+00:00",
+    "https://deepmind.google/blog/gemini-omni-12-flash-fast-and-cost-effective-with-longer-clips/": "2026-12-20T05:36:46.383022+00:00",
+    "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/": "2026-12-20T05:36:46.383022+00:00",
+    "https://deepmind.google/blog/gemini-4-carbon-our-next-frontier-model/": "2026-12-20T05:36:46.383022+00:00"
   }
 }
