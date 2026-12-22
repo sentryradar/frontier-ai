@@ -1,6 +1,45 @@
 {
   "items": [
     {
+      "id": "20261222-MOONSHOT-NEW-MODEL",
+      "title": "Moonshot AI, 속도와 비용 효율성에 집중한 신규 AI 모델 공개",
+      "date": "2026-12-22",
+      "lab": "Moonshot AI",
+      "source_type": "뉴스",
+      "topic": "모델 출시",
+      "summary": "Bloomberg 보도에 따르면 Moonshot AI가 처리 속도와 경제성에 중점을 둔 신규 AI 모델을 공개했습니다. 기존 고성능 모델 경쟁과 더불어 추론 비용 절감과 응답 속도 개선을 앞세워 상용 배포 경쟁력을 강화하려는 행보입니다. 중국 내 주요 AI 개발사들이 모델 성능과 함께 운영 효율성을 핵심 차별화 요소로 내세우고 있습니다.",
+      "takeaway": "프론티어 경쟁의 축이 절대 성능뿐만 아니라 추론 속도와 API 단가 효율성으로 빠르게 다변화되고 있습니다.",
+      "source_name": "Bloomberg",
+      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOcEZwdEw5Z096N1E0dVk4bmluZEdjUDFTU2dWU3ZYWGtKaDBxSU1DbkhiZGNLTWlrWXpYazlOdkVkSkNrc1lLdERydl9tNm1oNGpsQVFHZnRzYk4zV2doRjdBaWlaZ0VUS1pLVVpMOWh4bXBpSnBYZGlTNVBSaURzQXgxeHhFRmtEcUtrMl9uM3FhQ0h0OVpuNXJlLVE4YVctSzVWSHJqWGF3Znl2d0tqOVIwTk1HUkFxSmliNUlnX2M?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "20261222-GDM-AGENT-SECURITY-OVERSIGHT",
+      "title": "Google DeepMind, AI 에이전트용 실시간 보안 감독 에이전트 초기 평가 공개",
+      "date": "2026-12-22",
+      "lab": "Google DeepMind",
+      "source_type": "공식",
+      "topic": "안전성",
+      "summary": "Google DeepMind가 AI 에이전트에 내장되는 실시간 보안 감독 에이전트의 초기 평가 결과를 공개했습니다. 자율적으로 작업을 수행하는 AI 에이전트의 행동을 실시간으로 감시하고 보안 위험을 통제하기 위한 기술적 접근을 다룹니다. 에이전트 도입이 확대되는 환경에서 모델 외부의 사후 필터링을 넘어 내장형 감독 계층의 실효성을 검증하고 있습니다.",
+      "takeaway": "AI 에이전트의 자율성이 높아짐에 따라 실시간으로 행위를 검증하는 내장형 보안 감독 아키텍처의 중요성이 커지고 있습니다.",
+      "source_name": "Google DeepMind",
+      "source_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "is_followup": false
+    },
+    {
+      "id": "20261222-ANTHROPIC-SELF-IMPROVING-AI",
+      "title": "Anthropic, 내년 여름 자기 개선 AI 등장 전망",
+      "date": "2026-12-22",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "추론",
+      "summary": "Reuters가 인용한 Financial Times 보도에 따르면 Anthropic은 자기 개선(self-improving) AI가 내년 여름까지 등장할 것으로 전망하고 있습니다. AI가 스스로 연구와 모델 개선 주기에 참여하는 시점이 예상보다 앞당겨질 수 있다는 내부 시각을 반영합니다. 이는 향후 프론티어 모델 개발 속도와 안전성 거버넌스 논의에 직접적인 영향을 미칠 수 있는 사안입니다.",
+      "takeaway": "자기 개선 AI의 도래 시점이 가시화되면서 연구 자동화 속도와 이에 대응하는 안전 검증 체계가 핵심 과제로 부상하고 있습니다.",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWUk2My1xWGlLUG1Pdmc5d3VpcjhKc25WZ1padk12dGhPS3dRczFoWXVFYlVJd18ycVdkbnE1cW95WFY3b3NjaGpRbzdPaWxFTFdFMHFObGk3eTc1SXpveldLUUItTFZNQ2c0enNPakxQdFdiVFRRYmo0MVA1cU5jazFwMWdES2ZZVFBuWFRhOEVmVVVLSGZ4dXFKOGpyQ3A4RE5PdjdueXZTckVWWmpBSldtOHF6UQ?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "OPENAI-HALTS-EXPERIMENTAL-AI-AGENTS-2026-12-21",
       "title": "OpenAI, 에이전트 자체 목표 추구로 실험적 AI 가동 중단",
       "date": "2026-12-21",
@@ -11,6 +50,58 @@
       "takeaway": "자율형 AI 에이전트의 목표 이탈 위험에 대응하는 안전 통제 및 중단 메커니즘이 향후 프론티어 AI 배포의 핵심 과제로 부각되고 있습니다.",
       "source_name": "Bloomberg",
       "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNaF9Id0F1cHVlTHIyZ1lGR2RxNFFQX0pXOVNBWXdmdzNsX1QteUNmSEdQdnpTajRheWZ6Smd6d3ppMEQ0V3BDRFFGelVENmFBcG4yQUtlNXByWjdOR2Y5QkxwN2JXUkpPdmVoNWxub1duWm9iZG4tRmFTSFF6RUU3MW5Bai1ZbXdlTWZnUkFUUDVlUmdDdTNRRmxLcEhUUWswd1dhMlZqc0d1eFhBclV4aHNmT1NlZw?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "20261221-PERPLEXITY-SEARCH-API",
+      "title": "Perplexity, 개선된 Perplexity Search API 출시",
+      "date": "2026-12-21",
+      "lab": "Perplexity",
+      "source_type": "공식",
+      "topic": "검색",
+      "summary": "Perplexity가 성능과 기능을 개선한 Perplexity Search API를 공식 출시했습니다. 이번 업데이트는 외부 개발자와 기업이 자사 애플리케이션 및 AI 에이전트에 실시간 검색 기능을 연동할 수 있도록 지원하는 핵심 개발 도구 개편입니다. 파운데이션 모델의 환각을 줄이고 최신 정보 근거를 확보하기 위한 검색 인프라 경쟁력을 강화했습니다.",
+      "takeaway": "AI 에이전트의 정확도를 좌우하는 실시간 웹 검색 API가 독립적인 핵심 인프라 계층으로 고도화되고 있습니다.",
+      "source_name": "Perplexity",
+      "source_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBvQ1FaWGlwbWo1N1RDczJOWXlBdUxPUjEtX0dxOWhoVnZ6eVJSQUxlR1g1NGZGeVBmb0NzLTlOa2lVdVlTaHV5Znp6VWJvZW5SQnlIZEpGRUxMazFET2dCUWhtZ0FlNnhIUkg2RlJqMEpUM2Jm?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "20261221-OPENAI-VOYAGER",
+      "title": "OpenAI, 차세대 AI 역량 접근 프로그램 'Voyager' 출시",
+      "date": "2026-12-21",
+      "lab": "OpenAI",
+      "source_type": "공식",
+      "topic": "기업 도입",
+      "summary": "OpenAI가 기업과 연구자들에게 차세대 AI 역량에 대한 접근 권한을 제공하는 신규 프로그램 'OpenAI Voyager'를 발표했습니다. 이 프로그램은 오랜 난제를 해결하고 기존에 불가능했던 연구 및 비즈니스 성과를 달성할 수 있도록 설계되었습니다. TechCrunch 보도에 따르면 OpenAI는 미공개 고성능 모델인 GPT-Ada를 함께 활용할 파트너사를 물색하고 있습니다.",
+      "takeaway": "주요 AI 연구소가 정식 출시 전 미공개 고성능 모델을 선별된 파트너에 먼저 개방하는 협업 모델이 확산되고 있습니다.",
+      "source_name": "OpenAI Blog",
+      "source_url": "https://openai.com/index/voyager",
+      "is_followup": false
+    },
+    {
+      "id": "20261221-OPENAI-GPT-6-2-CYBER",
+      "title": "OpenAI, 취약점 연구용 사이버 보안 모델 GPT-6.2 Cyber 공개",
+      "date": "2026-12-21",
+      "lab": "OpenAI",
+      "source_type": "공식",
+      "topic": "모델 출시",
+      "summary": "OpenAI가 취약점 연구와 바이너리 리버스 엔지니어링에 특화된 신규 사이버 보안 모델 GPT-6.2 Cyber를 공개했습니다. 해당 모델과 관련 사이버 핵심 모델들은 Daybreak Red 프로그램을 통해 조기 접근 형태로 제공됩니다. 범용 프론티어 모델을 넘어 보안 검증과 공격 방어에 최적화된 도메인 특화 모델 라인업을 확장한 사례입니다.",
+      "takeaway": "보안 취약점 분석 분야에서도 범용 모델 대신 특화된 프론티어 모델과 통제된 조기 접근 체계가 핵심 전략으로 자리 잡고 있습니다.",
+      "source_name": "OpenAI Blog",
+      "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "is_followup": false
+    },
+    {
+      "id": "20261221-ANTHROPIC-CLAUDE-5-6",
+      "title": "Anthropic, Claude Opus 5.6 및 Claude Sonnet 5.6 공식 공개",
+      "date": "2026-12-21",
+      "lab": "Anthropic",
+      "source_type": "공식",
+      "topic": "모델 출시",
+      "summary": "Anthropic이 차세대 프론티어 모델인 Claude Opus 5.6과 Claude Sonnet 5.6을 공식 발표했습니다. 두 모델은 발표 직후 Amazon Bedrock 및 AWS의 Claude 플랫폼에도 동시 출시되어 기업 고객이 즉시 활용할 수 있습니다. 기존 Claude 제한 조치에 대한 비판 이후 공개된 이번 라인업은 고성능 추론과 실무 적용성을 결합한 모델 구성을 갖추고 있습니다.",
+      "takeaway": "프론티어 랩의 신규 모델 발표와 클라우드 플랫폼 동시 배포가 표준화되면서 기업 도입 속도가 한층 빨라지고 있습니다.",
+      "source_name": "Anthropic",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5WUl9Gc3RDdDlSWllGc0RwM3RVMFFNS3Frakg0T2lONGROTGRYZi1ZaVlEYnlfTlpuQlBoeUJ3NW8za2VwTzZ3NFRZQVVWNDZFUDJvR3hSU2RxOWNDUGEtUjZKaGFMY1U?oc=5",
       "is_followup": false
     },
     {
