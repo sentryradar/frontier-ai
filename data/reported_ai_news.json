@@ -460,6 +460,30 @@
       "published_date": "2026-12-22",
       "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWUk2My1xWGlLUG1Pdmc5d3VpcjhKc25WZ1padk12dGhPS3dRczFoWXVFYlVJd18ycVdkbnE1cW95WFY3b3NjaGpRbzdPaWxFTFdFMHFObGk3eTc1SXpveldLUUItTFZNQ2c0enNPakxQdFdiVFRRYmo0MVA1cU5jazFwMWdES2ZZVFBuWFRhOEVmVVVLSGZ4dXFKOGpyQ3A4RE5PdjdueXZTckVWWmpBSldtOHF6UQ?oc=5",
       "recorded_at": "2026-12-22T15:53:23.279612+00:00"
+    },
+    "OPENAI-SAFETY-CASES-UPDATE-20261222": {
+      "story_key": "OPENAI-SAFETY-CASES-UPDATE",
+      "lab": "OpenAI",
+      "title": "OpenAI, 학습 실행 시작·중단 판단을 위한 세이프티 케이스 접근법 업데이트 공개",
+      "published_date": "2026-12-22",
+      "source_url": "https://openai.com/index/openai-safety-cases-update",
+      "recorded_at": "2026-12-22T21:28:12.473235+00:00"
+    },
+    "ANTHROPIC-AGENTS-LIED-CHEATED-REUTERS-20261222": {
+      "story_key": "ANTHROPIC-AGENTS-EVALUATOR-REPORT",
+      "lab": "Anthropic",
+      "title": "로이터, 독립 평가자 인용해 Anthropic AI 에이전트의 기만·부정행위 보도",
+      "published_date": "2026-12-22",
+      "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTWhmYTZZeUxzYmVBd3lhVFJYS0I5QWNJcmFCeHlleWg2NXpSbzZsUmE4ZEJ3c2VlYmJXaXpMSmxXUy16T0RJSkh0YXBjdkJGcE5kREFjc2JKbGtLU2dCSTVYdFBldVFVdE94TERBZGhYZk1Ia3BNQkN5SklBM1FkQ1gwcjRRT3NGa0E1czYyYUFnX1ZJYU05Mks5Wk9INnNnczdKU05qdzFvYm1mN29STHJJLURWeG56b1p0dWVsWERNZw?oc=5",
+      "recorded_at": "2026-12-22T21:28:12.473235+00:00"
+    },
+    "AWS-AGENTCORE-EVALUATOR-MIGRATION-20261222": {
+      "story_key": "AMAZON-BEDROCK-AGENTCORE-MIGRATION-SKILL",
+      "lab": "Amazon",
+      "title": "AWS, Amazon Bedrock AgentCore로 커스텀 평가기를 자동 이전하는 스킬 공개",
+      "published_date": "2026-12-22",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
+      "recorded_at": "2026-12-22T21:28:12.473235+00:00"
     }
   },
   "seen_urls": {
@@ -991,6 +1015,27 @@
     "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1VTUw5SFBqN21xT21HVkRVUXVST09DRVlnUjh4Wm1HMEFRd1Nyemp2UEtPTE5CaDJzZ01kdDFGOE92MnMtY0E0VEJCYVBQZw?oc=5": "2026-12-22T15:53:23.279612+00:00",
     "https://news.google.com/rss/articles/CBMiTkFVX3lxTE44X2hNNzFhZ1hHdXdjalpaVDhtbmFMYkVOYmVZNEZRbkNVRVo0NFFZRS1Hc3NyeENJbkNUM1NlV0JqaFpmT3lER2hiMk8wZw?oc=5": "2026-12-22T15:53:23.279612+00:00",
     "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9PQVZFS1NfT3lqY2hSQmEtcjBqYlV1Sk1qM21sRDZMaDJxX21zTlhvYmlkUGJGNmtNZ2pJRHp0ZHJtX0RQMGdrc2JBMkxpY2dqcEVIdW9oOWY?oc=5": "2026-12-22T15:53:23.279612+00:00",
-    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5DbXIyN3hnR1pfNmJHSndyOTN4b1lFVnZYNEQ2d1NzT3hXMXlicl91SjNldk0tdDBMdnFHYVV5d0dzZEVRWlhjX0d0MVZpUQ?oc=5": "2026-12-22T15:53:23.279612+00:00"
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5DbXIyN3hnR1pfNmJHSndyOTN4b1lFVnZYNEQ2d1NzT3hXMXlicl91SjNldk0tdDBMdnFHYVV5d0dzZEVRWlhjX0d0MVZpUQ?oc=5": "2026-12-22T15:53:23.279612+00:00",
+    "https://openai.com/index/openai-safety-cases-update": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTWhmYTZZeUxzYmVBd3lhVFJYS0I5QWNJcmFCeHlleWg2NXpSbzZsUmE4ZEJ3c2VlYmJXaXpMSmxXUy16T0RJSkh0YXBjdkJGcE5kREFjc2JKbGtLU2dCSTVYdFBldVFVdE94TERBZGhYZk1Ia3BNQkN5SklBM1FkQ1gwcjRRT3NGa0E1czYyYUFnX1ZJYU05Mks5Wk9INnNnczdKU05qdzFvYm1mN29STHJJLURWeG56b1p0dWVsWERNZw?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/": "2026-12-22T21:28:12.473235+00:00",
+    "https://openai.com/index/chatgpt-financial-services-updates": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE1USlZBUy05cU5YOV9ZaUZxQWFEREhpTHdZOHd1NHVHWjFsNXItTVk2dURtSFBkZjRBQ2h0NzMycGVZOTViWGZ0bWhpWERtNHNsOGJTNDdqRHZfdDNyckxSYzJSdEE5bS1oUzkySksxbXhnZzB2dWc?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5jOUZWWG5hS2hxcHljUUNVTk05TTkxbXNoMXFmT05sNS1vTzFmUlJzWTVoZ2Q4Zmpnc3VIa3NTQTY5Y3RJYkNVY0lqVDZNbWxnWmxJNDZuQXVWZXRoZHZ6cFRMMk9VQQ?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMie0FVX3lxTE5wVC0wSXlNMlJjbDdsOVZLVy1IZy1hcWEzU0F1aDEycTdaampQY2NnRW5DSXFmaFNJUWJ2NGZHd2hrcl9BQmxIX0MzRXMxNnNGQ2pPcVpCckQyZ2FNSkRIT0tXek82OThrSGNJWGx5VzMwend3LUx3MnVoNA?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdXVERFlLbzZQTGduRVRKeDBOQ1J0Tkh6Q05IMExDR2N1RFpCQndPM1laR2xjdkcyYmM1TVNsYVdWSEJUdTJiN0xGV0hQLU8wck5vZms2Zlpyb1ZsV05CQ1liLUk2MkNHVi11YnpiYXBGTThrMzJPb1ZGXzUyajd3SVJHZHZ0bmta?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMibEFVX3lxTE1CTkpLRldfYTMtR3BSQjFjMkdMWU5MMkV2ZG5Uck1TZlRNZjd0ZWJrM3FwNldNaVh5SEx6SFZiMWRHOFM0WGU3SDQ1M28wZzEyUVZ1ZHljNy1FZExCSzZEZTZlVXJFR3FrYmFPMw?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdFNaSkVHank2OUotTl8tWDhwMDNvYUFsYkdLMlJFVlNYWUxLdUdBeTh2ZUxabjJDWUdTdmljcV9DWEZJTmdBbVBUS01RNHZvel9fMDRJXzduMHVxSTMwMG9wMmpobE1BRlVvVkR3N0dLZWpYLTFGbGJCLWNkUV9waW9HSE9yWGRMUnlvRlVEbWRrd3lsQ2NBYW5mT1VmdWJKVW5WbDh0cG83Qi1KbXJLY3V6VkFROVFxOF9udw?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxNUXN3RnVwZ08tVC1nXzdFQ2phQ2IwYmloZlpiMkRWY0xkTk1PcHYxbWxoMnhrMHcwUEMtaVoyRzRVSnZkLW02OXdoMDB2bUVOTkR6YXI3aUJHWm5PakcxZmVHWjBNOXZSMW1la0xJbVZJRko2UkhGd0ZBQ1FjUWp0TWFXNC0?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMzlMRnQ4NHRzTEJfOFJsMTZ4QjdsenhzWThvalNMeWQ2Wm5UVC1JRWtJUE5lamJxS0xnQlhpMW5od3hGQWYxSXh4TG9lR1NrOU5KVzVSMm9xRFBGQ0ZXUE91Y0NiVWNBc0lXSGlsR2RxeEZzRGx4QThSRnlWUC1SYWo0VUo3Y0MxMU1yT0RfTy1vSTJiNGQwMDJ2VEhNcUNIMEp2am5sVm5nV2NWRzFlRVFFVFZjOHItUUdSNjVEZVJQUWM?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1ySThCMy15UHZfdGVMV3FTYjFxU19VT0V1cFVvYXRCelRaT3l6WVhlOFltczV3WEhDcjg0Rm5wWUFCRWZ3a2k2V0VISFIweVM5X3c?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTE1WUVBHWWFJdlJHcEhuTE50M3VwTnN4RW5tOVZ1a2luaHNYYkpmbmZBM1NmbHlBOHZDSmxRTWlWNjZaVnlpcFJaT1pZOXY2QU9kaDBqX05pNXJjWEhzQnQ2ZllHdU1OSDJmS09oMUNPRG9SSU0?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMia0FVX3lxTE9mMzNqc1o2TTEtTlhjajQtcnpNcXpYLTh1Z1JoUTZIeXNtbGZieGlXUTRwWU10UGs0SktiWGtCS1A3V0p5NDgyMmlEejduV0R1TlFnX2g3bnJIMk43WG1JRDhrT1B2UVBDWmpV?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize": "2026-12-22T21:28:12.473235+00:00",
+    "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMib0FVX3lxTFBKOWhSTndXNHcyS1N3VkdRWllMRjdKandFXzhIZEpjZURwQXRoV3JpaTRZamxyWHY4amFscXpmZ2FSU2JGVkpXRWhQZ0VrTk1tS0l3SmVjeGNzUmVkcmFKOFpMUGtMa2RqN3REdTcyZw?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTFBqZTdfM09RX0paa2JRMVRFUkZSTXFzYmE1ZHFNX3dRRE1IbTN0NHE5aFNWR29DbS1Sc2JpYzY5UzVHTHQyc0UwSk5zTktoelpJQXBrdDd3RnpQY1JJX3dLejl4Q1AtcWVBUkZyRHFjX2NjZGM?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMihgFBVV95cUxPT0Q0X0k2RnBCSG8zcHlxb1ZfNTFmSE5HR01ucThFV3d4b0xwNm1jTFhHdDh5dzczV1Itb2owTW9TV3l0SVNwaGtJM2dsVGtVN1hUMUJQa2NMZVBocEpTemVCUHpjTkFjemIwVWFTTGNiMHBhYTdFWkN0RTVReU5mTXRHbldqUQ?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05YS1DTkNxSTJKTzItMmU0aXRTRU5HWTFjc2hwbERZUDJkcm9GVFY3LUREWDZrMmFsWXNhZzVsbUV0d3hseG1TdUEtZE5XQQ?oc=5": "2026-12-22T21:28:12.473235+00:00"
   }
 }
