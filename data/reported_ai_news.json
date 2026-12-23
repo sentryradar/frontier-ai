@@ -492,6 +492,38 @@
       "published_date": "2026-12-23",
       "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1MY190SU5tUFpWZWVnRTItYVU5RndFVWl1SUFTdEpoTTRiZVQ4X2VkUWExQWpBYjFGSzJsTmNrMzZteFFDZ2VhNUl1dTBfeUwxeXB1NEQyQQ?oc=5",
       "recorded_at": "2026-12-23T09:59:13.897419+00:00"
+    },
+    "2026-12-23-ANTHROPIC-GOLDEN-LIBRARY-MATH": {
+      "story_key": "ANTHROPIC-GOLDEN-LIBRARY-MATH",
+      "lab": "Anthropic",
+      "title": "Anthropic, 수학 전반의 골든 라이브러리 구축용 도구 공개",
+      "published_date": "2026-12-23",
+      "source_url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1PYTBJcUhWZ2Jlel85TmhwRl9ya2pZMVBURms4R0Z3LXh2N3Y1LU9aakpYVXVHZ0RnTVkxS3ZNTmpFNUlxR2FfdUpHVU9tSEQtRno0c3ZWM1NSSE83ajh5bks1MDNMXzZCR1VmYnZn?oc=5",
+      "recorded_at": "2026-12-23T22:56:15.119401+00:00"
+    },
+    "2026-12-23-PERPLEXITY-CLI-COMPUTER": {
+      "story_key": "PERPLEXITY-CLI-COMPUTER",
+      "lab": "Perplexity",
+      "title": "Perplexity, 터미널에서 Computer를 제어하는 CLI 출시",
+      "published_date": "2026-12-23",
+      "source_url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZWRIUEs3RFNDYkE2RnRJb0Vyb1ZvQ3pGZEpNelA5c1g4ZnVyREFxNUFYRjJoQnhRUmxCZjZ4MnZHOFlmVFYtbE1wckpnaGpIbDBsQW1VZkwtbGl4U29JVkJxYmJhODNESncwU1A5NVRCVXJOcXVpbFJaSVZCdHREdHpfR3daMzI1dUdzb1pNUWR0clJRTTNvQU84NDRGYm5aLW5JdUNCRXVhbjVKSWtzd211cGFYeVU?oc=5",
+      "recorded_at": "2026-12-23T22:56:15.119401+00:00"
+    },
+    "2026-12-23-PERPLEXITY-FASTER-SESSIONS": {
+      "story_key": "PERPLEXITY-FASTER-SESSIONS",
+      "lab": "Perplexity",
+      "title": "Perplexity, 세션 속도 개선 기술 공개",
+      "published_date": "2026-12-23",
+      "source_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0wRFFaYU9yaVllNTVOY1NwXzBFem5obVUwMlR1Zm5LX3Zhc214LVg0M2FIRHl1eVlhLUxSeTlKMXh6Z3MtR1ItMlVFYWp1bDB5X2M4X3hhc1pwMGFJZUNVWWl6TGRZU0ZIa3Z2LWhrWk1wY01mbkZLZWh3?oc=5",
+      "recorded_at": "2026-12-23T22:56:15.119401+00:00"
+    },
+    "2026-12-22-ANTHROPIC-CLAUDE-DUET": {
+      "story_key": "ANTHROPIC-CLAUDE-DUET",
+      "lab": "Anthropic",
+      "title": "Anthropic, Claude Duet 시작하기 가이드 공개",
+      "published_date": "2026-12-22",
+      "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYXplMjd5QU1ka3ZVSVZ5TTRiaW1QZVlreWRaN3ZRUUdOOWNxS25fMWJpLWtGeHNIM2V1QTF3WTd5TkxDeXdrN3NPNTlxTHNRamNCWXFxWVdlbkI0aXVWYWZqNkFvbkNZWXp0aHJrdzVaWkVSQlBsZFVBYjJRRTZvNFRB?oc=5",
+      "recorded_at": "2026-12-23T22:56:15.119401+00:00"
     }
   },
   "seen_urls": {
@@ -1092,6 +1124,20 @@
     "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5KX0VEVFpVUVUxb3BINkZjdWRfSktIbjlhckpDRURjLVNCZFpXcGdvdENJSk5Jd2g1Wmtfam5sTjFzS0p1NTJfTDdkS3dKdw?oc=5": "2026-12-23T17:17:44.087788+00:00",
     "https://news.google.com/rss/articles/CBMiU0FVX3lxTE85bDRMOF9OT3c2WnRER1dOWUJsTVk2b3dWVDJMRjg5THo0dlVBSWJnUW1zOEE0My1QWjlZUmJ6QklmZzktZlRrNkxCa0dSbm1nWHUw?oc=5": "2026-12-23T17:17:44.087788+00:00",
     "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVEl6UkxhT0lJcnpLX2R1NUVuRlBvMjB1N0s3TXdCQS1hNGhSaERtQzRVNkNQcFh0SkRLX3E3N1FpV2JxcGd3bDJQX2ZZSG1RaVZ5bnIwdzZjMzBnZmYzcVdRNldzRWczd2JOR1MyYzNhMXdwM0tqc2FoZDMzZlZ0ZVRTTjdDVmp0VE9pQ0tn?oc=5": "2026-12-23T17:17:44.087788+00:00",
-    "https://news.google.com/rss/articles/CBMif0FVX3lxTE15aGxKWU8yREpDUTVBaTdpSFVzUE5MZ2dOZUljNGF4WkpSeGwxejA2eVpscElvMXB5Vjc5TTEyZVhLUWxVX2dkb3Y2MzczOG1oaDVKU0x1dkpZbjlFemxKbFo3VHVUREdxTGxYUGZ5RW9IVjhJZ1JQVWpSVkpSbU0?oc=5": "2026-12-23T17:17:44.087788+00:00"
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE15aGxKWU8yREpDUTVBaTdpSFVzUE5MZ2dOZUljNGF4WkpSeGwxejA2eVpscElvMXB5Vjc5TTEyZVhLUWxVX2dkb3Y2MzczOG1oaDVKU0x1dkpZbjlFemxKbFo3VHVUREdxTGxYUGZ5RW9IVjhJZ1JQVWpSVkpSbU0?oc=5": "2026-12-23T17:17:44.087788+00:00",
+    "https://news.google.com/rss/articles/CBMibkFVX3lxTE1PYTBJcUhWZ2Jlel85TmhwRl9ya2pZMVBURms4R0Z3LXh2N3Y1LU9aakpYVXVHZ0RnTVkxS3ZNTmpFNUlxR2FfdUpHVU9tSEQtRno0c3ZWM1NSSE83ajh5bks1MDNMXzZCR1VmYnZn?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZWRIUEs3RFNDYkE2RnRJb0Vyb1ZvQ3pGZEpNelA5c1g4ZnVyREFxNUFYRjJoQnhRUmxCZjZ4MnZHOFlmVFYtbE1wckpnaGpIbDBsQW1VZkwtbGl4U29JVkJxYmJhODNESncwU1A5NVRCVXJOcXVpbFJaSVZCdHREdHpfR3daMzI1dUdzb1pNUWR0clJRTTNvQU84NDRGYm5aLW5JdUNCRXVhbjVKSWtzd211cGFYeVU?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE0wRFFaYU9yaVllNTVOY1NwXzBFem5obVUwMlR1Zm5LX3Zhc214LVg0M2FIRHl1eVlhLUxSeTlKMXh6Z3MtR1ItMlVFYWp1bDB5X2M4X3hhc1pwMGFJZUNVWWl6TGRZU0ZIa3Z2LWhrWk1wY01mbkZLZWh3?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYXplMjd5QU1ka3ZVSVZ5TTRiaW1QZVlreWRaN3ZRUUdOOWNxS25fMWJpLWtGeHNIM2V1QTF3WTd5TkxDeXdrN3NPNTlxTHNRamNCWXFxWVdlbkI0aXVWYWZqNkFvbkNZWXp0aHJrdzVaWkVSQlBsZFVBYjJRRTZvNFRB?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxNbDl5TmdOSFNHSFN5QVVOaVk2Zlk5c2tOMk9pZ1NUSXd0cEg2RmxObm1xUm1QWmI1eUdnWnFzdUZZemJDNE5Ib1duSXFlZzBfTHJ2T0xkblZhYm9xb3A0Y1VYZU5rUko5M1NvbHVFUjBCRWxzZk9CU1ltU0FleVJLRlFONm4zZ05GSC1jaTQ0YTh3SFd0NGpBY0E1SnJ1VktTRllN?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUXBoTm44Q0ZNVUxoUUN0T2dRWDdIRGNBUURxMi14R052aEtyYWJweFAyR1VoNXJidnJtdDJmSnZvSnluaDIwcVhGZDNuRkNFVHNnNDh0ckhpWV90dERGanQ5TjhFSTRrS2NyWGM1YVZKMnFDU2lmc1g1dnFkX0NqRkRnZ3gtMjRrMTVqWWRYN29GSmhCRDhVRjlobTRMMW4zd1l4WURUQQ?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMnVyaU1OX2xld1I5SVFSZzR4djllZF9hVF91djNYYlNqbXNYTXRHbnFYM0VxM0pZM0taeDQ4Q2Z3c3U0V011Nk9YZkt0OUhtSnk3QkFjLTNVOXUyR3NnRGN0TnlselNVUVpiUG9NenhqTEdNZjdNb1Q2dUtYSUhsQW45X1Vnb3dwNGpKVXNJaW5ucmh1WmE3dEhnUXVnMmN2QnpOQ3NYLUE?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1SdHlZS1Y3Q0g4bUhiZ09sRW5EZkNPSVBQRHpMdUFlN0JNZVlkTkRrdDNMT2hVeVZGWDd5TF9QRVQtS2ZobGpkVFp5cG9RZEw0UDBSeXpKQTlZVmc?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9sWW9WVEREOS1jaDZYNklZZFJLN1Z5eXBPdGJ3MXB0b2ZKWDNxNWIySW1QeHZZeldMNU1kaTRURnB4NlVVbWVBU2l6d1lrS0NQLUpqSHlscWZTSjg?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/": "2026-12-23T22:56:15.119401+00:00",
+    "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wbmdXTkhDaHN5ZTlIOVQwLW5Idzlmakt6cDdvRU5QN1R6cl9OX01TaTJEZUU5VlFjcGtjSk9IM0RRV3BVbTF5aXBzVTNPcTJDYW9jRWNjdnpZY00?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1UMy1qY05tc3hsaFFLN1VXNUttbE1vRTJhY0w2RkxILUhuT3V5alh6b2IwRlRIUVAzMTcwa3FuNmwxSkJiTnB5ODV3dnpBUUdJWHZ0dGt2YmRWSVE?oc=5": "2026-12-23T22:56:15.119401+00:00",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1EZ1RLWkpOMVhKTDM2Z25MMWMzV1h4RW5EV25yckpXRW9EbVNFRUEtQ2FuNHEzYUxlamdheXNKdE1yTmMycHZPeFhOa0ZEM2xadlQzdDByU2V1NzQ?oc=5": "2026-12-23T22:56:15.119401+00:00"
   }
 }
