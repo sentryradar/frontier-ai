@@ -1,6 +1,19 @@
 {
   "items": [
     {
+      "id": "2026-12-23-KIMI-K32-FLASH",
+      "title": "Moonshot AI, 비용 효율성과 속도를 강조한 Kimi K3.2 Flash 기술 블로그 공개",
+      "date": "2026-12-23",
+      "lab": "Moonshot AI",
+      "source_type": "공식",
+      "topic": "모델 출시",
+      "summary": "Moonshot AI가 공식 기술 블로그(kimi.com)를 통해 비용 효율성과 빠른 응답 속도에 초점을 맞춘 Kimi K3.2 Flash 모델을 공개했습니다. 이번 발표는 경량화된 고효율 모델 라인업을 확장하여 개발자와 기업의 AI 도입 및 운영 비용 부담을 낮추는 데 목적을 두고 있습니다.",
+      "takeaway": "프론티어 AI 기업들이 고성능 모델뿐만 아니라 비용 효율성과 추론 속도를 극대화한 경량 모델 경쟁을 가속화하고 있습니다.",
+      "source_name": "kimi.com",
+      "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1MY190SU5tUFpWZWVnRTItYVU5RndFVWl1SUFTdEpoTTRiZVQ4X2VkUWExQWpBYjFGSzJsTmNrMzZteFFDZ2VhNUl1dTBfeUwxeXB1NEQyQQ?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "OPENAI-SAFETY-CASES-UPDATE-20261222",
       "title": "OpenAI, 학습 실행 시작·중단 판단을 위한 세이프티 케이스 접근법 업데이트 공개",
       "date": "2026-12-22",
