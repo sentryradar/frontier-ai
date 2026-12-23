@@ -484,6 +484,14 @@
       "published_date": "2026-12-22",
       "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/",
       "recorded_at": "2026-12-22T21:28:12.473235+00:00"
+    },
+    "2026-12-23-KIMI-K32-FLASH": {
+      "story_key": "KIMI-K32-FLASH-TECH-BLOG",
+      "lab": "Moonshot AI",
+      "title": "Moonshot AI, 비용 효율성과 속도를 강조한 Kimi K3.2 Flash 기술 블로그 공개",
+      "published_date": "2026-12-23",
+      "source_url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1MY190SU5tUFpWZWVnRTItYVU5RndFVWl1SUFTdEpoTTRiZVQ4X2VkUWExQWpBYjFGSzJsTmNrMzZteFFDZ2VhNUl1dTBfeUwxeXB1NEQyQQ?oc=5",
+      "recorded_at": "2026-12-23T09:59:13.897419+00:00"
     }
   },
   "seen_urls": {
@@ -1036,6 +1044,38 @@
     "https://news.google.com/rss/articles/CBMib0FVX3lxTFBKOWhSTndXNHcyS1N3VkdRWllMRjdKandFXzhIZEpjZURwQXRoV3JpaTRZamxyWHY4amFscXpmZ2FSU2JGVkpXRWhQZ0VrTk1tS0l3SmVjeGNzUmVkcmFKOFpMUGtMa2RqN3REdTcyZw?oc=5": "2026-12-22T21:28:12.473235+00:00",
     "https://news.google.com/rss/articles/CBMic0FVX3lxTFBqZTdfM09RX0paa2JRMVRFUkZSTXFzYmE1ZHFNX3dRRE1IbTN0NHE5aFNWR29DbS1Sc2JpYzY5UzVHTHQyc0UwSk5zTktoelpJQXBrdDd3RnpQY1JJX3dLejl4Q1AtcWVBUkZyRHFjX2NjZGM?oc=5": "2026-12-22T21:28:12.473235+00:00",
     "https://news.google.com/rss/articles/CBMihgFBVV95cUxPT0Q0X0k2RnBCSG8zcHlxb1ZfNTFmSE5HR01ucThFV3d4b0xwNm1jTFhHdDh5dzczV1Itb2owTW9TV3l0SVNwaGtJM2dsVGtVN1hUMUJQa2NMZVBocEpTemVCUHpjTkFjemIwVWFTTGNiMHBhYTdFWkN0RTVReU5mTXRHbldqUQ?oc=5": "2026-12-22T21:28:12.473235+00:00",
-    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05YS1DTkNxSTJKTzItMmU0aXRTRU5HWTFjc2hwbERZUDJkcm9GVFY3LUREWDZrMmFsWXNhZzVsbUV0d3hseG1TdUEtZE5XQQ?oc=5": "2026-12-22T21:28:12.473235+00:00"
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05YS1DTkNxSTJKTzItMmU0aXRTRU5HWTFjc2hwbERZUDJkcm9GVFY3LUREWDZrMmFsWXNhZzVsbUV0d3hseG1TdUEtZE5XQQ?oc=5": "2026-12-22T21:28:12.473235+00:00",
+    "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1MY190SU5tUFpWZWVnRTItYVU5RndFVWl1SUFTdEpoTTRiZVQ4X2VkUWExQWpBYjFGSzJsTmNrMzZteFFDZ2VhNUl1dTBfeUwxeXB1NEQyQQ?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiU0FVX3lxTE54LV9LWUItRDZyREEwRzMwTEljNkJhU29ycVZnRUwyWUNLUW1ac2FKN05VODBPVnUySVp6d3VTZjFXcmlZQ1FGU3FxRjh2WkJwS1BB?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5ZcVBvaXRHR1czNWNUdUVWeUtTaGo3OExRZV9zdENCT21pWGNKZ1BWeE42Z2hUQ2lYRHJ3WlFlODNTellVZHJjTkFFMVRaRl9GYk80?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiW0FVX3lxTE50ckh4UXdlTnFzTWowZVZvem5FR0JvSHd2djJMb29rNHlrTWE1MTV4UlF0S3R5Z3d6dWVYS1BqeGo5ZzgzNU9QYmVRSEVLXzlTNHpZWXFMRHBmMEE?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html": "2026-12-23T09:59:13.897419+00:00",
+    "https://www.cnbc.com/2026/12/23/openai-wedding-ai-language-trust.html": "2026-12-23T09:59:13.897419+00:00",
+    "https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiekFVX3lxTE5DQkpEMnZleEJ4Zk1nZmRKc3ZERm1MWkJhZmdxQ3NXM3pTMXc0Z0xCS2ZxTS1iYWVhd0hXbXNPYzc1UVJtYVhEcXVrdEJiUUFoZ1k5RHlLX1FNSk40OUZJeVJndXhhcFdzbVByVlV1TjYzN1hmTkdZSHlR?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSkkzRG9nZ2MyUm83ejA5OWM2VnVWejk5d0FiRzFySFhWeWcwYUMtUXN2MnpXemVzcGF2cGdHbjZ3bnZjcXNjU3FJTmhhM2pzUFh2Y2lXWmZzekpqZlJKeGtVZEFNWThXb1VRN2xRU1h2UzUzOElYcHo1bEpPSm5lZlBLeTYwNEZraDdpR1oxV0pkajRGLUpHUHptWjVsdE1KV0xQR2hVRdIBrAFBVV95cUxQY1NOZlUwRmxGbG56aUFsOTEycmp2UE5XMHVJZllmUmJVRnpSR0tYdWJXeDc3X0JvTE01WjBTblZueDZZRmNncm1ROUNFNGVzbC1wM0lMNHkwY0J2d3VqNHoxQldjNVlmM0QwRXVTZjJodS1HSElzSGIzTHE2SWRJT3FkZGpMNUE2YW1RaGVCa2tvbFR5RkNxNlVWMkpvMk1CZHUyeEpUUnhXX0pJ?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbUI0eEpEQUltU0R1VlNyNWM4TjJ4UzMxemMxZmtZWjMzVDRNaGdDQzN0YXFGTVZNOFd3VFA3bXMydHpyMmY4anBOUEthbmtDS0ppRFpuX2diVjBaUDgza1JTMlRNUWxzWjI1UURPZWxEUDdaNnpDNW44OVQ5X0Q0aDhsOFJvZ2V1MFZtX2djY0lsUlJJbFM1UHV4MWJmaDgyMlFVbXd6SHFXTTBKeDdsc0JRVQ?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxQdnlESHJpWjRvdlJ6MnVEOGpwT295LVQ5Y3pCU1pOd3NxVVNhdjFFeVMxdk1Ia0xObEdkU2MzRHR2ZXNleTZCTTJjV242cnVyNnFGcTk5VVZIQzc3T25LRWJZdjgzNGd6MzNjYVpWT2hPdzhEaUpYRkVUV0YyaG9Mb0hScEY?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWVJoQVU0cjhYUWZ6dTBvaFdkX0pEUHROQ1pmNkFaRW9ERl8wNGI5TXUwNFkzTWE3RXlDN0V1aG9ncjQ5QTJ3YTBSaWVrRE9Fd0pJOW1ub3ZwLS0wRFVwMThsOFpsZThGYUlFdHRaZ2FseS1qN21DNlRwdFZGYVpQQVBpNnF6RXZHLVpXV0xHVnEzRGMwTnFuRnd6SmZWSllpSHQzY2Q4eVNDOUMwWGhZd2J1MWxfdw?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNUmZFSjZxM0tTejlHQ3dGVy1ienI3eV9POXp0Smk5TE54aHI5TDFwSDVtN0l0TW5qOTZCeVlZVV9LRlY2UGVVOC1yMVFMVUU1SFRXMnBSNEs2VEN4NXZMcW5JZ05DUjZlUVY2am1WOEVtMWkwZXFlOXBVU1VyTTlWWmZSTFB2VFZOTmNZTVdFSHl5dkNNbkIxSXpkYm85RTVhRTVYaFQzemVLbDFVa0VGaHRxUHVTdEhXTTFj?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9paDBkR29VYnJhX1BqdS1SdmREZERLekNUMlN1UEpMQkxoUWNZU3Q3SmxPUnQwNS1xN1ZYWnVrX2dHbnlWaUU5TGRVTm9obFU?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE11Z2tzbEJXaGt3ZTFEYkY4UHNNN0Q4bGctYXlvNVJKOTVFTmk0cTNaTVhDVzdiUmJjalBqdzkwSTVlZ0M2Sy1HdU5vX1VDMHpUS3BQaFdmc2I0cHk3OHNPMUNvdFhsc3lITlF3MC1mSkI5NGQ5Q1djQ2d5TzZ3NGs?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiY0FVX3lxTE0tc3VhSlFmWXpFbHBRNlZaZGRrN3F0R3VwaXpwUGlaRVNoSEJoeGQwOF9hcXRWQmxBMnZPRnNVdmxrc0l4V1A5UXRqOGs1ZGhSWGZ2bUpOUVNSSnkzYlpJLWthbw?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1kb1ZBRmNhVlJTdl9pNWNKcDB6bFdXaFAtOFlvNDF0N21ETnBHRFVsaTNYMVBBMy1rbHdzSzBJZ292d2FDc0hmQUJfblFNVHV4LTlva2x4ZUJjaXd5NlZXenl1Yw?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5EeFN2WWhFMTRRd29zQ2l4Mzd1aF9XS3BNbmh5bDl6Z3ZXb25DYmMzQmQ2QUh3bHB6dldxZlFaSW45T2hXN0QxSmhvTGFZNjJ2anlNU21HWmRfWnVIdF9hMVV2QQ?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDTDZxV2pGbThLNXZiVzZ5X0psc0tqVXM5bjdsWjFMSkhzekxYUlRiZDR4eU94M0s1QVpqeWdfdi1pTE9XM3UzZndJaVBWS3pUMmdWV1FqYzYyc0lZT2pBeXFCVk1yLVBuUksweHdLOHZIMU0?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMigwFBVV95cUxPWVJUS2x2MW5yOXFPSWlVWGtEVHhlVl95WFlqY1ZqU2hMN0lVaGx5MHNGVW9vMkNpTXVWeERJQjNERTNDb0owVUM3QXBDdVJNeF9Ua050TVF3U1llSHMyUnYyS1N2YUZtTGQzQmdjU0FyZ0tuVmFnZW5ySDNjYTJsS3B2RQ?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/": "2026-12-23T09:59:13.897419+00:00",
+    "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/": "2026-12-23T09:59:13.897419+00:00",
+    "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/": "2026-12-23T09:59:13.897419+00:00",
+    "https://aws.amazon.com/blogs/machine-learning/author-dogwood-policies-in-your-coding-agent-for-amazon-bedrock-agentcore/": "2026-12-23T09:59:13.897419+00:00",
+    "https://www.cnbc.com/2026/12/22/jim-cramer-these-5-stocks-could-be-the-best-christmas-gifts-for-kids.html": "2026-12-23T09:59:13.897419+00:00",
+    "https://www.lemonde.fr/international/article/2026/12/23/les-etats-unis-ont-decouvert-des-puces-nvidia-dans-des-drones-iraniens-visant-leurs-forces-au-moyen-orient-selon-le-new-york-times_6824635_3210.html": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9zSHBSWW9pQ1NHNW9tXzZjVzMzOFFFRzJNdDEtYmppeWZjVm5NLXN4SjBnZ1Jwdy1Pd19JM1RXWGtyWWpTQUlHbVgzbi1FUGRYNjBz?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTFB3Q2VSQVlKMkItVDhOb1VRNFhnM0I5SHlJcDhGX2dJQTBKbFBHdXhPM09qcnc4RW45Q093TjV2Wm5nRnF0dl9ZWDBmSGNlUQ?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5hUWhkWHl1aWM0XzQ5ZHR5NXhHWmdWMjRoQm15STRGbUNxRjZHSi04Z3FBVWVFdjlnRmNHUHByaGoyTnVBVkt5ZDJGSl8xUQ?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMihwFBVV95cUxOa256aGFaVDgwYU94ck1UTTJHWXdQUk8ySFNfaHlER0Rmb2xDQUROMW9rUFhWR0J2NHlqbHNHRlhnTHVZajlPNi1tb1Z6WTI1VFNUUzJWU0JEYTdudm16a0ZsWC1zYUdLdzZxV1I0ZmE0UzhNMl94TnlPa1BYTHNwU0pRUWY1V3M?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOX1VTSW52SUlDMFFmTXFWNmwyU1pBbWxvam50bmxZRGlUaTg2b1FqV1JvRnNscVpMSUxtbnNHU09IXzcwSlN0cTV4aUo5NHV3TkdEQU1hOGlqUmMwTUVmamstVGhaQXpEU3JuaEs1OXZxYmtpdk9NY0JvNzNra2NLQ3V3UFBwZ1Z4?oc=5": "2026-12-23T09:59:13.897419+00:00",
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9YSmZWclZGWmNSVWhuMktETnlYdV9COXZQYjBhR09FZlRROGpiak5JTGlvSkQtV1RNQkF6NkkxLWhqQWtjRkJhNnBMRHdhQQ?oc=5": "2026-12-23T09:59:13.897419+00:00"
   }
 }
