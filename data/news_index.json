@@ -235,19 +235,6 @@
       "is_followup": false
     },
     {
-      "id": "ANTHROPIC-BLOOMSBURY-SETTLEMENT-20261219",
-      "title": "영국 출판사 블룸스버리, 앤트로픽 저작권 소송 합의금 120억 원 수령",
-      "date": "2026-12-19",
-      "lab": "Anthropic",
-      "source_type": "뉴스",
-      "topic": "AI 윤리",
-      "summary": "영국 출판사 블룸스버리(Bloomsbury)가 앤트로픽(Anthropic)과의 저작권 소송에서 120억 원 규모의 합의금을 받기로 했습니다. 이번 합의는 생성형 AI 모델 학습 과정에서 발생한 저작권 침해 분쟁을 해결하기 위한 조치입니다. 주요 출판사와 프론티어 AI 연구소 간의 법적 분쟁이 금전적 합의로 이어진 사례로 확인되었습니다.",
-      "takeaway": "AI 모델 학습 데이터의 저작권 문제를 둘러싼 글로벌 출판업계와의 합의 사례가 구체화되고 있습니다.",
-      "source_name": "연합뉴스",
-      "source_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9RMkRrYkZYTE5ySHVfRWVXTEZLZy1UekdIMVZJeG0zVzdxVlR5MjFWOVduVW9wZDZvNmZuWDd0QXN0WDlhUmhTb1dOR25HOHVUajd3NjRwdXNIb21aTHdXRTJ3SGo2SXJZV2JNa1JSM3M0VUpKVTFDVw?oc=5",
-      "is_followup": false
-    },
-    {
       "id": "2026-12-19-ANTHROPIC-SAFEGUARDS-AI-RESEARCH",
       "title": "Anthropic, AI 연구에 대한 안전장치 확대 발표",
       "date": "2026-12-19",
@@ -520,7 +507,7 @@
       "topic": "투자·파트너십",
       "summary": "Bloomberg에 따르면 골드만삭스와 아폴로가 Anthropic과 170억 달러 규모의 칩 금융 거래를 논의 중입니다. 대규모 AI 모델 학습과 추론에 필요한 컴퓨트 인프라를 확보하기 위한 자금 조달 협의로 해석됩니다. 프론티어 AI 연구소들의 인프라 확보 경쟁이 대형 금융권과의 구조화된 자금 조달로 확대되고 있음을 보여줍니다.",
       "takeaway": "초대형 AI 컴퓨트 인프라 구축 비용을 충당하기 위해 월스트리트 금융사와의 대규모 프로젝트 금융 활용이 본격화되고 있습니다.",
-      "source_name": "Bloomberg.com",
+      "source_name": "Bloomberg",
       "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQbks0TkZ0cE5QYUxTcFVxbTNPSkU3OFdkYnBZRERNTzZfUnBnbzdCWmFFckRGcm5PeS1fV0k2TldDcjhXck9BNEpyVndGeDRmb2o4QzhrUHhyV1o3MmxPM2FmeDFNOGVqWU5sV3ZXU1NJdndsYjVveDcxNVRnMFZtVmNTdm5KTjEtNnZjTjdmcVhIdzJUZXBHQmZIODNvN2liRnE1QlpaMXZTTWRKdGxHag?oc=5",
       "is_followup": false
     },

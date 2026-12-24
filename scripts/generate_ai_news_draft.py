@@ -129,6 +129,28 @@ TIER3_MEDIA_DOMAINS: tuple[str, ...] = (
     "qbitai.com",
     "zdnet.co.kr",
     "etnews.com",
+    "bbc.com",
+    "bbc.co.uk",
+    "feeds.bbci.co.uk",
+    "cnn.com",
+    "edition.cnn.com",
+    "npr.org",
+    "pbs.org",
+    "news.kbs.co.kr",
+    "kbs.co.kr",
+    "dw.com",
+    "france24.com",
+    "tagesschau.de",
+    "cbc.ca",
+    "abc.net.au",
+    "scmp.com",
+    "news.rthk.hk",
+    "rthk.hk",
+    "caixin.com",
+    "caixinglobal.com",
+    "news.cn",
+    "xinhuanet.com",
+    "cgtn.com",
 )
 
 ALLOWED_SOURCE_DOMAINS: tuple[str, ...] = (
@@ -188,7 +210,111 @@ TIER3_MEDIA_MARKERS: tuple[str, ...] = (
     "zdnet",
     "전자신문",
     "etnews",
+    "bbc",
+    "cnn",
+    "npr",
+    "pbs",
+    "kbs",
+    "dw.com",
+    "deutsche welle",
+    "france 24",
+    "france24",
+    "tagesschau",
+    "cbc",
+    "abc news",
+    "scmp",
+    "south china morning post",
+    "rthk",
+    "caixin",
+    "财新",
+    "xinhua",
+    "新华",
+    "cgtn",
 )
+
+FOREIGN_EDITION_SUBDOMAIN_PREFIXES: tuple[str, ...] = (
+    "cn.",
+    "jp.",
+    "kr.",
+    "zh.",
+    "ar.",
+    "es.",
+    "ru.",
+    "tw.",
+    "hk.",
+    "fr.",
+    "sp.",
+)
+
+FOREIGN_EDITION_PATH_MARKERS: tuple[str, ...] = (
+    "/zhongwen",
+    "/korean",
+    "/japanese",
+    "/mundo",
+    "/arabic",
+    "/chinese",
+    "/persian",
+    "/hindi",
+    "/russian",
+)
+
+FOREIGN_TRANSLATED_OUTLET_ALIASES: tuple[str, ...] = (
+    "韓聯社",
+    "韩联社",
+    "路透社",
+    "ロイター",
+    "彭博",
+    "ブルームバーグ",
+    "华尔街日报",
+    "金融时报",
+    "ft中文网",
+    "ftchinese",
+)
+
+WESTERN_GLOBAL_DOMAINS: tuple[str, ...] = (
+    "reuters.com",
+    "bloomberg.com",
+    "wsj.com",
+    "ft.com",
+    "cnbc.com",
+    "bbc.com",
+    "bbc.co.uk",
+    "cnn.com",
+    "npr.org",
+    "pbs.org",
+    "dw.com",
+    "france24.com",
+    "theguardian.com",
+    "techcrunch.com",
+    "theverge.com",
+    "wired.com",
+)
+
+
+def is_foreign_edition_source(url: str, source_name: str, publisher_url: str = "") -> bool:
+    """Reject translated foreign-edition subdomains, paths, domains, and outlet aliases."""
+    raw_name = str(source_name or "")
+    lowered_name = raw_name.lower()
+    if any(alias.lower() in lowered_name for alias in FOREIGN_TRANSLATED_OUTLET_ALIASES):
+        return True
+    if "yonhap" in lowered_name:
+        return True
+    for candidate_url in (publisher_url, url):
+        if not candidate_url:
+            continue
+        parsed = urlparse(str(candidate_url))
+        host = parsed.netloc.lower()
+        path = parsed.path.lower()
+        if "ftchinese.com" in host:
+            return True
+        if host.endswith("yna.co.kr") and host not in ("www.yna.co.kr", "yna.co.kr"):
+            return True
+        if any(host == dom or host.endswith(f".{dom}") for dom in WESTERN_GLOBAL_DOMAINS):
+            if any(host.startswith(prefix) for prefix in FOREIGN_EDITION_SUBDOMAIN_PREFIXES):
+                return True
+            if any(marker in path for marker in FOREIGN_EDITION_PATH_MARKERS):
+                return True
+    return False
 
 
 def normalize_publisher_name(source_name: str, source_url: str = "") -> str:
@@ -223,7 +349,9 @@ def classify_ai_source_tier(
     title: str = "",
     publisher_url: str = "",
 ) -> str | None:
-    """Classify candidate source into tier1_official, tier2_wire, tier3_media, or None (< tier3)."""
+    """Classify candidate source into tier1_official, tier2_wire, tier3_media, or None (< tier3 / foreign edition)."""
+    if is_foreign_edition_source(url, source_name, publisher_url=publisher_url):
+        return None
     host = urlparse(url).netloc.lower()
     if any(host == dom or host.endswith(f".{dom}") for dom in TIER1_OFFICIAL_DOMAINS):
         return "tier1_official"
@@ -464,6 +592,7 @@ class AiNewsItem(BaseModel):
     source_type: Literal["공식", "뉴스"] = "공식"
     topic: str = Field(..., min_length=2, max_length=32)
     title: str = Field(..., min_length=8, max_length=140)
+    original_title: str = Field(default="", max_length=180)
     published_date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
     summary: str = Field(..., min_length=160, max_length=560)
     takeaway: str = Field(..., min_length=12, max_length=220)
@@ -678,6 +807,7 @@ def collect_ai_news_candidates(
         ("MIT Technology Review", "https://www.technologyreview.com/feed/"),
         ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
         ("CNBC Tech", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),
+        ("BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
         ("Google News 연합뉴스 AI", f"https://news.google.com/rss/search?q=(OpenAI+OR+%EC%95%A4%ED%8A%B8%EB%A1%9C%ED%94%BD+OR+%ED%81%B4%EB%A1%9C%EB%93%9C+OR+%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4+OR+%EB%94%A5%EC%8B%9C%ED%81%AC+OR+%EC%97%94%EB%B9%84%EB%94%94%EC%95%84+OR+AI)+site:www.yna.co.kr+when:{gn_days}d&hl=ko&gl=KR&ceid=KR:ko"),
         ("NHK 과학·IT", "https://www3.nhk.or.jp/rss/news/cat3.xml"),
         ("Le Monde Tech", "https://www.lemonde.fr/technologies/rss_full.xml"),
@@ -695,6 +825,8 @@ def collect_ai_news_candidates(
     for source_label, feed_url in feeds:
         added_from_feed = 0
         try:
+            if "news.google.com" in feed_url:
+                time.sleep(0.8)
             resp = requests.get(feed_url, headers=HTTP_HEADERS, timeout=10)
             if not resp.ok:
                 print(f"[Feed] {source_label}: HTTP {resp.status_code}", flush=True)
@@ -714,13 +846,11 @@ def collect_ai_news_candidates(
                 clean_desc = re.sub(r"<[^>]+>", " ", desc)[:320].strip()
                 if not is_frontier_candidate_text(f"{title} {clean_desc}"):
                     continue
-                effective_source = normalize_publisher_name(
-                    src_pub if src_pub else source_label,
-                    src_url if src_url else link,
-                )
-                source_tier = classify_ai_source_tier(link, effective_source, title, publisher_url=src_url)
+                raw_source = src_pub if src_pub else source_label
+                source_tier = classify_ai_source_tier(link, raw_source, title, publisher_url=src_url)
                 if source_tier is None:
                     continue
+                effective_source = normalize_publisher_name(raw_source, src_url if src_url else link)
                 batch_urls.add(link)
                 pub_iso = (
                     pub_dt.strftime("%Y-%m-%d")
@@ -882,7 +1012,7 @@ def build_prompt(
         "- 사실·수치·기능·영향 중심의 건조하고 객관적인 리서치 에디터 어조를 일관되게 유지하십시오.\n\n"
         "출처 및 카드 압축 작성 원칙 (Google Search 그라운딩 미사용):\n"
         "1. 아래 1차 선별을 통과한 후보 목록의 URL과 사실만 바탕으로 작성하고, 후보에 없는 수치나 URL을 지어내지 마십시오.\n"
-        "2. 공신력 검증 및 source_type: tier1_official(연구소 공식 블로그·뉴스룸)은 source_type='공식', tier2_wire/tier3_media(신뢰 통신사·전문 매체)는 source_type='뉴스'로 표기하십시오. tier3_media 미만 출처는 절대 포함하지 마십시오.\n"
+        "2. 공신력 검증, source_type 및 원문 제목 병기: tier1_official(연구소 공식 블로그·뉴스룸)은 source_type='공식', tier2_wire/tier3_media(신뢰 통신사·국영/공영 방송·전문 매체)는 source_type='뉴스'로 표기하십시오. tier3_media 미만 출처는 절대 포함하지 마십시오. 특히 tier2_wire 및 tier3_media의 외국어 기사는 반드시 original_title에 원문 제목을 그대로 병기하십시오(한국어 원문 기사 또는 공식 발표는 original_title=\"\").\n"
         "3. 태그 규칙: topic에는 '/'로 여러 주제를 묶지 말고 반드시 단일 태그(예: '모델 출시', '추론', '에이전트', '멀티모달', 'AI 규제', 'AI 윤리', '안전성', '인프라', '검색', '개발 도구', '기업 도입', '오픈소스', '투자·파트너십') 1개만 작성하십시오.\n"
         "4. 요약 길이(최소 3줄~최대 5줄) 및 핵심 키워드 보존: summary는 PC 기준 최소 3줄~최대 5줄(180~520자, 최소 3문장, 모든 문장 '~습니다/~입니다' 체)로 작성하십시오. 기사에 등장하는 핵심 고유명사(구체적 문제명·모델명·버전·기술/도구명·검증 기관명)와 핵심 수치(가격·분량·성능·일정)를 절대 빠뜨리지 말고 구체적으로 반영하십시오. takeaway에는 과장 없이 1줄 테크 시사점('~습니다/~입니다' 체)을 작성하십시오.\n"
         f"5. 최근 14일 내 이미 다룬 story_key 목록: [{active_keys_text}]. "
@@ -1524,6 +1654,7 @@ def main(argv: list[str] | None = None) -> int:
             {
                 "id": item.item_id,
                 "title": display_title,
+                "original_title": item.original_title,
                 "date": item.published_date,
                 "lab": item.lab,
                 "source_type": item.source_type,
