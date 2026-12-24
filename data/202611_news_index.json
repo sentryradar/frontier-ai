@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "id": "MISTRAL-CLIPSTRAL-20261130",
+      "title": "Mistral AI, 멀티모달 임베딩 모델 'Clipstral' 공개",
+      "original_title": "",
+      "date": "2026-11-30",
+      "lab": "Mistral AI",
+      "source_type": "공식",
+      "topic": "멀티모달",
+      "summary": "Mistral AI가 공식 채널을 통해 'Clipstral'로 불리는 멀티모달 임베딩 모델(Mistral Multimodal Embed)을 발표했습니다. 이번 발표는 서로 다른 유형의 데이터를 통합적으로 임베딩하는 멀티모달 모델 라인업의 일환으로 공개되었습니다. 다만 제공된 공식 요약 정보에는 세부 아키텍처, 벤치마크 성능, 가격 정책 및 API 지원 일정 등에 대한 구체적 수치가 포함되어 있지 않습니다. 따라서 실제 적용 범위와 성능 수준을 파악하기 위해서는 후속 공식 문서와 독립적인 검증 결과를 확인할 필요가 있습니다.",
+      "takeaway": "Mistral AI가 멀티모달 임베딩 영역으로 제품군을 확장하며 검색 및 데이터 통합 활용 기반을 넓히고 있습니다.",
+      "source_name": "mistral.ai",
+      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1jZHdoSnhqRTI1cjdIQnFncDBCWmFQMVRyVHpJdHc5WTRqZGRIQWN3X1lLRmxUdzI5VVhHTVhaVGlyVGFoVjdXSFZCa25QLWxvN1NhMkJiXzRRc0hnWlE?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "OPENAI-DAYBREAK-RED-GOVCLOUD-20261104",
+      "title": "OpenAI, 'Daybreak Red' AWS GovCloud(US-East) 제공 시작",
+      "original_title": "",
+      "date": "2026-11-04",
+      "lab": "OpenAI",
+      "source_type": "공식",
+      "topic": "기업 도입",
+      "summary": "OpenAI가 공식 발표를 통해 'Daybreak Red'가 AWS GovCloud(US-East) 리전에서 이용 가능해졌다고 밝혔습니다. 이번 조치는 공공 부문 및 규제 준수가 필요한 기관을 대상으로 한 클라우드 제공 범위의 확장으로 확인됩니다. 제공된 공식 요약에는 세부 요금 체계, 보안 인증 항목, 지원 기능 목록 등 구체적 운영 수치는 포함되지 않았습니다. 향후 실제 도입 규모와 공공 워크로드 적용 사례에 대해서는 추가적인 공식 안내와 검증이 필요합니다.",
+      "takeaway": "프론티어 AI 모델의 정부 전용 클라우드 리전 확장을 통해 공공 부문 도입 접근성이 단계적으로 높아지고 있습니다.",
+      "source_name": "OpenAI",
+      "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBfSGtkS2Q0MmxhT1R5Qy1HcFg4LVE4YWxWT0Jqd0JGZWN4bzRIX1FLN2c4bDYyVEpfSUVnR1VNWE5zNTRJeWNfdmE1MnRvdkZWQk9KcVc5T3NJbkpFNzU3bg?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "OPENAI-GRID-PROTECTORS-20261102",
+      "title": "OpenAI, 'Grid Protectors Program' 출범 발표",
+      "original_title": "",
+      "date": "2026-11-02",
+      "lab": "OpenAI",
+      "source_type": "공식",
+      "topic": "인프라",
+      "summary": "OpenAI가 공식 발표를 통해 'Grid Protectors Program'의 출범을 알렸습니다. 해당 프로그램은 명칭상 전력망(Grid) 보호와 관련된 AI 인프라 및 협력 이니셔티브로 소개되었습니다. 그러나 제공된 공식 요약 정보에는 참여 기관 목록, 지원 예산, 기술적 적용 방식 및 구체적인 추진 일정이 포함되어 있지 않습니다. 따라서 프로그램의 실질적 규모와 운영 효과는 추후 공개될 세부 실행 계획과 공식 보고서를 통해 확인될 예정입니다.",
+      "takeaway": "AI 데이터센터 및 인프라 확장이 가속화되는 가운데 전력망 안정성을 고려한 프론티어 랩 차원의 프로그램이 구체화되고 있습니다.",
+      "source_name": "OpenAI",
+      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VR3oxdk1UcmphMkNDb1JRZFBCV0xJY1lmc3NGWkp6WlFTbXNKTzFRcGVWYXpLZk9MQkVEdXp0RWdiOEtYY0ZEdkIxc01DVFpyUXJ1bWl4WG01Z2hSY3c?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "ANTHROPIC-PROVABLE-INFERENCE-20261102",
+      "title": "Anthropic, 대규모 언어모델의 검증 가능 추론 연구 진전 공개",
+      "original_title": "",
+      "date": "2026-11-02",
+      "lab": "Anthropic",
+      "source_type": "공식",
+      "topic": "추론",
+      "summary": "Anthropic이 공식 채널을 통해 대규모 언어모델(LLM)을 위한 '검증 가능한 추론(provable inference)' 연구 진전을 발표했습니다. 해당 주제는 모델의 추론 과정과 결과를 수학적·체계적으로 검증할 수 있는 기반 기술과 관련이 있습니다. 다만 현재 제공된 공식 요약 정보에는 실험 환경, 정량적 성능 지표, 검증 범위 및 상용 모델 적용 일정 등 구체적인 수치가 제시되지 않았습니다. 이에 따라 연구 주장의 실질적 한계와 재현 가능성은 향후 공개될 기술 문서와 외부 학계의 독립적 검증을 통해 확인되어야 합니다.",
+      "takeaway": "대규모 언어모델의 신뢰성과 투명성을 높이기 위한 검증 가능 추론 연구가 주요 프론티어 랩의 핵심 과제로 부상하고 있습니다.",
+      "source_name": "Anthropic",
+      "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1qTzctMkJVc25sdVRiNlRUcGhHNjF1d2dJU2s0alBCZmFBVlZHS1VJNXlad0VHQnpDYnZLaEpJTklaUUdCVE1GRnNuN1REYWxBZkVwdFFyeWhDd3F1Mi0zWGlZVQ?oc=5",
+      "is_followup": false
+    }
+  ]
+}
