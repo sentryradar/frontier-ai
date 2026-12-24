@@ -1,0 +1,1543 @@
+"""Automated Frontier AI Labs news generator with RSS/Atom pre-check and 429 fallback."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import re
+import signal
+import sys
+import time
+import xml.etree.ElementTree as ET
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from typing import Any, Iterator, Literal
+from urllib.parse import urlparse
+
+import requests
+from pydantic import BaseModel, Field, ValidationError, field_validator
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+REPORTED_PATH = ROOT_DIR / "data" / "reported_ai_news.json"
+INDEX_DATA_PATH = ROOT_DIR / "data" / "news_index.json"
+TOPIC_TAGS_PATH = ROOT_DIR / "data" / "topic_tags.json"
+
+DEFAULT_TRIAGE_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
+DEFAULT_DRAFT_MODEL_CHAIN: tuple[str, ...] = (
+    "gemini-4-hydrogen",
+    "gemini-helium",
+    "gemini-3.8-flash",
+)
+TRIAGE_CHUNK_SIZE = 80
+DRAFT_MEGA_BATCH_SIZE = 35
+MIN_CALL_INTERVAL_SECONDS = 13.0
+RETENTION_DAYS = 14
+MAX_RUN_SECONDS = 780
+
+_LAST_MODEL_CALL_AT: dict[str, float] = {}
+
+ATOM_NS = "{http://www.w3.org/2005/Atom}"
+HTTP_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; SentryRadarBot/1.0; +https://sentryradar.github.io/)",
+    "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+}
+
+AllowedLab = Literal[
+    "OpenAI",
+    "Anthropic",
+    "Google DeepMind",
+    "Nvidia",
+    "DeepSeek",
+    "Moonshot AI",
+    "Meta AI",
+    "Perplexity",
+    "SpaceXSI",
+    "Microsoft AI",
+    "Apple",
+    "Amazon",
+    "Mistral AI",
+    "Alibaba",
+]
+
+TIER1_OFFICIAL_DOMAINS: tuple[str, ...] = (
+    "openai.com",
+    "anthropic.com",
+    "claude.com",
+    "deepmind.google",
+    "blog.google",
+    "ai.google.dev",
+    "nvidia.com",
+    "nvidianews.nvidia.com",
+    "blogs.nvidia.com",
+    "developer.nvidia.com",
+    "deepseek.com",
+    "api-docs.deepseek.com",
+    "moonshot.cn",
+    "platform.moonshot.ai",
+    "kimi.com",
+    "ai.meta.com",
+    "about.fb.com",
+    "engineering.fb.com",
+    "perplexity.ai",
+    "x.ai",
+    "microsoft.com",
+    "blogs.microsoft.com",
+    "apple.com",
+    "machinelearning.apple.com",
+    "aboutamazon.com",
+    "aws.amazon.com",
+    "mistral.ai",
+    "qwenlm.github.io",
+    "alibabacloud.com",
+    "github.blog",
+    "aisi.gov.uk",
+)
+
+TIER2_WIRE_DOMAINS: tuple[str, ...] = (
+    "reuters.com",
+    "bloomberg.com",
+    "wsj.com",
+    "ft.com",
+    "yna.co.kr",
+    "nhk.or.jp",
+    "nikkei.com",
+)
+
+TIER3_MEDIA_DOMAINS: tuple[str, ...] = (
+    "theguardian.com",
+    "techcrunch.com",
+    "theverge.com",
+    "cnbc.com",
+    "venturebeat.com",
+    "arstechnica.com",
+    "wired.com",
+    "technologyreview.com",
+    "lemonde.fr",
+    "36kr.com",
+    "jiqizhixin.com",
+    "qbitai.com",
+    "zdnet.co.kr",
+    "etnews.com",
+)
+
+ALLOWED_SOURCE_DOMAINS: tuple[str, ...] = (
+    TIER1_OFFICIAL_DOMAINS + TIER2_WIRE_DOMAINS + TIER3_MEDIA_DOMAINS
+)
+
+TIER1_OFFICIAL_MARKERS: tuple[str, ...] = (
+    "openai",
+    "anthropic",
+    "claude",
+    "deepmind",
+    "google ai",
+    "nvidia",
+    "deepseek",
+    "moonshot",
+    "meta newsroom",
+    "meta ai",
+    "perplexity",
+    "xai",
+    "microsoft ai",
+    "apple ml",
+    "aws ai",
+    "mistral",
+    "qwen",
+    "alibaba cloud",
+    "github blog",
+    "aisi",
+)
+
+TIER2_WIRE_MARKERS: tuple[str, ...] = (
+    "reuters",
+    "bloomberg",
+    "wall street journal",
+    "wsj",
+    "financial times",
+    "연합뉴스",
+    "yonhap",
+    "nhk",
+    "nikkei",
+)
+
+TIER3_MEDIA_MARKERS: tuple[str, ...] = (
+    "techcrunch",
+    "the verge",
+    "wired",
+    "mit technology review",
+    "ars technica",
+    "cnbc",
+    "venturebeat",
+    "the guardian",
+    "le monde",
+    "36kr",
+    "机器之心",
+    "jiqizhixin",
+    "量子位",
+    "qbitai",
+    "zdnet",
+    "전자신문",
+    "etnews",
+)
+
+
+def normalize_publisher_name(source_name: str, source_url: str = "") -> str:
+    """Normalize foreign-script or regional publisher aliases into canonical outlet names."""
+    cleaned = str(source_name or "").strip()
+    host = urlparse(str(source_url or "")).netloc.lower()
+    lowered = cleaned.lower()
+    if host.endswith("yna.co.kr") or any(k in cleaned for k in ("韓聯社", "韩联社")) or "yonhap" in lowered:
+        return "연합뉴스"
+    if host.endswith("reuters.com") or any(k in cleaned for k in ("路透社", "ロイター", "로이터")):
+        return "Reuters"
+    if host.endswith("bloomberg.com") or any(k in cleaned for k in ("彭博", "ブルームバーグ", "블룸버그")):
+        return "Bloomberg"
+    if host.endswith("ft.com") or any(k in cleaned for k in ("金融时报", "フィナンシャル・タイムズ")):
+        return "Financial Times"
+    if host.endswith("wsj.com") or any(k in cleaned for k in ("华尔街日报", "ウォール・ストリート・ジャーナル")):
+        return "WSJ"
+    if host.endswith("nikkei.com") or any(k in cleaned for k in ("日经", "日本経済新聞")):
+        return "Nikkei"
+    if host.endswith("nhk.or.jp"):
+        return "NHK"
+    if host.endswith("zdnet.co.kr"):
+        return "ZDNet Korea"
+    if host.endswith("etnews.com"):
+        return "전자신문"
+    return cleaned
+
+
+def classify_ai_source_tier(
+    url: str,
+    source_name: str,
+    title: str = "",
+    publisher_url: str = "",
+) -> str | None:
+    """Classify candidate source into tier1_official, tier2_wire, tier3_media, or None (< tier3)."""
+    host = urlparse(url).netloc.lower()
+    if any(host == dom or host.endswith(f".{dom}") for dom in TIER1_OFFICIAL_DOMAINS):
+        return "tier1_official"
+    if any(host == dom or host.endswith(f".{dom}") for dom in TIER2_WIRE_DOMAINS):
+        return "tier2_wire"
+    if any(host == dom or host.endswith(f".{dom}") for dom in TIER3_MEDIA_DOMAINS):
+        return "tier3_media"
+    if host == "news.google.com" or host.endswith(".news.google.com"):
+        if publisher_url:
+            pub_host = urlparse(publisher_url).netloc.lower()
+            if any(pub_host == dom or pub_host.endswith(f".{dom}") for dom in TIER1_OFFICIAL_DOMAINS):
+                return "tier1_official"
+            if any(pub_host == dom or pub_host.endswith(f".{dom}") for dom in TIER2_WIRE_DOMAINS):
+                return "tier2_wire"
+            if any(pub_host == dom or pub_host.endswith(f".{dom}") for dom in TIER3_MEDIA_DOMAINS):
+                return "tier3_media"
+            return None
+        publisher_hint = (
+            title.rsplit(" - ", 1)[-1].strip().lower()
+            if " - " in title
+            else ""
+        )
+        source_lower = source_name.lower()
+        effective_pub = publisher_hint or ("" if "google news" in source_lower else source_lower)
+        if effective_pub and any(m in effective_pub for m in TIER1_OFFICIAL_MARKERS):
+            return "tier1_official"
+        hint = f"{effective_pub} {title}".lower()
+        if any(m in hint for m in TIER2_WIRE_MARKERS):
+            return "tier2_wire"
+        if any(m in hint for m in TIER3_MEDIA_MARKERS):
+            return "tier3_media"
+        return None
+    return None
+
+
+def enforce_formal_korean_style(text: str) -> str:
+    """Normalize plain-form Korean sentence endings into consistent '~습니다/~입니다' style."""
+    cleaned = str(text or "").strip()
+    if not cleaned:
+        return cleaned
+
+    # 1. Convert any Korean past-tense '~ㅆ다.' (jongseong index 20 == ㅆ) into '~ㅆ습니다.'
+    def _replace_past_ss(match: re.Match[str]) -> str:
+        syl = match.group(1)
+        punct = match.group(2)
+        code = ord(syl)
+        if 0xAC00 <= code <= 0xD7A3 and (code - 0xAC00) % 28 == 20:
+            return f"{syl}습니다{punct}"
+        return match.group(0)
+
+    cleaned = re.sub(r"([가-힣])다([.?!])", _replace_past_ss, cleaned)
+
+    replacements: tuple[tuple[str, str], ...] = (
+        (r"([가-힣])하고 있다([.?!])", r"\1하고 있습니다\2"),
+        (r"([가-힣])되고 있다([.?!])", r"\1되고 있습니다\2"),
+        (r"([가-힣])고 있다([.?!])", r"\1고 있습니다\2"),
+        (r"수 있다([.?!])", r"수 있습니다\1"),
+        (r"수 없다([.?!])", r"수 없습니다\1"),
+        (r"([가-힣])된다([.?!])", r"\1됩니다\2"),
+        (r"([가-힣])한다([.?!])", r"\1합니다\2"),
+        (r"([가-힣])인다([.?!])", r"\1입니다\2"),
+        (r"([가-힣])보인다([.?!])", r"\1보입니다\2"),
+        (r"([가-힣])나타난다([.?!])", r"\1나타납니다\2"),
+        (r"([가-힣])커진다([.?!])", r"\1커집니다\2"),
+        (r"([가-힣])높아진다([.?!])", r"\1높아집니다\2"),
+        (r"([가-힣])낮아진다([.?!])", r"\1낮아집니다\2"),
+        (r"([가-힣])있다([.?!])", r"\1있습니다\2"),
+        (r"([가-힣])없다([.?!])", r"\1없습니다\2"),
+        (r"([가-힣])이다([.?!])", r"\1입니다\2"),
+    )
+    for pattern, repl in replacements:
+        cleaned = re.sub(pattern, repl, cleaned)
+    return cleaned
+
+NVIDIA_CHIP_EXCLUSION_KEYWORDS: tuple[str, ...] = (
+    "blackwell",
+    "rubin",
+    "h200",
+    "b200",
+    "gb200",
+    "h100",
+    "wafer",
+    "tsmc",
+    "foundry",
+    "hbm",
+    "semiconductor",
+    "반도체",
+    "웨이퍼",
+    "파운드리",
+    "칩셋",
+    "하드웨어 칩",
+)
+
+FRONTIER_LAB_KEYWORDS: tuple[str, ...] = (
+    "openai",
+    "chatgpt",
+    "gpt-",
+    "anthropic",
+    "claude",
+    "deepmind",
+    "gemini",
+    "nvidia",
+    "blackwell",
+    "rubin",
+    "h200",
+    "b200",
+    "gb200",
+    "cuda",
+    "deepseek",
+    "kimi",
+    "moonshot",
+    "meta ai",
+    "llama",
+    "perplexity",
+    "spacexsi",
+    "xai",
+    "grok",
+    "grok 3",
+    "grok 4",
+    "microsoft ai",
+    "copilot",
+    "apple intelligence",
+    "bedrock",
+    "mistral",
+    "qwen",
+    "alibaba",
+    "foundation model",
+    "reasoning model",
+    "datacenter",
+    "data center",
+    "ai ethics",
+    "ai 윤리",
+    "저작권",
+    "편향성",
+    "딥페이크",
+    "人工智能",
+    "大模型",
+    "生成式ai",
+    "人工知能",
+    "生成ai",
+    "intelligence artificielle",
+)
+
+EXCLUDED_DOMAIN_KEYWORDS: tuple[str, ...] = (
+    "휴머노이드",
+    "로보틱스",
+    "피지컬 ai",
+    "physical ai",
+    "humanoid",
+    "robotics",
+    "이족보행",
+    "자율주행 로보택시",
+    "임상시험",
+    "병원 ai",
+    "환자 진단",
+    "의료기기",
+    "임상 ai",
+    "hospital ai",
+    "clinical trial",
+    "웨트랩",
+    "wet lab",
+    "wet-lab",
+    "신약 개발",
+    "유전체",
+    "단백질 구조 예측",
+    "genomics",
+    "drug discovery",
+    "affair",
+    "scandal",
+    "gossip",
+    "찌라시",
+    "미확인 루머",
+    "열애설",
+    "사생활",
+)
+
+BANNED_SLOP_PHRASES: tuple[str, ...] = (
+    "혁명적",
+    "게임 체인저",
+    "충격적",
+    "압도적",
+    "기적",
+    "반드시 주목해야",
+    "세상을 바꿀",
+)
+
+
+def load_topic_tags() -> list[str]:
+    """Load managed single-label topic dictionary."""
+    if not TOPIC_TAGS_PATH.exists():
+        return ["모델 출시", "추론", "에이전트", "멀티모달", "AI 규제", "안전성", "인프라", "검색", "개발 도구", "기업 도입", "오픈소스", "투자·파트너십"]
+    try:
+        data = json.loads(TOPIC_TAGS_PATH.read_text(encoding="utf-8"))
+        tags = data.get("tags", [])
+        return [str(t).strip() for t in tags if str(t).strip()]
+    except (OSError, json.JSONDecodeError):
+        return []
+
+
+def normalize_single_topic(raw_topic: str, known_tags: list[str]) -> str:
+    """Normalize slash-combined or verbose topics into a clean single tag."""
+    cleaned = str(raw_topic or "").strip()
+    if "/" in cleaned:
+        cleaned = cleaned.split("/", 1)[0].strip()
+    lowered = cleaned.lower()
+    mapping = (
+        (("윤리", "저작권", "편향", "딥페이크", "ethics", "copyright", "bias"), "AI 윤리"),
+        (("규제", "정책", "법안", "안전"), "AI 규제" if "규제" in lowered or "법" in lowered else "안전성"),
+        (("에이전트", "어시스턴트", "agent"), "에이전트"),
+        (("추론", "reasoning"), "추론"),
+        (("멀티모달", "음성", "비디오", "이미지", "voice"), "멀티모달"),
+        (("검색", "search"), "검색"),
+        (("코딩", "개발", "api", "copilot", "sdk"), "개발 도구"),
+        (("인프라", "데이터센터", "클라우드", "gpu", "hbm"), "인프라"),
+        (("오픈소스", "오픈웨이트", "open"), "오픈소스"),
+        (("투자", "파트너십", "리셀러", "계약"), "투자·파트너십"),
+        (("기업", "엔터프라이즈"), "기업 도입"),
+        (("모델", "출시", "파운데이션"), "모델 출시"),
+    )
+    if cleaned in known_tags:
+        return cleaned
+    for keywords, target in mapping:
+        if any(k in lowered for k in keywords):
+            return target
+    if cleaned and len(cleaned) <= 24:
+        if cleaned not in known_tags:
+            known_tags.append(cleaned)
+        return cleaned
+    return "모델 출시"
+
+
+class AiNewsItem(BaseModel):
+    """Validated compressed card-first frontier AI lab item emitted by Gemini."""
+
+    item_id: str = Field(..., pattern=r"^[A-Z0-9-]{6,64}$")
+    story_key: str = Field(..., pattern=r"^[A-Z0-9-]{4,48}$")
+    lab: AllowedLab
+    source_type: Literal["공식", "뉴스"] = "공식"
+    topic: str = Field(..., min_length=2, max_length=32)
+    title: str = Field(..., min_length=8, max_length=140)
+    published_date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    summary: str = Field(..., min_length=120, max_length=520)
+    takeaway: str = Field(..., min_length=12, max_length=220)
+    source_name: str = Field(..., min_length=2, max_length=60)
+    source_url: str = Field(..., min_length=12, max_length=400)
+    is_material_followup: bool = False
+    followup_type: Literal["출시", "가격 변경", "규제", "해당 없음"] = "해당 없음"
+    is_frontier_infra_scope: bool = True
+
+    @field_validator("item_id", mode="before")
+    @classmethod
+    def normalize_item_id(cls, value: Any) -> str:
+        """Normalize item_id to uppercase alphanumeric hyphen slug."""
+        cleaned = re.sub(r"[^A-Z0-9-]+", "-", str(value).strip().upper()).strip("-")
+        return cleaned[:64].strip("-")
+
+    @field_validator("story_key", mode="before")
+    @classmethod
+    def normalize_story_key(cls, value: Any) -> str:
+        """Normalize story_key to uppercase alphanumeric hyphen slug."""
+        cleaned = re.sub(r"[^A-Z0-9-]+", "-", str(value).strip().upper()).strip("-")
+        return cleaned[:48].strip("-")
+
+    @field_validator("source_url")
+    @classmethod
+    def validate_source_url(cls, value: str) -> str:
+        """Validate source URL is HTTPS/HTTP and belongs to an allowed lab/media or Google News backfill host."""
+        cleaned = value.strip()
+        if not cleaned.startswith(("https://", "http://")):
+            raise ValueError("source_url must start with https:// or http://")
+        host = urlparse(cleaned).netloc.lower()
+        if host == "news.google.com" or host.endswith(".news.google.com"):
+            return cleaned
+        if not any(host == dom or host.endswith(f".{dom}") for dom in ALLOWED_SOURCE_DOMAINS):
+            raise ValueError(f"Unsupported AI news source domain: {host}")
+        return cleaned
+
+
+class TriageSelectionResponse(BaseModel):
+    """Strict minimal JSON schema returned by Stage 1 Flash-Lite triage."""
+
+    selected_indices: list[int] = Field(default_factory=list)
+
+
+class AiNewsBatchResponse(BaseModel):
+    """Top-level JSON container returned by Stage 2 Gemini drafting."""
+
+    items: list[AiNewsItem] = Field(default_factory=list, max_length=40)
+
+
+class QuotaExhaustedError(RuntimeError):
+    """Raised when every configured Gemini model in the chain hit rate/quota limits."""
+
+
+def strip_schema_constraints(node: Any) -> Any:
+    """Recursively remove regex and length constraints to keep Gemini schemas compact."""
+    if isinstance(node, dict):
+        excluded = {"pattern", "minLength", "maxLength", "minItems", "maxItems"}
+        return {
+            key: strip_schema_constraints(value)
+            for key, value in node.items()
+            if key not in excluded
+        }
+    if isinstance(node, list):
+        return [strip_schema_constraints(item) for item in node]
+    return node
+
+
+def resolve_triage_model() -> str:
+    """Resolve Stage 1 triage model (default: gemini-3.5-flash-lite)."""
+    return os.getenv("GEMINI_TRIAGE_MODEL", DEFAULT_TRIAGE_MODEL).strip() or DEFAULT_TRIAGE_MODEL
+
+
+def resolve_model_chain() -> list[str]:
+    """Resolve ordered Stage 2 fallback model chain from GEMINI_MODEL_CHAIN or GEMINI_MODEL."""
+    chain_env = os.getenv("GEMINI_MODEL_CHAIN", "").strip()
+    if chain_env:
+        models = [m.strip() for m in chain_env.split(",") if m.strip()]
+        if models:
+            return models
+    single_env = os.getenv("GEMINI_MODEL", "").strip()
+    if single_env:
+        return [single_env]
+    return list(DEFAULT_DRAFT_MODEL_CHAIN)
+
+
+def parse_rss_pubdate(raw_date: str | None) -> datetime | None:
+    """Parse RFC 2822 or ISO RSS/Atom timestamp into UTC datetime."""
+    if not raw_date:
+        return None
+    cleaned = raw_date.strip()
+    try:
+        dt = parsedate_to_datetime(cleaned)
+        return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        pass
+    try:
+        dt = datetime.fromisoformat(cleaned.replace("Z", "+00:00"))
+        return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def is_frontier_candidate_text(text: str) -> bool:
+    """Verify RSS/Atom candidate matches frontier labs/infra and excludes banned fields."""
+    lowered = text.lower()
+    if any(banned in lowered for banned in EXCLUDED_DOMAIN_KEYWORDS):
+        return False
+    return any(keyword in lowered for keyword in FRONTIER_LAB_KEYWORDS)
+
+
+def _extract_feed_entries(
+    root: ET.Element,
+) -> list[tuple[str, str, str | None, str, str, str]]:
+    """Extract normalized (title, link, raw_date, desc, source_pub, source_url) tuples from RSS or Atom XML."""
+    records: list[tuple[str, str, str | None, str, str, str]] = []
+    rss_items = root.findall(".//item")
+    if rss_items:
+        for item_el in rss_items[:60]:
+            title_el = item_el.find("title")
+            link_el = item_el.find("link")
+            pub_el = item_el.find("pubDate")
+            desc_el = item_el.find("description")
+            src_el = item_el.find("source")
+            title = title_el.text.strip() if title_el is not None and title_el.text else ""
+            link = link_el.text.strip() if link_el is not None and link_el.text else ""
+            raw_date = pub_el.text if pub_el is not None else None
+            desc = desc_el.text.strip() if desc_el is not None and desc_el.text else ""
+            src_pub = src_el.text.strip() if src_el is not None and src_el.text else ""
+            src_url = (src_el.get("url") or "").strip() if src_el is not None else ""
+            records.append((title, link, raw_date, desc, src_pub, src_url))
+        return records
+
+    for entry_el in root.findall(f".//{ATOM_NS}entry")[:60]:
+        title_el = entry_el.find(f"{ATOM_NS}title")
+        pub_el = entry_el.find(f"{ATOM_NS}published")
+        if pub_el is None:
+            pub_el = entry_el.find(f"{ATOM_NS}updated")
+        summary_el = entry_el.find(f"{ATOM_NS}summary")
+        if summary_el is None:
+            summary_el = entry_el.find(f"{ATOM_NS}content")
+        link = ""
+        for link_el in entry_el.findall(f"{ATOM_NS}link"):
+            rel = (link_el.get("rel") or "alternate").lower()
+            href = (link_el.get("href") or "").strip()
+            if href and rel == "alternate":
+                link = href
+                break
+            if href and not link:
+                link = href
+        title = title_el.text.strip() if title_el is not None and title_el.text else ""
+        raw_date = pub_el.text if pub_el is not None else None
+        desc = summary_el.text.strip() if summary_el is not None and summary_el.text else ""
+        records.append((title, link, raw_date, desc, "", ""))
+    return records
+
+
+def _month_bounds(target_month: str) -> tuple[str, str]:
+    """Return inclusive start YYYY-MM-DD and exclusive next-month YYYY-MM-DD."""
+    year, month = map(int, target_month.split("-"))
+    start = f"{year:04d}-{month:02d}-01"
+    if month == 12:
+        end = f"{year + 1:04d}-01-01"
+    else:
+        end = f"{year:04d}-{month + 1:02d}-01"
+    return start, end
+
+
+def collect_ai_news_candidates(
+    lookback_days: int,
+    reported_map: dict[str, Any],
+    seen_urls: dict[str, Any],
+    target_month: str = "",
+) -> list[dict[str, str]]:
+    """Pre-check public RSS and Atom feeds for unseen frontier AI candidates."""
+    if target_month:
+        import urllib.parse
+        start_str, end_str = _month_bounds(target_month)
+        queries = [
+            ("Google News Labs Backfill", f"(OpenAI OR Anthropic OR DeepMind OR Gemini OR Claude OR GPT OR DeepSeek OR Kimi OR Grok OR Mistral OR Qwen OR Perplexity) after:{start_str} before:{end_str}", "hl=en-US&gl=US&ceid=US:en"),
+            ("Google News AI KR Backfill", f"(OpenAI OR 앤트로픽 OR 딥마인드 OR 제미나이 OR 클로드 OR 딥시크 OR AI 윤리 OR AI 규제) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com) after:{start_str} before:{end_str}", "hl=ko&gl=KR&ceid=KR:ko"),
+            ("Google News AI CN Backfill", f"(DeepSeek OR Kimi OR Qwen OR 通义千问) (site:jiqizhixin.com OR site:qbitai.com OR site:36kr.com) after:{start_str} before:{end_str}", "hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
+        ]
+        feeds = [
+            (lbl, f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&{loc}")
+            for lbl, q, loc in queries
+        ]
+    else:
+        gn_days = max(lookback_days, 3)
+        gn_official_days = max(lookback_days, 7)
+        feeds = [
+        ("OpenAI Blog", "https://openai.com/news/rss.xml"),
+        ("Google News Anthropic Official", f"https://news.google.com/rss/search?q=(site:anthropic.com+OR+site:claude.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Anthropic/Claude", f"https://news.google.com/rss/search?q=(Anthropic+OR+Claude)+(site:reuters.com+OR+site:bloomberg.com+OR+site:wsj.com+OR+site:ft.com+OR+site:techcrunch.com+OR+site:theverge.com+OR+site:cnbc.com)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Moonshot/Kimi", f"https://news.google.com/rss/search?q=(Moonshot+OR+Kimi)+(site:moonshot.cn+OR+site:kimi.com+OR+site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:36kr.com+OR+site:jiqizhixin.com+OR+site:qbitai.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Alibaba/Qwen", f"https://news.google.com/rss/search?q=(Qwen+OR+%22Alibaba+AI%22+OR+%22Alibaba+Cloud%22)+(site:qwenlm.github.io+OR+site:alibabacloud.com+OR+site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:cnbc.com+OR+site:36kr.com+OR+site:jiqizhixin.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Apple AI", f"https://news.google.com/rss/search?q=(%22Apple+Intelligence%22+OR+%22Apple+AI%22+OR+%22Apple+ML%22)+(site:apple.com+OR+site:machinelearning.apple.com+OR+site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:theverge.com+OR+site:cnbc.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Microsoft AI", f"https://news.google.com/rss/search?q=(%22Microsoft+AI%22+OR+%22Azure+AI%22+OR+Copilot)+(site:blogs.microsoft.com+OR+site:microsoft.com+OR+site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:theverge.com+OR+site:cnbc.com)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Perplexity", f"https://news.google.com/rss/search?q=Perplexity+(site:perplexity.ai+OR+site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:theverge.com+OR+site:cnbc.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google DeepMind", "https://deepmind.google/blog/rss.xml"),
+        ("Google AI Blog", "https://blog.google/technology/ai/rss/"),
+        ("Nvidia Blog", "https://blogs.nvidia.com/feed/"),
+        ("Nvidia Newsroom", "https://nvidianews.nvidia.com/releases.xml"),
+        ("Meta Newsroom", "https://about.fb.com/news/feed/"),
+        ("Apple ML Research", "https://machinelearning.apple.com/rss.xml"),
+        ("AWS AI Blog", "https://aws.amazon.com/blogs/machine-learning/feed/"),
+        ("GitHub Blog", "https://github.blog/feed/"),
+        ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
+        ("Google News Grok/SpaceXSI", "https://news.google.com/rss/search?q=Grok+AI+OR+SpaceXSI+when:7d&hl=en-US&gl=US&ceid=US:en"),
+        ("The Verge", "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"),
+        ("Wired AI", "https://www.wired.com/feed/tag/ai/latest/rss"),
+        ("MIT Technology Review", "https://www.technologyreview.com/feed/"),
+        ("Ars Technica", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
+        ("CNBC Tech", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910"),
+        ("Google News 연합뉴스 AI", f"https://news.google.com/rss/search?q=(OpenAI+OR+%EC%95%A4%ED%8A%B8%EB%A1%9C%ED%94%BD+OR+%ED%81%B4%EB%A1%9C%EB%93%9C+OR+%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4+OR+%EB%94%A5%EC%8B%9C%ED%81%AC+OR+%EC%97%94%EB%B9%84%EB%94%94%EC%95%84+OR+AI)+site:www.yna.co.kr+when:{gn_days}d&hl=ko&gl=KR&ceid=KR:ko"),
+        ("NHK 과학·IT", "https://www3.nhk.or.jp/rss/news/cat3.xml"),
+        ("Le Monde Tech", "https://www.lemonde.fr/technologies/rss_full.xml"),
+        ("Google News China AI (zh-CN)", "https://news.google.com/rss/search?q=(DeepSeek+OR+Kimi+OR+%E9%80%9A%E4%B9%89%E5%8D%83%E9%97%AE+OR+Qwen+OR+Moonshot)+(site:jiqizhixin.com+OR+site:qbitai.com+OR+site:36kr.com+OR+site:reuters.com)&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
+        ]
+    reported_source_urls = {
+        str(entry.get("source_url", "")).strip()
+        for entry in reported_map.values()
+        if isinstance(entry, dict)
+    }
+    cutoff_dt = datetime.now(timezone.utc) - timedelta(days=lookback_days)
+    candidates: list[dict[str, str]] = []
+    batch_urls: set[str] = set()
+
+    for source_label, feed_url in feeds:
+        added_from_feed = 0
+        try:
+            resp = requests.get(feed_url, headers=HTTP_HEADERS, timeout=10)
+            if not resp.ok:
+                print(f"[Feed] {source_label}: HTTP {resp.status_code}", flush=True)
+                continue
+            root = ET.fromstring(resp.text)
+            for title, link, raw_date, desc, src_pub, src_url in _extract_feed_entries(root):
+                if not title or not link or link in batch_urls:
+                    continue
+                if link in reported_source_urls or link in seen_urls:
+                    continue
+                pub_dt = parse_rss_pubdate(raw_date)
+                if target_month:
+                    if pub_dt is not None and not pub_dt.strftime("%Y-%m-%d").startswith(target_month):
+                        continue
+                elif pub_dt is not None and pub_dt < cutoff_dt:
+                    continue
+                clean_desc = re.sub(r"<[^>]+>", " ", desc)[:320].strip()
+                if not is_frontier_candidate_text(f"{title} {clean_desc}"):
+                    continue
+                effective_source = normalize_publisher_name(
+                    src_pub if src_pub else source_label,
+                    src_url if src_url else link,
+                )
+                source_tier = classify_ai_source_tier(link, effective_source, title, publisher_url=src_url)
+                if source_tier is None:
+                    continue
+                batch_urls.add(link)
+                pub_iso = (
+                    pub_dt.strftime("%Y-%m-%d")
+                    if pub_dt is not None
+                    else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                )
+                candidates.append(
+                    {
+                        "source_name": effective_source,
+                        "source_tier": source_tier,
+                        "title": title,
+                        "url": link,
+                        "published_date": pub_iso,
+                        "snippet": clean_desc,
+                    }
+                )
+                added_from_feed += 1
+            print(f"[Feed] {source_label}: {added_from_feed} unseen candidate(s)", flush=True)
+        except (requests.RequestException, ET.ParseError) as exc:
+            print(f"[Feed] {source_label}: skipped ({exc})", flush=True)
+            continue
+
+    candidates.sort(key=lambda item: item.get("published_date", ""), reverse=True)
+    print(f"[Candidates] total={len(candidates)}", flush=True)
+    return candidates
+
+
+def build_triage_prompt(
+    active_story_keys: list[str],
+    candidates: list[dict[str, str]],
+) -> str:
+    """Build ultra-compact Stage 1 triage prompt for Gemini 3.5 Flash Lite."""
+    compact_candidates = [
+        {
+            "idx": idx,
+            "date": item.get("published_date", ""),
+            "source": item.get("source_name", ""),
+            "source_tier": item.get("source_tier", "tier3_media"),
+            "title": item.get("title", ""),
+            "snippet": str(item.get("snippet", ""))[:200],
+        }
+        for idx, item in enumerate(candidates)
+    ]
+    active_keys_json = json.dumps(active_story_keys, ensure_ascii=False)
+    candidates_json = json.dumps(compact_candidates, ensure_ascii=False, indent=2)
+    return (
+        '아래 RSS/Atom 신규 후보 목록에서 카드 브리핑으로 작성할 가치가 있는 후보의 idx만 선별하여 '
+        '{"selected_indices": [...]} 형식으로 반환하십시오.\n\n'
+        "[1. 포함 기준 (Include)]\n"
+        "- 대상 14개 연구소·기업: OpenAI, Anthropic, Google DeepMind, Nvidia(AI 모델·프레임워크·인프라 SW 한정), "
+        "DeepSeek, Moonshot AI(Kimi), Meta AI, Perplexity, SpaceXSI(xAI), Microsoft AI, Apple, Amazon(AWS), Mistral AI, Alibaba(Qwen)\n"
+        "- 주제: 신규 모델 출시, API·가격 정책 변경, 추론·에이전트·멀티모달 기술 발표, AI 규제·안전·윤리, AI 데이터센터·클라우드 인프라, 주요 투자·파트너십\n"
+        "- 단독 공식 발표나 단일 매체 기사라도 위 기준에 부합하는 실질적 뉴스라면 반드시 선택하십시오. 화제성(중복 보도 수)은 선택 기준이 아닙니다.\n\n"
+        "[2. 제외 기준 (Exclude)]\n"
+        "- 휴머노이드·로보틱스·피지컬 AI·자율주행 로보택시\n"
+        "- 임상시험·병원 AI·의료기기·웨트랩·신약 개발·유전체 등 바이오/의료 AI\n"
+        "- Nvidia의 반도체 칩·웨이퍼·파운드리·HBM·TSMC 등 순수 하드웨어 칩셋 기사\n"
+        "- 미확인 루머, 찌라시, 사생활, 단순 칼럼·의견 기사, 출시 전 예고/추측성 기사\n"
+        "- 아래 [최근 14일 기보도 스토리 키]의 단순 재보도 (단, '출시·가격 변경·규제'에 해당하는 실질적 후속 사실이 추가된 경우는 포함)\n\n"
+        "[3. 동일 사건 중복 제거 및 출처 신뢰도 우선순위]\n"
+        "- 여러 후보가 동일한 사건·발표를 다루는 경우, 반드시 가장 권위 있는 출처 딱 1건만 선택하십시오.\n"
+        "- 출처 신뢰도 우선순위: tier1_official(공식 연구소·정부 기관) > tier2_wire(Reuters·Bloomberg·WSJ·FT·연합뉴스·Nikkei 등 1차 통신사/경제지) > tier3_media(TechCrunch·The Verge·CNBC·Ars Technica·Wired 등 IT/경제 전문지)\n"
+        "- tier3_media 미만의 출처(비공식 블로그·커뮤니티·미검증 매체 등)는 반드시 제외하십시오.\n"
+        "- 같은 등급 내에서는 공식 발표 수치·사실이 가장 구체적인 1건을 선택하십시오.\n\n"
+        "[4. 출력 규칙]\n"
+        '- 기준에 맞는 신규 뉴스가 없으면 {"selected_indices": []}를 반환하십시오.\n'
+        "- 입력 목록에 존재하는 idx 정수만 중복 없이 오름차순으로 반환하십시오.\n\n"
+        f"[최근 14일 기보도 스토리 키]\n{active_keys_json}\n\n"
+        f"[신규 후보 목록]\n{candidates_json}\n"
+    )
+
+
+def build_prompt(
+    lookback_days: int,
+    active_story_keys: list[str],
+    candidates: list[dict[str, str]],
+    target_month: str = "",
+) -> str:
+    """Build deterministic Stage 2 drafting prompt grounded solely on triaged candidates."""
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if target_month:
+        start_str, next_month_str = _month_bounds(target_month)
+        end_dt = datetime.strptime(next_month_str, "%Y-%m-%d") - timedelta(days=1)
+        end_str = end_dt.strftime("%Y-%m-%d")
+        period_line = (
+            f"오늘 날짜(UTC): {today_utc}. 과거 월 백필 대상 기간: {start_str} ~ {end_str} "
+            "(역사적 백필 모드이므로 오늘 날짜가 아닌 해당 월 기간의 후보를 모두 정상 평가하십시오.).\n\n"
+        )
+    else:
+        cutoff_date = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime(
+            "%Y-%m-%d"
+        )
+        period_line = f"오늘 날짜(UTC): {today_utc}. 탐색 대상 기간: {cutoff_date} ~ {today_utc}.\n\n"
+    active_keys_text = ", ".join(active_story_keys) if active_story_keys else "없음"
+    candidates_json = json.dumps(candidates, ensure_ascii=False, indent=2)
+    return (
+        period_line
+        + "포함 범위 (오직 아래 프론티어 랩 및 컴퓨트 인프라 주제만 수집):\n"
+        "- 대상 조직: OpenAI, Anthropic, Google DeepMind, Nvidia(AI 모델·소프트웨어·AI 플랫폼만), "
+        "DeepSeek, Moonshot AI, Meta AI, Perplexity, xAI, Microsoft AI, Apple, Amazon, Mistral AI, Alibaba\n"
+        "- 대상 주제: 파운데이션 모델, 추론 모델, 에이전트 프레임워크/API, 모델 가격 및 컨텍스트 변경, AI 검색·개발도구, AI 규제, AI 윤리(저작권·편향성·딥페이크·거버넌스)\n\n"
+        "엄격한 제외 범위 (하나라도 해당하면 절대 포함하지 말 것):\n"
+        "- Nvidia 반도체·GPU 칩·HBM·파운드리 등 하드웨어 칩 뉴스 (Nvidia는 오직 AI 모델·소프트웨어·AI 플랫폼 소식만 수록)\n"
+        "- 피지컬 AI / 로보틱스 / 휴머노이드 / 자율주행 하드웨어\n"
+        "- 임상·병원 헬스케어 AI / 의료 진단 / 환자 치료\n"
+        "- 웨트랩(바이오·신약·유전체·단백질 연구)\n\n"
+        "문체·어조 강제 통일 규칙 (어느 모델로 실행되든 반드시 준수):\n"
+        "- summary와 takeaway의 모든 문장은 예외 없이 정중한 격식체('~습니다.', '~입니다.')로만 종결하십시오.\n"
+        "- 평서체('~다.', '~했다.', '~된다.', '~있다.'), 개조식('~함', '~임'), 해요체('~요.'), 감정적 과장 수식어는 절대 사용하지 마십시오.\n"
+        "- 사실·수치·기능·영향 중심의 건조하고 객관적인 리서치 에디터 어조를 일관되게 유지하십시오.\n\n"
+        "출처 및 카드 압축 작성 원칙 (Google Search 그라운딩 미사용):\n"
+        "1. 아래 1차 선별을 통과한 후보 목록의 URL과 사실만 바탕으로 작성하고, 후보에 없는 수치나 URL을 지어내지 마십시오.\n"
+        "2. 공신력 검증 및 source_type: tier1_official(연구소 공식 블로그·뉴스룸)은 source_type='공식', tier2_wire/tier3_media(신뢰 통신사·전문 매체)는 source_type='뉴스'로 표기하십시오. tier3_media 미만 출처는 절대 포함하지 마십시오.\n"
+        "3. 태그 규칙: topic에는 '/'로 여러 주제를 묶지 말고 반드시 단일 태그(예: '모델 출시', '추론', '에이전트', '멀티모달', 'AI 규제', 'AI 윤리', '안전성', '인프라', '검색', '개발 도구', '기업 도입', '오픈소스', '투자·파트너십') 1개만 작성하십시오.\n"
+        "4. 요약 길이(2~5줄): summary는 PC 기준 최소 2줄~최대 5줄(120~520자, 모든 문장 '~습니다/~입니다' 체)로 배경·핵심 수치·기능을 충실히 요약하고, takeaway에 1줄 테크 시사점('~습니다/~입니다' 체)을 작성하십시오.\n"
+        f"5. 최근 14일 내 이미 다룬 story_key 목록: [{active_keys_text}]. "
+        "단순 재보도는 제외하고, 출시·가격 변경·규제 등 실질적 신규 사실이 있을 때만 "
+        "is_material_followup=true, followup_type=('출시'|'가격 변경'|'규제')로 작성하십시오.\n"
+        "6. 기준에 부합하는 신규 소식이 없으면 items를 빈 배열 []로 반환하십시오.\n\n"
+        f"1차 선별 통과 후보 목록:\n{candidates_json}\n"
+    )
+
+
+def extract_json_text(interaction: Any) -> str:
+    """Extract JSON response text safely from Gemini Interactions API response."""
+    direct = getattr(interaction, "output_text", None)
+    if isinstance(direct, str) and direct.strip():
+        raw = direct.strip()
+    else:
+        chunks: list[str] = []
+        for output in getattr(interaction, "outputs", []) or []:
+            text = getattr(output, "text", None)
+            if isinstance(text, str) and text.strip():
+                chunks.append(text.strip())
+        raw = "\n".join(chunks).strip()
+    if raw.startswith("```"):
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL).strip()
+    return raw
+
+
+def is_retryable_api_error(exc: Exception) -> bool:
+    """Detect HTTP 429, 503 service unavailable, timeouts, or transient overload errors."""
+    msg = str(exc).lower()
+    markers = (
+        "429",
+        "503",
+        "resource_exhausted",
+        "rate limit",
+        "quota",
+        "service_unavailable",
+        "high demand",
+        "unavailable",
+        "overloaded",
+        "timeout",
+        "timed out",
+    )
+    return any(marker in msg for marker in markers)
+
+
+def is_rate_limit_error(exc: Exception) -> bool:
+    """Detect HTTP 429 / quota limit specifically to allow short same-model retry."""
+    msg = str(exc).lower()
+    return any(m in msg for m in ("429", "resource_exhausted", "rate limit", "quota"))
+
+
+@contextmanager
+def _wall_clock_timeout(seconds: int) -> Iterator[None]:
+    """Enforce a hard POSIX wall-clock cap around SDK calls with internal retries."""
+    if not hasattr(signal, "SIGALRM"):
+        yield
+        return
+
+    def _raise_timeout(_signum: int, _frame: Any) -> None:
+        raise TimeoutError(f"Gemini call exceeded {seconds}s wall-clock timeout")
+
+    prev_handler = signal.signal(signal.SIGALRM, _raise_timeout)
+    signal.alarm(seconds)
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, prev_handler)
+
+
+def is_daily_quota_error(exc: Exception) -> bool:
+    """Detect daily RPD quota exhaustion so we switch fallback model immediately."""
+    msg = str(exc).lower()
+    return any(
+        m in msg
+        for m in (
+            "perday",
+            "per day",
+            "per_day",
+            "requestsperday",
+            "daily",
+            "rpd",
+        )
+    )
+
+
+def is_model_unavailable_error(exc: Exception) -> bool:
+    """Detect 404 / unsupported model errors so fallback chain skips gracefully."""
+    msg = str(exc).lower()
+    return any(
+        m in msg
+        for m in (
+            "404",
+            "not found",
+            "not_found",
+            "unsupported model",
+            "invalid model",
+            "does not exist",
+            "is not supported",
+        )
+    )
+
+
+def _create_genai_client(api_key: str) -> Any:
+    """Create google-genai Client with SDK-internal retries disabled to prevent 429 storms."""
+    from google import genai  # pylint: disable=import-outside-toplevel
+
+    try:
+        return genai.Client(
+            api_key=api_key,
+            http_options={"retry_options": {"attempts": 1}},
+        )
+    except Exception:  # noqa: BLE001
+        return genai.Client(api_key=api_key)
+
+
+def _pace_model_call(model_name: str, min_interval: float = MIN_CALL_INTERVAL_SECONDS) -> None:
+    """Enforce minimum spacing between consecutive calls to the same model to avoid RPM 429."""
+    last_ts = _LAST_MODEL_CALL_AT.get(model_name)
+    if last_ts is not None:
+        elapsed = time.monotonic() - last_ts
+        if elapsed < min_interval:
+            wait_sec = min_interval - elapsed
+            print(f"[Pace] Waiting {wait_sec:.1f}s before next {model_name} call...", flush=True)
+            time.sleep(wait_sec)
+    _LAST_MODEL_CALL_AT[model_name] = time.monotonic()
+
+
+def call_gemini_with_retry_and_fallback(
+    client: Any,
+    system_instruction: str,
+    prompt: str,
+    schema: dict[str, Any],
+    models: list[str] | None = None,
+    max_output_tokens: int = 8192,
+) -> tuple[str, str]:
+    """Call Gemini across ordered fallback models with RPD circuit-breaking and RPM pacing."""
+    model_chain = models if models is not None else resolve_model_chain()
+    http_timeout = float(os.getenv("GEMINI_HTTP_TIMEOUT", "45") or "45")
+    wall_timeout = int(os.getenv("GEMINI_WALL_TIMEOUT", "75") or "75")
+    last_error: Exception | None = None
+    saw_quota_error = False
+
+    for model_name in model_chain:
+        max_attempts = 3
+        rpm_retried = False
+        for attempt in range(1, max_attempts + 1):
+            _pace_model_call(model_name)
+            print(
+                f"[Gemini] Requesting {model_name} (attempt {attempt}/{max_attempts})...",
+                flush=True,
+            )
+            try:
+                with _wall_clock_timeout(wall_timeout):
+                    interaction = client.interactions.create(
+                        model=model_name,
+                        system_instruction=system_instruction,
+                        input=prompt,
+                        generation_config={
+                            "thinking_level": "low",
+                            "max_output_tokens": max_output_tokens,
+                        },
+                        response_format={
+                            "type": "text",
+                            "mime_type": "application/json",
+                            "schema": schema,
+                        },
+                        store=False,
+                        timeout=http_timeout,
+                    )
+                return extract_json_text(interaction), model_name
+            except Exception as exc:  # noqa: BLE001
+                last_error = exc
+                err_snippet = str(exc).replace("\n", " ")[:200]
+                if is_model_unavailable_error(exc):
+                    print(
+                        f"[Fallback] {model_name} unavailable ({err_snippet}); switching model immediately.",
+                        flush=True,
+                    )
+                    break
+                if is_rate_limit_error(exc):
+                    saw_quota_error = True
+                    if is_daily_quota_error(exc):
+                        print(
+                            f"[CircuitBreaker] {model_name} daily RPD quota exhausted ({err_snippet}); switching model immediately.",
+                            flush=True,
+                        )
+                        break
+                    if not rpm_retried and attempt < max_attempts:
+                        rpm_retried = True
+                        wait_sec = 18.0 + random.uniform(0.0, 2.0)
+                        print(
+                            f"[RPM-Wait] {model_name} hit 429 RPM limit ({err_snippet}); waiting {wait_sec:.1f}s once...",
+                            flush=True,
+                        )
+                        time.sleep(wait_sec)
+                        continue
+                    print(
+                        f"[Fallback] {model_name} still rate-limited ({err_snippet}); switching to next fallback model.",
+                        flush=True,
+                    )
+                    break
+                if is_retryable_api_error(exc):
+                    if attempt < max_attempts:
+                        wait_sec = (10.0 * attempt) + random.uniform(0.0, 2.0)
+                        print(
+                            f"[Retry] {model_name} transient error ({type(exc).__name__}: {err_snippet}); waiting {wait_sec:.1f}s...",
+                            flush=True,
+                        )
+                        time.sleep(wait_sec)
+                        continue
+                    print(
+                        f"[Fallback] {model_name} failed after {max_attempts} attempts ({type(exc).__name__}: {err_snippet}); switching to next fallback model.",
+                        flush=True,
+                    )
+                    break
+                raise
+
+    if saw_quota_error:
+        raise QuotaExhaustedError(f"All models exhausted quota/rate limits: {last_error}")
+    if last_error is not None:
+        raise last_error
+    return "", ""
+
+
+def parse_iso_date(date_text: str) -> datetime | None:
+    """Parse YYYY-MM-DD or ISO-8601 timestamp cleanly into UTC datetime."""
+    if not date_text:
+        return None
+    try:
+        cleaned = date_text.strip()
+        if len(cleaned) == 10:
+            return datetime.strptime(cleaned, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        dt = datetime.fromisoformat(cleaned.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def prune_expired_reports(
+    reported_map: dict[str, Any],
+    now_utc: datetime,
+    ttl_days: int = RETENTION_DAYS,
+) -> dict[str, Any]:
+    """Automatically remove tracking entries older than ttl_days (14-day window)."""
+    cutoff = now_utc - timedelta(days=ttl_days)
+    kept: dict[str, Any] = {}
+    for key, entry in reported_map.items():
+        if isinstance(entry, dict):
+            dt = parse_iso_date(str(entry.get("recorded_at") or entry.get("published_date") or ""))
+        else:
+            dt = parse_iso_date(str(entry))
+        if dt is None or dt >= cutoff:
+            kept[key] = entry
+    return kept
+
+
+def verify_live_source_url(url: str) -> bool:
+    """Verify source_url is not a 404/410 or generic index/changelog redirect."""
+    try:
+        resp = requests.get(
+            url,
+            headers=HTTP_HEADERS,
+            timeout=6,
+            allow_redirects=True,
+            stream=True,
+        )
+        if resp.status_code in (404, 410):
+            return False
+        final_path = urlparse(resp.url).path.rstrip("/").lower()
+        if final_path in ("", "/changelog", "/news", "/blog", "/articles", "/press"):
+            return False
+        return True
+    except requests.RequestException:
+        return True
+
+
+def is_clean_ai_news_item(item: AiNewsItem) -> bool:
+    """Enforce frontier lab scope, exclude robotics/clinical/wet-lab, and reject hype slop."""
+    if not item.is_frontier_infra_scope:
+        return False
+    combined = " ".join([item.title, item.topic, item.summary, item.takeaway])
+    lowered = combined.lower()
+    if any(banned in lowered for banned in EXCLUDED_DOMAIN_KEYWORDS):
+        return False
+    if item.lab == "Nvidia" and any(chip in lowered for chip in NVIDIA_CHIP_EXCLUSION_KEYWORDS):
+        return False
+    if any(slop in combined for slop in BANNED_SLOP_PHRASES):
+        return False
+    if not verify_live_source_url(item.source_url):
+        print(f"[SKIP dead/generic URL] {item.source_url}", flush=True)
+        return False
+    return True
+
+
+def load_reported() -> dict[str, Any]:
+    """Load 14-day rolling duplicate tracking registry."""
+    if not REPORTED_PATH.exists():
+        return {"reported": {}, "seen_urls": {}}
+    data = json.loads(REPORTED_PATH.read_text(encoding="utf-8"))
+    data.setdefault("reported", {})
+    data.setdefault("seen_urls", {})
+    return data
+
+
+def load_news_index() -> dict[str, Any]:
+    """Load structured AI news archive index JSON."""
+    if not INDEX_DATA_PATH.exists():
+        return {"items": []}
+    return json.loads(INDEX_DATA_PATH.read_text(encoding="utf-8"))
+
+
+def triage_ai_news_candidates(
+    client: Any,
+    active_story_keys: list[str],
+    candidates: list[dict[str, str]],
+) -> tuple[list[dict[str, str]], list[dict[str, str]], str, bool]:
+    """Stage 1: Use Gemini 3.5 Flash Lite to select worthy candidate indices in 80-item batches."""
+    triage_model = resolve_triage_model()
+    system_instruction = (
+        "당신은 프론티어 AI 연구소 및 AI 인프라 뉴스의 1차 선별(Triage)만 수행하는 엄격한 분류기입니다. "
+        "기사를 요약하거나 문장을 작성하지 말고, 규칙에 따라 카드화할 가치가 있는 후보의 idx 정수 목록만 JSON으로 반환하십시오."
+    )
+    schema = strip_schema_constraints(TriageSelectionResponse.model_json_schema())
+    schema["additionalProperties"] = False
+    selected: list[dict[str, str]] = []
+    triaged_ok: list[dict[str, str]] = []
+    quota_exhausted = False
+
+    total_chunks = (len(candidates) + TRIAGE_CHUNK_SIZE - 1) // TRIAGE_CHUNK_SIZE
+    for chunk_idx in range(total_chunks):
+        chunk = candidates[chunk_idx * TRIAGE_CHUNK_SIZE : (chunk_idx + 1) * TRIAGE_CHUNK_SIZE]
+        print(
+            f"[Triage] Stage 1 chunk {chunk_idx + 1}/{total_chunks} ({len(chunk)} candidates -> {triage_model})",
+            flush=True,
+        )
+        try:
+            raw_json, used_model = call_gemini_with_retry_and_fallback(
+                client=client,
+                system_instruction=system_instruction,
+                prompt=build_triage_prompt(active_story_keys, chunk),
+                schema=schema,
+                models=[triage_model],
+                max_output_tokens=1024,
+            )
+            triage_model = used_model or triage_model
+        except QuotaExhaustedError as exc:
+            print(f"[Triage] Stage 1 quota exhausted ({exc}); halting triage cleanly.", flush=True)
+            quota_exhausted = True
+            break
+        except Exception as exc:  # noqa: BLE001
+            if is_retryable_api_error(exc):
+                print(
+                    f"[Triage] Stage 1 chunk {chunk_idx + 1}/{total_chunks} failed ({type(exc).__name__}); "
+                    "leaving chunk unrecorded for retry.",
+                    flush=True,
+                )
+                continue
+            raise
+
+        triaged_ok.extend(chunk)
+        if not raw_json:
+            continue
+        try:
+            parsed = TriageSelectionResponse.model_validate_json(raw_json)
+        except ValidationError as exc:
+            print(f"[Triage] Invalid JSON schema response ({exc}); treating chunk as 0 selected.", flush=True)
+            continue
+
+        seen_idx: set[int] = set()
+        for idx in sorted(parsed.selected_indices):
+            if 0 <= idx < len(chunk) and idx not in seen_idx:
+                seen_idx.add(idx)
+                selected.append(chunk[idx])
+
+    print(
+        f"[Triage] Completed: triaged={len(triaged_ok)}/{len(candidates)}, selected={len(selected)}",
+        flush=True,
+    )
+    return selected, triaged_ok, triage_model, quota_exhausted
+
+
+def request_gemini_ai_news(
+    client: Any,
+    lookback_days: int,
+    active_story_keys: list[str],
+    candidates: list[dict[str, str]],
+    backfill_mode: bool = False,
+    target_month: str = "",
+) -> tuple[list[AiNewsItem], str, bool]:
+    """Stage 2: Call Gemini fallback chain in mega-batches (up to 35 triaged items per call)."""
+    system_instruction = (
+        "당신은 프론티어 AI 연구소와 컴퓨트 인프라 소식만 엄선해 카드 한 장으로 압축하는 중립적 리서치 에디터입니다. "
+        "어느 모델로 실행되든 summary와 takeaway의 모든 문장은 예외 없이 정중한 격식체('~습니다.', '~입니다.')로만 작성하고, "
+        "평서체('~다.', '~했다.', '~된다.')나 개조식('~함', '~임')은 절대 사용하지 마십시오. 1카드 1뉴스 원칙을 반드시 지키십시오."
+    )
+    schema = strip_schema_constraints(AiNewsBatchResponse.model_json_schema())
+    validated_items: list[AiNewsItem] = []
+    used_model = "none"
+    quota_exhausted = False
+
+    total_chunks = (len(candidates) + DRAFT_MEGA_BATCH_SIZE - 1) // DRAFT_MEGA_BATCH_SIZE
+    run_start = time.monotonic()
+    budget_sec = 1320 if backfill_mode else MAX_RUN_SECONDS
+
+    for chunk_idx in range(total_chunks):
+        if time.monotonic() - run_start > budget_sec:
+            print("[Budget] Time budget reached; saving items collected so far", flush=True)
+            break
+        chunk = candidates[
+            chunk_idx * DRAFT_MEGA_BATCH_SIZE : (chunk_idx + 1) * DRAFT_MEGA_BATCH_SIZE
+        ]
+        print(
+            f"[Draft] Stage 2 mega-batch {chunk_idx + 1}/{total_chunks} ({len(chunk)} selected candidates)",
+            flush=True,
+        )
+        try:
+            raw_json, used_model = call_gemini_with_retry_and_fallback(
+                client=client,
+                system_instruction=system_instruction,
+                prompt=build_prompt(
+                    lookback_days,
+                    active_story_keys,
+                    chunk,
+                    target_month=target_month,
+                ),
+                schema=schema,
+                max_output_tokens=8192,
+            )
+        except QuotaExhaustedError as exc:
+            print(f"[CircuitBreaker] Stage 2 halted: {exc}", flush=True)
+            quota_exhausted = True
+            break
+        except Exception as exc:  # noqa: BLE001
+            if is_retryable_api_error(exc):
+                print(
+                    f"[PartialSave] Stage 2 mega-batch {chunk_idx + 1}/{total_chunks} failed ({type(exc).__name__}); "
+                    "stopping remaining batches to preserve quota.",
+                    flush=True,
+                )
+                quota_exhausted = True
+                break
+            raise
+        if not raw_json:
+            continue
+        payload = json.loads(raw_json)
+        raw_items = payload.get("items", []) if isinstance(payload, dict) else []
+        if not isinstance(raw_items, list):
+            continue
+        for raw_item in raw_items:
+            try:
+                validated_items.append(AiNewsItem.model_validate(raw_item))
+            except ValidationError as exc:
+                print(f"[SKIP invalid schema item] {exc}", flush=True)
+    return validated_items, used_model, quota_exhausted
+
+
+def fixture_ai_news_items() -> list[AiNewsItem]:
+    """Provide deterministic fixture data for offline --dry-run-fixture tests."""
+    return [
+        AiNewsItem(
+            item_id="ANTHROPIC-20261217-API-PROMPT-CACHE",
+            story_key="ANTHROPIC-CLAUDE-API-PRICING",
+            lab="Anthropic",
+            topic="추론 · API 가격",
+            title="Anthropic, 장기 컨텍스트 프롬프트 캐싱 비용 구조 개편 발표",
+            published_date="2026-12-17",
+            summary=(
+                "Anthropic은 대규모 에이전트 워크플로우를 대상으로 프롬프트 캐시 읽기 단가를 "
+                "기존 대비 최대 50% 인하하고 기본 캐시 유지 시간을 확장했습니다. "
+                "신규 요금제는 API v1 워크스페이스 전역에 순차 적용됩니다."
+            ),
+            takeaway="다단계 코딩·리서치 에이전트의 반복 토큰 비용 부담을 완화하는 인프라 가격 조정입니다.",
+            source_name="Anthropic 공식 블로그",
+            source_url="https://www.anthropic.com/news",
+            is_material_followup=False,
+            followup_type="해당 없음",
+            is_frontier_infra_scope=True,
+        )
+    ]
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse CLI arguments for the AI news draft generator."""
+    parser = argparse.ArgumentParser(description="Generate SentryRadar card-first frontier AI news.")
+    parser.add_argument(
+        "--lookback-days",
+        type=int,
+        default=2,
+        help="Number of recent days to search for frontier AI releases.",
+    )
+    parser.add_argument(
+        "--month",
+        default="",
+        help="Optional target YYYY-MM month for historical backfill.",
+    )
+    parser.add_argument(
+        "--backfill-mode",
+        action="store_true",
+        help="Enable extended 22m time budget and non-fatal partial-save retries.",
+    )
+    parser.add_argument(
+        "--dry-run-fixture",
+        action="store_true",
+        help="Run offline verification with deterministic fixture data.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Prune stale records, pre-check feeds, call Gemini only if needed, update news_index.json."""
+    args = parse_args(argv)
+    now_utc = datetime.now(timezone.utc)
+    now_iso = now_utc.isoformat()
+
+    reported_payload = load_reported()
+    raw_reported: dict[str, Any] = reported_payload.get("reported", {})
+    raw_seen_urls: dict[str, Any] = reported_payload.get("seen_urls", {})
+
+    reported_map = prune_expired_reports(raw_reported, now_utc, ttl_days=RETENTION_DAYS)
+    seen_urls = prune_expired_reports(raw_seen_urls, now_utc, ttl_days=RETENTION_DAYS)
+    pruned_changed = (len(reported_map) != len(raw_reported)) or (
+        len(seen_urls) != len(raw_seen_urls)
+    )
+    reported_payload["reported"] = reported_map
+    reported_payload["seen_urls"] = seen_urls
+
+    active_story_keys = sorted(
+        {
+            str(entry.get("story_key", ""))
+            for entry in reported_map.values()
+            if isinstance(entry, dict) and entry.get("story_key")
+        }
+    )
+
+    triage_model = "none"
+    draft_model = "none"
+    triaged_candidates: list[dict[str, str]] = []
+    selected_candidates: list[dict[str, str]] = []
+    quota_exhausted = False
+
+    if args.dry_run_fixture:
+        candidates = fixture_ai_news_items()
+    else:
+        rss_candidates = collect_ai_news_candidates(
+            args.lookback_days,
+            reported_map,
+            seen_urls,
+            target_month=args.month.strip(),
+        )
+        if not rss_candidates:
+            print("No new frontier AI news candidates detected; skipping Gemini API call.")
+            print(
+                "[Summary] triage_model=none draft_model=none triaged=0 selected=0 created=0 quota_exhausted=false",
+                flush=True,
+            )
+            return 0
+
+        api_key = os.getenv("GEMINI_API_KEY", "").strip()
+        if not api_key:
+            raise RuntimeError("GEMINI_API_KEY environment variable is not set.")
+        client = _create_genai_client(api_key)
+
+        selected_candidates, triaged_candidates, triage_model, triage_quota_hit = (
+            triage_ai_news_candidates(
+                client=client,
+                active_story_keys=active_story_keys,
+                candidates=rss_candidates,
+            )
+        )
+        quota_exhausted = triage_quota_hit
+        if selected_candidates:
+            candidates, draft_model, draft_quota_hit = request_gemini_ai_news(
+                client=client,
+                lookback_days=args.lookback_days,
+                active_story_keys=active_story_keys,
+                candidates=selected_candidates,
+                backfill_mode=args.backfill_mode,
+                target_month=args.month.strip(),
+            )
+            quota_exhausted = quota_exhausted or draft_quota_hit
+        else:
+            candidates = []
+
+    index_payload = load_news_index()
+    index_items: list[dict[str, Any]] = index_payload.setdefault("items", [])
+    existing_ids = {str(entry.get("id", "")) for entry in index_items}
+    existing_source_urls = {str(entry.get("source_url", "")) for entry in index_items}
+
+    known_tags = load_topic_tags()
+    tags_before = list(known_tags)
+    created_count = 0
+    for item in candidates:
+        item.summary = enforce_formal_korean_style(item.summary)
+        item.takeaway = enforce_formal_korean_style(item.takeaway)
+        if item.item_id in reported_map or item.item_id in existing_ids:
+            print(f"[SKIP duplicate item_id] {item.item_id}")
+            continue
+        if item.source_url in existing_source_urls:
+            print(f"[SKIP duplicate source_url] {item.source_url}")
+            continue
+        if not is_clean_ai_news_item(item):
+            print(f"[SKIP excluded/filtered] {item.item_id}")
+            continue
+
+        story_exists = item.story_key in active_story_keys
+        is_followup = False
+        if story_exists:
+            if not item.is_material_followup or item.followup_type not in (
+                "출시",
+                "가격 변경",
+                "규제",
+            ):
+                print(f"[SKIP re-report without material update] {item.story_key}")
+                continue
+            is_followup = True
+
+        display_title = item.title
+        if is_followup and not display_title.startswith("[후속]"):
+            display_title = f"[후속] {display_title}"
+
+        clean_topic = normalize_single_topic(item.topic, known_tags)
+
+        reported_map[item.item_id] = {
+            "story_key": item.story_key,
+            "lab": item.lab,
+            "title": display_title,
+            "published_date": item.published_date,
+            "source_url": item.source_url,
+            "recorded_at": now_iso,
+        }
+        active_story_keys.append(item.story_key)
+        index_items.insert(
+            0,
+            {
+                "id": item.item_id,
+                "title": display_title,
+                "date": item.published_date,
+                "lab": item.lab,
+                "source_type": item.source_type,
+                "topic": clean_topic,
+                "summary": item.summary,
+                "takeaway": item.takeaway,
+                "source_name": normalize_publisher_name(item.source_name, item.source_url),
+                "source_url": item.source_url,
+                "is_followup": is_followup,
+            },
+        )
+        existing_ids.add(item.item_id)
+        existing_source_urls.add(item.source_url)
+        seen_urls[item.source_url] = now_iso
+        created_count += 1
+        print(f"[CREATED] {item.item_id} ({item.lab})")
+
+    # Persist all successfully triaged URLs (including rejected items) only when Stage 2 did not fail on quota.
+    # In backfill mode, if selected > 0 produced 0 cards, keep selected URLs unrecorded to avoid cache poisoning.
+    seen_added = 0
+    if not args.dry_run_fixture and not quota_exhausted and triaged_candidates:
+        skip_selected_urls: set[str] = set()
+        if (args.backfill_mode or args.month.strip()) and selected_candidates and created_count == 0:
+            skip_selected_urls = {
+                str(cand.get("url", "")).strip()
+                for cand in selected_candidates
+                if cand.get("url")
+            }
+            print(
+                f"[Guard] Backfill selected={len(selected_candidates)} but created=0; "
+                "skipping seen_urls recording for selected items.",
+                flush=True,
+            )
+        for cand in triaged_candidates:
+            cand_url = str(cand.get("url", "")).strip()
+            if cand_url and cand_url not in seen_urls and cand_url not in skip_selected_urls:
+                seen_urls[cand_url] = now_iso
+                seen_added += 1
+
+    if known_tags != tags_before:
+        TOPIC_TAGS_PATH.write_text(
+            json.dumps({"tags": known_tags}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    if created_count > 0:
+        REPORTED_PATH.write_text(
+            json.dumps(reported_payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        INDEX_DATA_PATH.write_text(
+            json.dumps(index_payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    elif seen_added > 0 or pruned_changed:
+        REPORTED_PATH.write_text(
+            json.dumps(reported_payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(f"Updated seen_urls (+{seen_added}) / pruned entries; no new frontier AI news cards created.")
+    else:
+        print("No new frontier AI news cards created.")
+
+    print(
+        f"[Summary] triage_model={triage_model} draft_model={draft_model} "
+        f"triaged={len(triaged_candidates)} selected={len(selected_candidates)} "
+        f"created={created_count} seen_added={seen_added} "
+        f"quota_exhausted={'true' if quota_exhausted else 'false'}",
+        flush=True,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
