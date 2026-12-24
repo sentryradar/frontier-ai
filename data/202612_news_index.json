@@ -1,6 +1,20 @@
 {
   "items": [
     {
+      "id": "ANTHROPIC-AGENTS-HUMAN-STRUGGLE-2026",
+      "title": "앤스로픽 내부적으로 AI 에이전트의 속도에 인간이 적응하기 어려워하는 모습 포착",
+      "original_title": "Inside Anthropic, Humans Struggle to Keep Up With AI Agents",
+      "date": "2026-12-23",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "에이전트",
+      "summary": "앤스로픽 내부에서 개발 중인 AI 에이전트들의 작동 속도와 효율성이 급격히 향상됨에 따라, 이를 관리하고 검토하는 인간 작업자의 적응으로 인한 어려움이 보고되었습니다. 해당 에이전트들이 수행하는 작업의 양과 처리 속도가 기존의 인간 중심의 워크플로우로 처리 가능한 수준을 넘어섰다는 분석이 제시되었습니다. 이는 AI 에이전트의 자율성과 처리 능력이 고도화됨에 따라 발생하는 인간-AI 협업 체계의 병목 현상을 보여주는 사례로 보고되었습니다.",
+      "takeaway": "AI 에이전트의 성능 향상이 실제 운영 환경에서 인간의 검토 속도가 병목이 되는 실질적인 운영적 한계에 직면했음을 시사합니다.",
+      "source_name": "WSJ",
+      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMnJvX3EzZDVXQjFlUUlKcFpTSGtoWFZoUlpvVHNfaGxCS240LVQwS2dlMGpJMGYzTjlnTTZ1WkxrX3Y2Y1ZCM1dqOTNmUXVfeUtOM0pndlhDZmkxRkVfWklkczluUXBEck10LXZiVEhqZXE4RkxTS0E3Yi1sNGVfaDU5dkFPOXpFRl9ocWZRcGM1QmJqclJVckVDVQ?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "2026-12-23-PERPLEXITY-FASTER-SESSIONS",
       "title": "Perplexity, 세션 속도 개선 기술 공개",
       "date": "2026-12-23",
