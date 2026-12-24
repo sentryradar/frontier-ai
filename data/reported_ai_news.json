@@ -524,6 +524,14 @@
       "published_date": "2026-12-22",
       "source_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQYXplMjd5QU1ka3ZVSVZ5TTRiaW1QZVlreWRaN3ZRUUdOOWNxS25fMWJpLWtGeHNIM2V1QTF3WTd5TkxDeXdrN3NPNTlxTHNRamNCWXFxWVdlbkI0aXVWYWZqNkFvbkNZWXp0aHJrdzVaWkVSQlBsZFVBYjJRRTZvNFRB?oc=5",
       "recorded_at": "2026-12-23T22:56:15.119401+00:00"
+    },
+    "ANTHROPIC-AGENTS-HUMAN-STRUGGLE-2026": {
+      "story_key": "ANTHROPIC-AGENTS-HUMAN-STRUGGLE",
+      "lab": "Anthropic",
+      "title": "앤스로픽 내부적으로 AI 에이전트의 속도에 인간이 적응하기 어려워하는 모습 포착",
+      "published_date": "2026-12-23",
+      "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMnJvX3EzZDVXQjFlUUlKcFpTSGtoWFZoUlpvVHNfaGxCS240LVQwS2dlMGpJMGYzTjlnTTZ1WkxrX3Y2Y1ZCM1dqOTNmUXVfeUtOM0pndlhDZmkxRkVfWklkczluUXBEck10LXZiVEhqZXE4RkxTS0E3Yi1sNGVfaDU5dkFPOXpFRl9ocWZRcGM1QmJqclJVckVDVQ?oc=5",
+      "recorded_at": "2026-12-24T13:18:14.074235+00:00"
     }
   },
   "seen_urls": {
@@ -1205,6 +1213,9 @@
     "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE96dEZsSXJfVVNyV20xVEMtRlJoM015dFJsUjdkU3dhRmFYSGdPWnBidTBjSkNSeE05akptbEM4RFFicjVuY1ZrSUN2SEQ0X0pwRWtoLW9vaTRERnBsZ1Fycml0MVc3bGs?oc=5": "2026-12-24T12:06:07.084648+00:00",
     "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5NcEROVmFtcnFWSzl4XzdwNGVxeUpURmlESUw4SkxQa2hqM1FpX2ZhYnZSTm1UbWhHZGJsXzJ1MWNHT0VzV2JSdEVsZXRRN0ZiRE9pTXNSZWszQjBIT2FCY0xwbUg3Zzg?oc=5": "2026-12-24T12:06:07.084648+00:00",
     "https://news.google.com/rss/articles/CBMic0FVX3lxTE1wNkNVcW9TaG9rb1hKeFNZZGpROENjTjFWank1Zi01WFpoTzl5MnVmbmlCYWJPQk15UHZkV29aM0lZbUZKLWRtSEI4Y3BGT3hxdnlqQkpJY2V2cWpJZ0hsbnJIYy1mcEZjaDRzVmdySjJzeTQ?oc=5": "2026-12-24T12:06:07.084648+00:00",
-    "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xQ0tnNnk0VWQ4NGkwYy1uRi1NdUFBR0JxRmtWVElDSTJDN2JrUHRLRU9tT05LWnJCVmZOLXduUC14LUhBdTdZUWNFSFJGOE5BaXRPNg?oc=5": "2026-12-24T12:06:07.084648+00:00"
+    "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xQ0tnNnk0VWQ4NGkwYy1uRi1NdUFBR0JxRmtWVElDSTJDN2JrUHRLRU9tT05LWnJCVmZOLXduUC14LUhBdTdZUWNFSFJGOE5BaXRPNg?oc=5": "2026-12-24T12:06:07.084648+00:00",
+    "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMnJvX3EzZDVXQjFlUUlKcFpTSGtoWFZoUlpvVHNfaGxCS240LVQwS2dlMGpJMGYzTjlnTTZ1WkxrX3Y2Y1ZCM1dqOTNmUXVfeUtOM0pndlhDZmkxRkVfWklkczluUXBEck10LXZiVEhqZXE4RkxTS0E3Yi1sNGVfaDU5dkFPOXpFRl9ocWZRcGM1QmJqclJVckVDVQ?oc=5": "2026-12-24T13:18:14.074235+00:00",
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTE8tZUExZ0g5a2FldWFHNnRRdjNVZUQyUGFGWHpVSFlqSWtfOHZzWXZQVGtoank1SVhxTnluaUZuTlZEVGpqUHZ4MldWVjlmZklWZXRFM0RweXRKdFVLcHFWY2d3SmdzUnNEcWNMMzFtZEk2YVdPNzZr?oc=5": "2026-12-24T13:18:14.074235+00:00",
+    "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss": "2026-12-24T13:18:14.074235+00:00"
   }
 }
