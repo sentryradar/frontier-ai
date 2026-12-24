@@ -27,8 +27,14 @@ INDEX_DATA_PATH = ROOT_DIR / "data" / "news_index.json"
 TOPIC_TAGS_PATH = ROOT_DIR / "data" / "topic_tags.json"
 
 DEFAULT_TRIAGE_MODEL = "gemini-3.5-flash-lite"
-DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
+LEGACY_DRAFT_MODEL_CHAIN: tuple[str, ...] = (
+    "gemini-4-hydrogen",
+    "gemini-helium",
+    "gemini-3.8-flash",
+)
+DEFAULT_GEMINI_MODEL = "gemma-4-31b-it"
 DEFAULT_DRAFT_MODEL_CHAIN: tuple[str, ...] = (
+    "gemma-4-31b-it",
     "gemini-4-hydrogen",
     "gemini-helium",
     "gemini-3.8-flash",
@@ -459,7 +465,7 @@ class AiNewsItem(BaseModel):
     topic: str = Field(..., min_length=2, max_length=32)
     title: str = Field(..., min_length=8, max_length=140)
     published_date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
-    summary: str = Field(..., min_length=120, max_length=520)
+    summary: str = Field(..., min_length=160, max_length=560)
     takeaway: str = Field(..., min_length=12, max_length=220)
     source_name: str = Field(..., min_length=2, max_length=60)
     source_url: str = Field(..., min_length=12, max_length=400)
@@ -787,6 +793,54 @@ def build_triage_prompt(
     )
 
 
+def enrich_selected_candidates_with_body(
+    candidates: list[dict[str, str]],
+    max_chars: int = 2500,
+) -> list[dict[str, str]]:
+    """Fetch public article body excerpts for Stage 1-selected candidates to preserve key facts and terms."""
+    import html as html_lib
+
+    enriched_list: list[dict[str, str]] = []
+    browser_headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        )
+    }
+    for cand in candidates:
+        enriched = dict(cand)
+        url = str(cand.get("url", "")).strip()
+        host = urlparse(url).netloc.lower()
+        if not url or host == "news.google.com" or host.endswith(".news.google.com"):
+            enriched_list.append(enriched)
+            continue
+        try:
+            resp = requests.get(url, headers=browser_headers, timeout=6)
+            if not resp.ok or "text/html" not in resp.headers.get("Content-Type", "").lower():
+                enriched_list.append(enriched)
+                continue
+            article_match = re.search(r"(?is)<article\b.*?</article>", resp.text)
+            raw_html = article_match.group(0) if article_match else resp.text
+            cleaned_html = re.sub(
+                r"(?is)<(script|style|noscript|header|footer|nav|aside|svg)\b.*?</\1>",
+                " ",
+                raw_html,
+            )
+            text = html_lib.unescape(re.sub(r"<[^>]+>", " ", cleaned_html))
+            text = re.sub(r"\s+", " ", text).strip()
+            current_snippet = str(cand.get("snippet", ""))
+            if len(text) >= 300 and len(text) > len(current_snippet):
+                enriched["snippet"] = text[:max_chars]
+                print(
+                    f"[BodyFetch] Enriched {host} ({len(current_snippet)} -> {len(enriched['snippet'])} chars)",
+                    flush=True,
+                )
+        except requests.RequestException:
+            pass
+        enriched_list.append(enriched)
+    return enriched_list
+
+
 def build_prompt(
     lookback_days: int,
     active_story_keys: list[str],
@@ -824,12 +878,13 @@ def build_prompt(
         "문체·어조 강제 통일 규칙 (어느 모델로 실행되든 반드시 준수):\n"
         "- summary와 takeaway의 모든 문장은 예외 없이 정중한 격식체('~습니다.', '~입니다.')로만 종결하십시오.\n"
         "- 평서체('~다.', '~했다.', '~된다.', '~있다.'), 개조식('~함', '~임'), 해요체('~요.'), 감정적 과장 수식어는 절대 사용하지 마십시오.\n"
+        "- 단정적·과장된 평가 금지: 특히 독립 검증이 끝나지 않은 연구 주장이나 단일 기업 발표에 대해 '인간의 한계를 넘어섰다', '완전히 해결했다', '시장을 장악했다' 같은 단정 표현을 쓰지 마십시오. '~라고 주장했습니다', '~로 보고되었습니다', '공식 검증이 남아 있습니다'처럼 출처 귀속과 검증 상태를 객관적으로 서술하십시오.\n"
         "- 사실·수치·기능·영향 중심의 건조하고 객관적인 리서치 에디터 어조를 일관되게 유지하십시오.\n\n"
         "출처 및 카드 압축 작성 원칙 (Google Search 그라운딩 미사용):\n"
         "1. 아래 1차 선별을 통과한 후보 목록의 URL과 사실만 바탕으로 작성하고, 후보에 없는 수치나 URL을 지어내지 마십시오.\n"
         "2. 공신력 검증 및 source_type: tier1_official(연구소 공식 블로그·뉴스룸)은 source_type='공식', tier2_wire/tier3_media(신뢰 통신사·전문 매체)는 source_type='뉴스'로 표기하십시오. tier3_media 미만 출처는 절대 포함하지 마십시오.\n"
         "3. 태그 규칙: topic에는 '/'로 여러 주제를 묶지 말고 반드시 단일 태그(예: '모델 출시', '추론', '에이전트', '멀티모달', 'AI 규제', 'AI 윤리', '안전성', '인프라', '검색', '개발 도구', '기업 도입', '오픈소스', '투자·파트너십') 1개만 작성하십시오.\n"
-        "4. 요약 길이(2~5줄): summary는 PC 기준 최소 2줄~최대 5줄(120~520자, 모든 문장 '~습니다/~입니다' 체)로 배경·핵심 수치·기능을 충실히 요약하고, takeaway에 1줄 테크 시사점('~습니다/~입니다' 체)을 작성하십시오.\n"
+        "4. 요약 길이(최소 3줄~최대 5줄) 및 핵심 키워드 보존: summary는 PC 기준 최소 3줄~최대 5줄(180~520자, 최소 3문장, 모든 문장 '~습니다/~입니다' 체)로 작성하십시오. 기사에 등장하는 핵심 고유명사(구체적 문제명·모델명·버전·기술/도구명·검증 기관명)와 핵심 수치(가격·분량·성능·일정)를 절대 빠뜨리지 말고 구체적으로 반영하십시오. takeaway에는 과장 없이 1줄 테크 시사점('~습니다/~입니다' 체)을 작성하십시오.\n"
         f"5. 최근 14일 내 이미 다룬 story_key 목록: [{active_keys_text}]. "
         "단순 재보도는 제외하고, 출시·가격 변경·규제 등 실질적 신규 사실이 있을 때만 "
         "is_material_followup=true, followup_type=('출시'|'가격 변경'|'규제')로 작성하십시오.\n"
@@ -983,14 +1038,16 @@ def call_gemini_with_retry_and_fallback(
             )
             try:
                 with _wall_clock_timeout(wall_timeout):
+                    gen_config: dict[str, Any] = {
+                        "max_output_tokens": max_output_tokens,
+                    }
+                    if not model_name.startswith("gemma"):
+                        gen_config["thinking_level"] = "low"
                     interaction = client.interactions.create(
                         model=model_name,
                         system_instruction=system_instruction,
                         input=prompt,
-                        generation_config={
-                            "thinking_level": "low",
-                            "max_output_tokens": max_output_tokens,
-                        },
+                        generation_config=gen_config,
                         response_format={
                             "type": "text",
                             "mime_type": "application/json",
@@ -1401,11 +1458,12 @@ def main(argv: list[str] | None = None) -> int:
         )
         quota_exhausted = triage_quota_hit
         if selected_candidates:
+            enriched_selected = enrich_selected_candidates_with_body(selected_candidates)
             candidates, draft_model, draft_quota_hit = request_gemini_ai_news(
                 client=client,
                 lookback_days=args.lookback_days,
                 active_story_keys=active_story_keys,
-                candidates=selected_candidates,
+                candidates=enriched_selected,
                 backfill_mode=args.backfill_mode,
                 target_month=args.month.strip(),
             )
