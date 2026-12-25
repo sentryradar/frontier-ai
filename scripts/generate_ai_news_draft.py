@@ -41,7 +41,9 @@ DEFAULT_DRAFT_MODEL_CHAIN: tuple[str, ...] = (
 )
 TRIAGE_CHUNK_SIZE = 80
 DRAFT_MEGA_BATCH_SIZE = 35
+DRAFT_GEMMA_BATCH_SIZE = 5
 MIN_CALL_INTERVAL_SECONDS = 13.0
+GEMMA_BACKFILL_CALL_INTERVAL_SECONDS = 65.0
 RETENTION_DAYS = 14
 MAX_RUN_SECONDS = 780
 
@@ -794,6 +796,20 @@ def _month_bounds(target_month: str) -> tuple[str, str]:
     return start, end
 
 
+def _month_5day_windows(target_month: str) -> list[tuple[str, str]]:
+    """Split YYYY-MM into 6 five-day windows to avoid Google News RSS 100-item cap."""
+    start, next_month = _month_bounds(target_month)
+    ym = start[:7]
+    return [
+        (f"{ym}-01", f"{ym}-06"),
+        (f"{ym}-06", f"{ym}-11"),
+        (f"{ym}-11", f"{ym}-16"),
+        (f"{ym}-16", f"{ym}-21"),
+        (f"{ym}-21", f"{ym}-26"),
+        (f"{ym}-26", next_month),
+    ]
+
+
 def collect_ai_news_candidates(
     lookback_days: int,
     reported_map: dict[str, Any],
@@ -803,15 +819,16 @@ def collect_ai_news_candidates(
     """Pre-check public RSS and Atom feeds for unseen frontier AI candidates."""
     if target_month:
         import urllib.parse
-        start_str, end_str = _month_bounds(target_month)
-        queries = [
-            ("Google News Labs Backfill", f"(OpenAI OR Anthropic OR DeepMind OR Gemini OR Claude OR GPT OR DeepSeek OR Kimi OR Grok OR Mistral OR Qwen OR Perplexity) after:{start_str} before:{end_str}", "hl=en-US&gl=US&ceid=US:en"),
-            ("Google News AI KR Backfill", f"(OpenAI OR 앤트로픽 OR 딥마인드 OR 제미나이 OR 클로드 OR 딥시크 OR AI 윤리 OR AI 규제) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com) after:{start_str} before:{end_str}", "hl=ko&gl=KR&ceid=KR:ko"),
-            ("Google News AI CN Backfill", f"(DeepSeek OR Kimi OR Qwen OR 通义千问) (site:jiqizhixin.com OR site:qbitai.com OR site:36kr.com) after:{start_str} before:{end_str}", "hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
+        windows = _month_5day_windows(target_month)
+        base_queries = [
+            ("Google News Labs Backfill", "(OpenAI OR Anthropic OR DeepMind OR Gemini OR Claude OR GPT OR DeepSeek OR Kimi OR Grok OR Mistral OR Qwen OR Perplexity)", "hl=en-US&gl=US&ceid=US:en"),
+            ("Google News AI KR Backfill", "(OpenAI OR 앤트로픽 OR 딥마인드 OR 제미나이 OR 클로드 OR 딥시크 OR AI 윤리 OR AI 규제) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)", "hl=ko&gl=KR&ceid=KR:ko"),
+            ("Google News AI CN Backfill", "(DeepSeek OR Kimi OR Qwen OR 通义千问) (site:jiqizhixin.com OR site:qbitai.com OR site:36kr.com)", "hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
         ]
         feeds = [
-            (lbl, f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&{loc}")
-            for lbl, q, loc in queries
+            (f"{lbl} ({w_start[5:]}~{w_end[5:]})", f"https://news.google.com/rss/search?q={urllib.parse.quote(f'{q} after:{w_start} before:{w_end}')}&{loc}")
+            for lbl, q, loc in base_queries
+            for w_start, w_end in windows
         ]
     else:
         gn_days = max(lookback_days, 3)
@@ -859,8 +876,11 @@ def collect_ai_news_candidates(
         added_from_feed = 0
         try:
             if "news.google.com" in feed_url:
-                time.sleep(0.8)
+                time.sleep(1.2 if target_month else 0.8)
             resp = requests.get(feed_url, headers=HTTP_HEADERS, timeout=10)
+            if target_month and resp.status_code == 503:
+                time.sleep(3.0)
+                resp = requests.get(feed_url, headers=HTTP_HEADERS, timeout=10)
             if not resp.ok:
                 print(f"[Feed] {source_label}: HTTP {resp.status_code}", flush=True)
                 continue
@@ -1182,6 +1202,7 @@ def call_gemini_with_retry_and_fallback(
     schema: dict[str, Any],
     models: list[str] | None = None,
     max_output_tokens: int = 8192,
+    gemma_min_interval: float | None = None,
 ) -> tuple[str, str]:
     """Call Gemini across ordered fallback models with RPD circuit-breaking and RPM pacing."""
     model_chain = models if models is not None else resolve_model_chain()
@@ -1193,8 +1214,13 @@ def call_gemini_with_retry_and_fallback(
     for model_name in model_chain:
         max_attempts = 3
         rpm_retried = False
+        pace_interval = (
+            gemma_min_interval
+            if (gemma_min_interval is not None and model_name.startswith("gemma"))
+            else MIN_CALL_INTERVAL_SECONDS
+        )
         for attempt in range(1, max_attempts + 1):
-            _pace_model_call(model_name)
+            _pace_model_call(model_name, min_interval=pace_interval)
             print(
                 f"[Gemini] Requesting {model_name} (attempt {attempt}/{max_attempts})...",
                 flush=True,
@@ -1450,19 +1476,23 @@ def request_gemini_ai_news(
     used_model = "none"
     quota_exhausted = False
 
-    total_chunks = (len(candidates) + DRAFT_MEGA_BATCH_SIZE - 1) // DRAFT_MEGA_BATCH_SIZE
+    is_gemma_backfill = bool((backfill_mode or target_month) and resolve_model_chain()[0].startswith("gemma"))
+    batch_size = DRAFT_GEMMA_BATCH_SIZE if is_gemma_backfill else DRAFT_MEGA_BATCH_SIZE
+    gemma_interval = GEMMA_BACKFILL_CALL_INTERVAL_SECONDS if is_gemma_backfill else None
+
+    total_chunks = (len(candidates) + batch_size - 1) // batch_size
     run_start = time.monotonic()
-    budget_sec = 1320 if backfill_mode else MAX_RUN_SECONDS
+    budget_sec = 2100 if is_gemma_backfill else (1320 if backfill_mode else MAX_RUN_SECONDS)
 
     for chunk_idx in range(total_chunks):
         if time.monotonic() - run_start > budget_sec:
             print("[Budget] Time budget reached; saving items collected so far", flush=True)
             break
         chunk = candidates[
-            chunk_idx * DRAFT_MEGA_BATCH_SIZE : (chunk_idx + 1) * DRAFT_MEGA_BATCH_SIZE
+            chunk_idx * batch_size : (chunk_idx + 1) * batch_size
         ]
         print(
-            f"[Draft] Stage 2 mega-batch {chunk_idx + 1}/{total_chunks} ({len(chunk)} selected candidates)",
+            f"[Draft] Stage 2 batch {chunk_idx + 1}/{total_chunks} ({len(chunk)} selected candidates, gemma_safe={is_gemma_backfill})",
             flush=True,
         )
         try:
@@ -1477,6 +1507,7 @@ def request_gemini_ai_news(
                 ),
                 schema=schema,
                 max_output_tokens=8192,
+                gemma_min_interval=gemma_interval,
             )
         except QuotaExhaustedError as exc:
             print(f"[CircuitBreaker] Stage 2 halted: {exc}", flush=True)
@@ -1621,7 +1652,10 @@ def main(argv: list[str] | None = None) -> int:
         )
         quota_exhausted = triage_quota_hit
         if selected_candidates:
-            enriched_selected = enrich_selected_candidates_with_body(selected_candidates)
+            is_gemma_bf = bool((args.backfill_mode or args.month.strip()) and resolve_model_chain()[0].startswith("gemma"))
+            enriched_selected = enrich_selected_candidates_with_body(
+                selected_candidates, max_chars=1200 if is_gemma_bf else 2500
+            )
             candidates, draft_model, draft_quota_hit = request_gemini_ai_news(
                 client=client,
                 lookback_days=args.lookback_days,
