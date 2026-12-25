@@ -564,6 +564,86 @@
       "published_date": "2026-11-02",
       "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VR3oxdk1UcmphMkNDb1JRZFBCV0xJY1lmc3NGWkp6WlFTbXNKTzFRcGVWYXpLZk9MQkVEdXp0RWdiOEtYY0ZEdkIxc01DVFpyUXJ1bWl4WG01Z2hSY3c?oc=5",
       "recorded_at": "2026-12-24T19:14:24.891342+00:00"
+    },
+    "OPENAI-GPT6-SOL-LUNA": {
+      "story_key": "OPENAI-GPT6-SOL-LUNA",
+      "lab": "OpenAI",
+      "title": "OpenAI, GPT-6 Sol 및 Luna 모델 공개",
+      "published_date": "2026-12-23",
+      "source_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB4SldKWWgzNDExSThTZW9MRTQ5WHE3VFRZMl9oSjIzaVhuZEZaY1ZSUTFxZTJFaFpUanlncTQySUg5SlRGVnNkQXZ0S3IxLWJScXNkLXY2Z3Jzbk5WR0UwSFp0NmUxN3c?oc=5",
+      "recorded_at": "2026-12-25T09:49:38.364622+00:00"
+    },
+    "MISTRAL-DISCOVERY-RESEARCH": {
+      "story_key": "MISTRAL-DISCOVERY-RESEARCH",
+      "lab": "Mistral AI",
+      "title": "Mistral AI, 오픈 사이언스 연구팀 Mistral Discovery 설립",
+      "published_date": "2026-12-22",
+      "source_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBmQzBHdzVPY2ZRcFNJd1BvdlNGMVFER1lUblNoN1Fvak1NS1pEcF9YSkwwcEgtcEc4UHJSU3NkcXI5TXU0VG5Dd2xqSFF1RlVzVzdUOA?oc=5",
+      "recorded_at": "2026-12-25T09:49:38.364622+00:00"
+    },
+    "MISTRAL-5-NANO-AND-FLASH-2026-12-17": {
+      "story_key": "MISTRAL-5-NANO-FLASH",
+      "lab": "Mistral AI",
+      "title": "Mistral AI, Mistral 5. Nano 및 Flash 공개",
+      "published_date": "2026-12-17",
+      "source_url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1YWDhqNkZNZzBMMUJmMWNER25Ma2lZXzVnUzB1TnpIV0FZNENwNjNHdEJPYUQzcDRWS3RxRXdfWHZHVktLcjI1THZ3?oc=5",
+      "recorded_at": "2026-12-25T09:49:38.364622+00:00"
+    },
+    "OPENAI-MEET-SKYDIVE-2026-12-14": {
+      "story_key": "OPENAI-SKYDIVE",
+      "lab": "OpenAI",
+      "title": "OpenAI, 신규 프로젝트 Skydive 공개",
+      "published_date": "2026-12-14",
+      "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5FUDhpTUxfekhMVVBXLVc4cUVRRUF3TEdMNVZHYmpaWUZIeWp2WGw1YWN1YWhsUi1TWi1uNmpyLXY1MENWOWp5WG5TZXg2SFU?oc=5",
+      "recorded_at": "2026-12-25T09:49:38.364622+00:00"
+    },
+    "GDM-CANOS-PST-SWITCH-20261211": {
+      "story_key": "GDM-CANOS-PST-SWITCH",
+      "lab": "Google DeepMind",
+      "title": "Google DeepMind, CANOS-PST 및 CANOS-Switch로 전력망 혼잡 완화 기술 공개",
+      "published_date": "2026-12-11",
+      "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORjdCcktHNGhObmN1UDRaNk10UF9zOGZ3LVRUMzBWUUt3Mlltb2NfMk53N2F5dUNWYWFOMjFrTkllRnRMNG9ZZmVoc1lFWjhIQnJXenl0a1ZYY1JwdDdlelBRRkthYjE3eEVTTzlmYXFjR2RQRkluUFVkUVFmZzE2THlhT0ttOWlGMXdjZjln?oc=5",
+      "recorded_at": "2026-12-25T09:49:38.364622+00:00"
+    },
+    "AMAZON-BEDROCK-CLAUDE-MANAGED-AGENTS-20261211": {
+      "story_key": "AMAZON-BEDROCK-CLAUDE-MANAGED-AGENTS",
+      "lab": "Amazon",
+      "title": "Amazon Web Services, Amazon Bedrock용 Claude Managed Agents 프리뷰 출시",
+      "published_date": "2026-12-11",
+      "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaGNCY0lwbFlIemw5N01SVV82cEgtbnAtR1B0dHVHN2U2OEd5T1JzZkJsT2lvSXJKd05YeVUzcThhUWhPYU1pYW1RbUJoTVluOWhfTUZ0RXdqam9Fd0xjSkRkRTBLakZRXzBHRm93NVQxT1JBZElGaU10ZkZKT3FZQlE3THVFOTFzbm1sSGZIb0NuRUdwOGRNcEIwY0dQZzdwT3dfa0I1dWVKbW8?oc=5",
+      "recorded_at": "2026-12-25T09:49:38.364622+00:00"
+    },
+    "OPENAI-GPT63-ASTRA-SYSTEM-CARD-20261211": {
+      "story_key": "OPENAI-GPT63-ASTRA-SYSTEM-CARD",
+      "lab": "OpenAI",
+      "title": "OpenAI, GPT-6.3 Astra 시스템 카드 공식 공개",
+      "published_date": "2026-12-11",
+      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBvVDE3ZC1SV0Y2UVRmQ0lXWWVnRnBjeDZ4alN5UUhTWFJ0R0dzVVpyQk5Mem14MkJuWHB0Ml9EZjRQRWZrV0FOSE1KRnBibTI3X293by1pcGI4bnNaY0E?oc=5",
+      "recorded_at": "2026-12-25T09:49:38.364622+00:00"
+    },
+    "OPENAI-FINANCIALS-NEW-MODELS": {
+      "story_key": "OPENAI-FINANCIALS-NEW-MODELS",
+      "lab": "OpenAI",
+      "title": "OpenAI 재무 자료, 신규 모델 출시에 대한 높은 의존도 시사",
+      "published_date": "2026-12-11",
+      "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVzBZNVZheHkwbkhYM2wzMV9BenFzcnpUd1FxVjV0bDcwQTlCTk5ndHRLWjMzNTExeEE5THZJOUJfWHprRVl0MWQzZ0lOZmJKaU1qcmU3WGhQRHBQNGQ5SVBzbVRSZ2htMXBFLWdPdVZCb2g2UVVaX0h3QXhoNUZBdEtySHZYVjJxVTJxSTdZRjRkZTFoSEdRMFJQc3hmazVpbWVKUm1QUE9iMmFLV1E?oc=5",
+      "recorded_at": "2026-12-25T09:49:38.364622+00:00"
+    },
+    "OPENAI-CHINA-SUBSIDIARY": {
+      "story_key": "OPENAI-CHINA-SUBSIDIARY",
+      "lab": "OpenAI",
+      "title": "OpenAI, 중국 본토에 첫 자회사 설립",
+      "published_date": "2026-12-11",
+      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxON0JPblJjX09SX1NXRnVsdDNiY00xSTFUV0owdElWQWl0TzdMU3A0S0JsSEpET1ZlbFFGX2taQXlINGtTazdxRmZMTjJmY1FDa3c0M3BRVUJsWElCU2dVaG5aLVRyVnRSdW5OM1JWeUpPRTVFZFJaWnAxTEFDenE2cUZCbVF6RUZwcERHa2RueEhSU1ViR18wZkNB?oc=5",
+      "recorded_at": "2026-12-25T09:49:38.364622+00:00"
+    },
+    "ANTHROPIC-CATASTROPHIC-RISK-ASSESSMENT": {
+      "story_key": "ANTHROPIC-CATASTROPHIC-RISK-ASSESSMENT",
+      "lab": "Anthropic",
+      "title": "Anthropic, 치명적 AI 위험 평가 상향 및 CEO의 기술 업계 리더 비판",
+      "published_date": "2026-12-11",
+      "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdzA2Q2pEX0ZhQVV6Q1hUenV2cDRUd3lmZXhxV0VkY2xMd2luZURqQS10RnhJYWFVUFY3NGtJX3llSVBLMkhTaHRLeDdieldWdjhQbUwyRU5iOXJZV3QxblJINzVIVnh3U3hCT2NhdkQwXzRPRTdGZmdlZmxyTjJ2Y3FJeUpwQm04ZFB1d19kdWFtY2taSXJHTmd3ajg0bUs4eTZ3dllfQjdQQjNWMzFyRzIwd2d5M2hH?oc=5",
+      "recorded_at": "2026-12-25T09:49:38.364622+00:00"
     }
   },
   "seen_urls": {
@@ -1363,6 +1443,16 @@
     "https://news.google.com/rss/articles/CBMiY0FVX3lxTE50UXRvZmVqakNObjZxNmZ4alBldVFDMERtbkMtajY5bmpqNXdmRER5VVNnMXdWZDAzNGlZdVlhMlNXNTVWWGJoWXphS3MyanNFczhfN25iRjFaV3dBM2dkdFNDVQ?oc=5": "2026-12-25T04:18:02.300711+00:00",
     "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9JS2FZU3Z5M2RRMUFqLXdlMzZkVXFYQWF0WDlkdXhERmw3QWtMeEVyVFY2cnBCZjJaekk2UkE5Nmp5NTdIV21lWHNjODVjS3VtMEFWOU5ZV1FRQW9o?oc=5": "2026-12-25T05:18:02.231782+00:00",
     "https://news.google.com/rss/articles/CBMipwFBVV95cUxOamt2ZncxSUNIYnpGVGpFeXJVbTFPbkFya2VISDFoS25XN3pqODZ0aEw2dDA1RU00NkJKSHZiU0Jaek1FM2g5UGNIdGdtSWZPZ1pMUTNSdnExWUpjVW9fUWQ1akJPSDk1UFZtTmpGSndtLTlTaTV0ckEzaU16M21KZmpoN0phdDBaejczYnJLM3hzd1gybi1CT3k2TGFqRWVpWHZxekM2OA?oc=5": "2026-12-25T05:18:02.231782+00:00",
-    "https://news.google.com/rss/articles/CBMif0FVX3lxTE1EaEk1bWhmSTRlN0pZUjBpekVaMmZTZnN4Z0prempZakZuTkdsRGgyaDFDWUFCUkQ4cVRFUmFNNHRKSzhwZUZZZFpmWXZ5WFJTNFB6YVdKakVPdnhXV1FSelhUWXFXRDlMSklUdG8xZnVXMnNKY211MWxweUxJLTA?oc=5": "2026-12-25T06:18:05.230404+00:00"
+    "https://news.google.com/rss/articles/CBMif0FVX3lxTE1EaEk1bWhmSTRlN0pZUjBpekVaMmZTZnN4Z0prempZakZuTkdsRGgyaDFDWUFCUkQ4cVRFUmFNNHRKSzhwZUZZZFpmWXZ5WFJTNFB6YVdKakVPdnhXV1FSelhUWXFXRDlMSklUdG8xZnVXMnNKY211MWxweUxJLTA?oc=5": "2026-12-25T06:18:05.230404+00:00",
+    "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB4SldKWWgzNDExSThTZW9MRTQ5WHE3VFRZMl9oSjIzaVhuZEZaY1ZSUTFxZTJFaFpUanlncTQySUg5SlRGVnNkQXZ0S3IxLWJScXNkLXY2Z3Jzbk5WR0UwSFp0NmUxN3c?oc=5": "2026-12-25T09:49:38.364622+00:00",
+    "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBmQzBHdzVPY2ZRcFNJd1BvdlNGMVFER1lUblNoN1Fvak1NS1pEcF9YSkwwcEgtcEc4UHJSU3NkcXI5TXU0VG5Dd2xqSFF1RlVzVzdUOA?oc=5": "2026-12-25T09:49:38.364622+00:00",
+    "https://news.google.com/rss/articles/CBMiSkFVX3lxTE1YWDhqNkZNZzBMMUJmMWNER25Ma2lZXzVnUzB1TnpIV0FZNENwNjNHdEJPYUQzcDRWS3RxRXdfWHZHVktLcjI1THZ3?oc=5": "2026-12-25T09:49:38.364622+00:00",
+    "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5FUDhpTUxfekhMVVBXLVc4cUVRRUF3TEdMNVZHYmpaWUZIeWp2WGw1YWN1YWhsUi1TWi1uNmpyLXY1MENWOWp5WG5TZXg2SFU?oc=5": "2026-12-25T09:49:38.364622+00:00",
+    "https://news.google.com/rss/articles/CBMijgFBVV95cUxORjdCcktHNGhObmN1UDRaNk10UF9zOGZ3LVRUMzBWUUt3Mlltb2NfMk53N2F5dUNWYWFOMjFrTkllRnRMNG9ZZmVoc1lFWjhIQnJXenl0a1ZYY1JwdDdlelBRRkthYjE3eEVTTzlmYXFjR2RQRkluUFVkUVFmZzE2THlhT0ttOWlGMXdjZjln?oc=5": "2026-12-25T09:49:38.364622+00:00",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaGNCY0lwbFlIemw5N01SVV82cEgtbnAtR1B0dHVHN2U2OEd5T1JzZkJsT2lvSXJKd05YeVUzcThhUWhPYU1pYW1RbUJoTVluOWhfTUZ0RXdqam9Fd0xjSkRkRTBLakZRXzBHRm93NVQxT1JBZElGaU10ZkZKT3FZQlE3THVFOTFzbm1sSGZIb0NuRUdwOGRNcEIwY0dQZzdwT3dfa0I1dWVKbW8?oc=5": "2026-12-25T09:49:38.364622+00:00",
+    "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBvVDE3ZC1SV0Y2UVRmQ0lXWWVnRnBjeDZ4alN5UUhTWFJ0R0dzVVpyQk5Mem14MkJuWHB0Ml9EZjRQRWZrV0FOSE1KRnBibTI3X293by1pcGI4bnNaY0E?oc=5": "2026-12-25T09:49:38.364622+00:00",
+    "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVzBZNVZheHkwbkhYM2wzMV9BenFzcnpUd1FxVjV0bDcwQTlCTk5ndHRLWjMzNTExeEE5THZJOUJfWHprRVl0MWQzZ0lOZmJKaU1qcmU3WGhQRHBQNGQ5SVBzbVRSZ2htMXBFLWdPdVZCb2g2UVVaX0h3QXhoNUZBdEtySHZYVjJxVTJxSTdZRjRkZTFoSEdRMFJQc3hmazVpbWVKUm1QUE9iMmFLV1E?oc=5": "2026-12-25T09:49:38.364622+00:00",
+    "https://news.google.com/rss/articles/CBMimgFBVV95cUxON0JPblJjX09SX1NXRnVsdDNiY00xSTFUV0owdElWQWl0TzdMU3A0S0JsSEpET1ZlbFFGX2taQXlINGtTazdxRmZMTjJmY1FDa3c0M3BRVUJsWElCU2dVaG5aLVRyVnRSdW5OM1JWeUpPRTVFZFJaWnAxTEFDenE2cUZCbVF6RUZwcERHa2RueEhSU1ViR18wZkNB?oc=5": "2026-12-25T09:49:38.364622+00:00",
+    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdzA2Q2pEX0ZhQVV6Q1hUenV2cDRUd3lmZXhxV0VkY2xMd2luZURqQS10RnhJYWFVUFY3NGtJX3llSVBLMkhTaHRLeDdieldWdjhQbUwyRU5iOXJZV3QxblJINzVIVnh3U3hCT2NhdkQwXzRPRTdGZmdlZmxyTjJ2Y3FJeUpwQm04ZFB1d19kdWFtY2taSXJHTmd3ajg0bUs4eTZ3dllfQjdQQjNWMzFyRzIwd2d5M2hH?oc=5": "2026-12-25T09:49:38.364622+00:00"
   }
 }
