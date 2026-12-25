@@ -898,7 +898,8 @@ def collect_ai_news_candidates(
         import urllib.parse
         windows = _month_5day_windows(target_month)
         base_queries = [
-            ("Google News Labs Backfill", "(OpenAI OR Anthropic OR DeepMind OR Gemini OR Claude OR GPT OR DeepSeek OR Kimi OR Grok OR Mistral OR Qwen OR Perplexity)", "hl=en-US&gl=US&ceid=US:en"),
+            ("Google News Labs Backfill A", "(OpenAI OR Anthropic OR DeepMind OR Gemini OR Claude OR GPT)", "hl=en-US&gl=US&ceid=US:en"),
+            ("Google News Labs Backfill B", "(DeepSeek OR Kimi OR Grok OR Mistral OR Qwen OR Perplexity)", "hl=en-US&gl=US&ceid=US:en"),
             ("Google News AI KR Backfill", "(OpenAI OR 앤트로픽 OR 딥마인드 OR 제미나이 OR 클로드 OR 딥시크 OR AI 윤리 OR AI 규제) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)", "hl=ko&gl=KR&ceid=KR:ko"),
             ("Google News AI CN Backfill", "(DeepSeek OR Kimi OR Qwen OR 通义千问) (site:jiqizhixin.com OR site:qbitai.com OR site:36kr.com)", "hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
         ]
@@ -913,12 +914,12 @@ def collect_ai_news_candidates(
         feeds = [
         ("OpenAI Blog", "https://openai.com/news/rss.xml"),
         ("Google News Anthropic Official", f"https://news.google.com/rss/search?q=(site:anthropic.com+OR+site:claude.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
-        ("Google News Anthropic/Claude", f"https://news.google.com/rss/search?q=(Anthropic+OR+Claude)+(site:reuters.com+OR+site:bloomberg.com+OR+site:wsj.com+OR+site:ft.com+OR+site:techcrunch.com+OR+site:theverge.com+OR+site:cnbc.com)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
-        ("Google News Moonshot/Kimi", f"https://news.google.com/rss/search?q=(Moonshot+OR+Kimi)+(site:moonshot.cn+OR+site:kimi.com+OR+site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:36kr.com+OR+site:jiqizhixin.com+OR+site:qbitai.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
-        ("Google News Alibaba/Qwen", f"https://news.google.com/rss/search?q=(Qwen+OR+%22Alibaba+AI%22+OR+%22Alibaba+Cloud%22)+(site:qwenlm.github.io+OR+site:alibabacloud.com+OR+site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:cnbc.com+OR+site:36kr.com+OR+site:jiqizhixin.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
-        ("Google News Apple AI", f"https://news.google.com/rss/search?q=(%22Apple+Intelligence%22+OR+%22Apple+AI%22+OR+%22Apple+ML%22)+(site:apple.com+OR+site:machinelearning.apple.com+OR+site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:theverge.com+OR+site:cnbc.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
-        ("Google News Microsoft AI", f"https://news.google.com/rss/search?q=(%22Microsoft+AI%22+OR+%22Azure+AI%22+OR+Copilot)+(site:blogs.microsoft.com+OR+site:microsoft.com+OR+site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:theverge.com+OR+site:cnbc.com)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
-        ("Google News Perplexity", f"https://news.google.com/rss/search?q=Perplexity+(site:perplexity.ai+OR+site:reuters.com+OR+site:bloomberg.com+OR+site:techcrunch.com+OR+site:theverge.com+OR+site:cnbc.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Anthropic/Claude", f"https://news.google.com/rss/search?q=(Anthropic+OR+Claude)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Moonshot/Kimi", f"https://news.google.com/rss/search?q=(Moonshot+OR+Kimi)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Alibaba/Qwen", f"https://news.google.com/rss/search?q=(Qwen+OR+%22Alibaba+AI%22+OR+%22Alibaba+Cloud%22)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Apple AI", f"https://news.google.com/rss/search?q=(%22Apple+Intelligence%22+OR+%22Apple+AI%22+OR+%22Apple+ML%22)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Microsoft AI", f"https://news.google.com/rss/search?q=(%22Microsoft+AI%22+OR+%22Azure+AI%22+OR+Copilot)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Perplexity", f"https://news.google.com/rss/search?q=Perplexity+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
         ("Google DeepMind", "https://deepmind.google/blog/rss.xml"),
         ("Google AI Blog", "https://blog.google/technology/ai/rss/"),
         ("Nvidia Blog", "https://blogs.nvidia.com/feed/"),
