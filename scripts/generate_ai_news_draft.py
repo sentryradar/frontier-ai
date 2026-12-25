@@ -59,7 +59,7 @@ AllowedLab = Literal[
     "OpenAI",
     "Anthropic",
     "Google DeepMind",
-    "Nvidia",
+    "NVIDIA",
     "DeepSeek",
     "Moonshot AI",
     "Meta AI",
@@ -111,13 +111,17 @@ TIER2_WIRE_DOMAINS: tuple[str, ...] = (
     "bloomberg.com",
     "wsj.com",
     "ft.com",
+    "apnews.com",
+    "afp.com",
     "yna.co.kr",
-    "nhk.or.jp",
     "nikkei.com",
 )
 
 TIER3_MEDIA_DOMAINS: tuple[str, ...] = (
     "theguardian.com",
+    "theinformation.com",
+    "semafor.com",
+    "aitimes.com",
     "techcrunch.com",
     "theverge.com",
     "cnbc.com",
@@ -125,12 +129,15 @@ TIER3_MEDIA_DOMAINS: tuple[str, ...] = (
     "arstechnica.com",
     "wired.com",
     "technologyreview.com",
+    "nhk.or.jp",
     "lemonde.fr",
     "36kr.com",
     "jiqizhixin.com",
     "qbitai.com",
     "zdnet.co.kr",
     "etnews.com",
+    "hankyung.com",
+    "mk.co.kr",
     "bbc.com",
     "bbc.co.uk",
     "feeds.bbci.co.uk",
@@ -150,9 +157,6 @@ TIER3_MEDIA_DOMAINS: tuple[str, ...] = (
     "rthk.hk",
     "caixin.com",
     "caixinglobal.com",
-    "news.cn",
-    "xinhuanet.com",
-    "cgtn.com",
 )
 
 ALLOWED_SOURCE_DOMAINS: tuple[str, ...] = (
@@ -188,13 +192,20 @@ TIER2_WIRE_MARKERS: tuple[str, ...] = (
     "wall street journal",
     "wsj",
     "financial times",
+    "ap news",
+    "associated press",
+    "afp",
+    "agence france-presse",
     "연합뉴스",
     "yonhap",
-    "nhk",
     "nikkei",
 )
 
 TIER3_MEDIA_MARKERS: tuple[str, ...] = (
+    "the information",
+    "semafor",
+    "ai타임스",
+    "aitimes",
     "techcrunch",
     "the verge",
     "wired",
@@ -203,6 +214,7 @@ TIER3_MEDIA_MARKERS: tuple[str, ...] = (
     "cnbc",
     "venturebeat",
     "the guardian",
+    "nhk",
     "le monde",
     "36kr",
     "机器之心",
@@ -212,6 +224,10 @@ TIER3_MEDIA_MARKERS: tuple[str, ...] = (
     "zdnet",
     "전자신문",
     "etnews",
+    "한국경제",
+    "hankyung",
+    "매일경제",
+    "maeil business",
     "bbc",
     "cnn",
     "npr",
@@ -229,9 +245,6 @@ TIER3_MEDIA_MARKERS: tuple[str, ...] = (
     "rthk",
     "caixin",
     "财新",
-    "xinhua",
-    "新华",
-    "cgtn",
 )
 
 FOREIGN_EDITION_SUBDOMAIN_PREFIXES: tuple[str, ...] = (
@@ -317,6 +330,44 @@ def is_foreign_edition_source(url: str, source_name: str, publisher_url: str = "
             if any(marker in path for marker in FOREIGN_EDITION_PATH_MARKERS):
                 return True
     return False
+
+
+OFFICIAL_COMPANY_NAME_RULES: tuple[tuple[str, str], ...] = (
+    (r"(?<![A-Za-z])(?:Nvidia|nVidia)(?![A-Za-z])", "NVIDIA"),
+    (r"(?<![A-Za-z])ARM\s+Holdings(?![A-Za-z])", "Arm"),
+    (r"(?<![A-Za-z])ARM(?![A-Za-z])", "Arm"),
+    (r"(?<![A-Za-z])Open\s+AI(?![A-Za-z])", "OpenAI"),
+    (r"(?<![A-Za-z])Deepseek(?![A-Za-z])", "DeepSeek"),
+    (r"씨어스테크놀로지", "씨어스"),
+    (r"현대차그룹", "현대자동차그룹"),
+    (r"(?<![A-Za-z])Lunit(?![A-Za-z])", "루닛"),
+    (r"(?<![A-Za-z])(?:VUNO|Vuno)(?![A-Za-z])", "뷰노"),
+    (r"(?<![A-Za-z])AITRICS(?![A-Za-z])", "에이아이트릭스"),
+    (r"(?<![A-Za-z])Sky\s*Labs(?![A-Za-z])", "스카이랩스"),
+    (r"(?<![A-Za-z])Fanuc(?![A-Za-z])", "FANUC"),
+    (r"(?<![A-Za-z])Kuka(?![A-Za-z])", "KUKA"),
+    (r"(?<![A-Za-z])(?:Ubtech|UBTech)(?![A-Za-z])", "UBTECH"),
+    (r"(?<![A-Za-z])Dji(?![A-Za-z])", "DJI"),
+    (r"(?<![A-Za-z])Viz\s+AI(?![A-Za-z])", "Viz.ai"),
+    (r"(?<![A-Za-z])Qure\s+AI(?![A-Za-z])", "Qure.ai"),
+    (r"(?<![A-Za-z])Pony\s+AI(?![A-Za-z])", "Pony.ai"),
+    (r"(?<![A-Za-z])Path\s+AI(?![A-Za-z])", "PathAI"),
+    (r"(?<![A-Za-z])Concert\s+AI(?![A-Za-z])", "ConcertAI"),
+    (r"(?<![A-Za-z])Heartflow(?![A-Za-z])", "HeartFlow"),
+    (r"(?<![A-Za-z])Schrodinger(?![A-Za-z])", "Schrödinger"),
+    (r"(?<![A-Za-z])Generate\s+Biomedicines(?![A-Za-z])", "Generate:Biomedicines"),
+    (r"(?<![A-Za-z])InSilico\s+Medicine(?![A-Za-z])", "Insilico Medicine"),
+)
+
+
+def normalize_official_company_names(text: str) -> str:
+    """Enforce official canonical company names across generated Korean copy."""
+    out = str(text or "")
+    if not out:
+        return out
+    for pattern, replacement in OFFICIAL_COMPANY_NAME_RULES:
+        out = re.sub(pattern, replacement, out)
+    return out
 
 
 def is_korean_news_source(source_name: str, source_url: str = "") -> bool:
@@ -973,14 +1024,14 @@ def build_triage_prompt(
         '아래 RSS/Atom 신규 후보 목록에서 카드 브리핑으로 작성할 가치가 있는 후보의 idx만 선별하여 '
         '{"selected_indices": [...]} 형식으로 반환하십시오.\n\n'
         "[1. 포함 기준 (Include)]\n"
-        "- 대상 14개 연구소·기업: OpenAI, Anthropic, Google DeepMind, Nvidia(AI 모델·프레임워크·인프라 SW 한정), "
+        "- 대상 14개 연구소·기업: OpenAI, Anthropic, Google DeepMind, NVIDIA(AI 모델·프레임워크·인프라 SW 한정), "
         "DeepSeek, Moonshot AI(Kimi), Meta AI, Perplexity, SpaceXSI(xAI), Microsoft AI, Apple, Amazon(AWS), Mistral AI, Alibaba(Qwen)\n"
         "- 주제: 신규 모델 출시, API·가격 정책 변경, 추론·에이전트·멀티모달 기술 발표, AI 규제·안전·윤리, AI 데이터센터·클라우드 인프라, 주요 투자·파트너십\n"
         "- 단독 공식 발표나 단일 매체 기사라도 위 기준에 부합하는 실질적 뉴스라면 반드시 선택하십시오. 화제성(중복 보도 수)은 선택 기준이 아닙니다.\n\n"
         "[2. 제외 기준 (Exclude)]\n"
         "- 휴머노이드·로보틱스·피지컬 AI·자율주행 로보택시\n"
         "- 임상시험·병원 AI·의료기기·웨트랩·신약 개발·유전체 등 바이오/의료 AI\n"
-        "- Nvidia의 반도체 칩·웨이퍼·파운드리·HBM·TSMC 등 순수 하드웨어 칩셋 기사\n"
+        "- NVIDIA의 반도체 칩·웨이퍼·파운드리·HBM·TSMC 등 순수 하드웨어 칩셋 기사\n"
         "- 미확인 루머, 찌라시, 사생활, 단순 칼럼·의견 기사, 출시 전 예고/추측성 기사\n"
         "- 아래 [최근 14일 기보도 스토리 키]의 단순 재보도 (단, '출시·가격 변경·규제'에 해당하는 실질적 후속 사실이 추가된 경우는 포함)\n\n"
         "[3. 동일 사건 중복 제거 및 출처 신뢰도 우선순위]\n"
@@ -1070,15 +1121,16 @@ def build_prompt(
     return (
         period_line
         + "포함 범위 (오직 아래 프론티어 랩 및 컴퓨트 인프라 주제만 수집):\n"
-        "- 대상 조직: OpenAI, Anthropic, Google DeepMind, Nvidia(AI 모델·소프트웨어·AI 플랫폼만), "
+        "- 대상 조직: OpenAI, Anthropic, Google DeepMind, NVIDIA(AI 모델·소프트웨어·AI 플랫폼만), "
         "DeepSeek, Moonshot AI, Meta AI, Perplexity, xAI, Microsoft AI, Apple, Amazon, Mistral AI, Alibaba\n"
         "- 대상 주제: 파운데이션 모델, 추론 모델, 에이전트 프레임워크/API, 모델 가격 및 컨텍스트 변경, AI 검색·개발도구, AI 규제, AI 윤리(저작권·편향성·딥페이크·거버넌스)\n\n"
         "엄격한 제외 범위 (하나라도 해당하면 절대 포함하지 말 것):\n"
-        "- Nvidia 반도체·GPU 칩·HBM·파운드리 등 하드웨어 칩 뉴스 (Nvidia는 오직 AI 모델·소프트웨어·AI 플랫폼 소식만 수록)\n"
+        "- NVIDIA 반도체·GPU 칩·HBM·파운드리 등 하드웨어 칩 뉴스 (NVIDIA는 오직 AI 모델·소프트웨어·AI 플랫폼 소식만 수록)\n"
         "- 피지컬 AI / 로보틱스 / 휴머노이드 / 자율주행 하드웨어\n"
         "- 임상·병원 헬스케어 AI / 의료 진단 / 환자 치료\n"
         "- 웨트랩(바이오·신약·유전체·단백질 연구)\n\n"
         "문체·어조 강제 통일 규칙 (어느 모델로 실행되든 반드시 준수):\n"
+        "- 기업·연구소명은 반드시 공식 사명 표기(NVIDIA, OpenAI, Anthropic, Google DeepMind, DeepSeek, Moonshot AI, Meta AI, Perplexity, SpaceXSI, Microsoft AI, Apple, Amazon, Mistral AI, Alibaba)를 따르십시오.\n"
         "- summary와 takeaway의 모든 문장은 예외 없이 정중한 격식체('~습니다.', '~입니다.')로만 종결하십시오.\n"
         "- 평서체('~다.', '~했다.', '~된다.', '~있다.'), 개조식('~함', '~임'), 해요체('~요.'), 감정적 과장 수식어는 절대 사용하지 마십시오.\n"
         "- 단정적·과장된 평가 금지: 특히 독립 검증이 끝나지 않은 연구 주장이나 단일 기업 발표에 대해 '인간의 한계를 넘어섰다', '완전히 해결했다', '시장을 장악했다' 같은 단정 표현을 쓰지 마십시오. '~라고 주장했습니다', '~로 보고되었습니다', '공식 검증이 남아 있습니다'처럼 출처 귀속과 검증 상태를 객관적으로 서술하십시오.\n"
@@ -1380,7 +1432,7 @@ def is_clean_ai_news_item(item: AiNewsItem) -> bool:
     lowered = combined.lower()
     if any(banned in lowered for banned in EXCLUDED_DOMAIN_KEYWORDS):
         return False
-    if item.lab == "Nvidia" and any(chip in lowered for chip in NVIDIA_CHIP_EXCLUSION_KEYWORDS):
+    if item.lab == "NVIDIA" and any(chip in lowered for chip in NVIDIA_CHIP_EXCLUSION_KEYWORDS):
         return False
     if any(slop in combined for slop in BANNED_SLOP_PHRASES):
         return False
@@ -1697,8 +1749,9 @@ def main(argv: list[str] | None = None) -> int:
     tags_before = list(known_tags)
     created_count = 0
     for item in candidates:
-        item.summary = enforce_formal_korean_style(item.summary)
-        item.takeaway = enforce_formal_korean_style(item.takeaway)
+        item.title = normalize_official_company_names(item.title)
+        item.summary = normalize_official_company_names(enforce_formal_korean_style(item.summary))
+        item.takeaway = normalize_official_company_names(enforce_formal_korean_style(item.takeaway))
         if item.item_id in reported_map or item.item_id in existing_ids:
             print(f"[SKIP duplicate item_id] {item.item_id}")
             continue
