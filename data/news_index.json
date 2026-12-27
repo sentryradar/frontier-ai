@@ -898,6 +898,48 @@
       "is_followup": false
     },
     {
+      "id": "DEEPSEEK-AGENTS-EXPANSION-2026",
+      "title": "DeepSeek, AI 에이전트 개발 인력 확충을 통한 서비스 확장 예고",
+      "original_title": "DeepSeek Signals Expansion of AI Agent Development With New Jobs",
+      "date": "2026-11-30",
+      "lab": "DeepSeek",
+      "source_type": "공식",
+      "topic": "에이전트",
+      "summary": "DeepSeek가 AI 에이전트 개발을 위한 신규 채용 공고를 게시하며 서비스 확장을 본격화하고 있습니다. 이번 인력 확충은 단순한 모델 성능 향상을 넘어, 사용자의 요청을 스스로 판단하고 실행하는 자율적 AI 에이전트 시스템 구축에 집중될 것으로 보입니다. 이를 통해 DeepSeek의 생태계 내에서 더 고도화된 자동화 솔루션을 제공할 계획입니다.",
+      "takeaway": "DeepSeek가 모델 개발을 넘어 실제 실행력을 갖춘 AI 에이전트 시장으로의 본격적인 진출을 시사하고 있습니다.",
+      "source_name": "Bloomberg",
+      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMWhFai1ZeDlDZE5RSDRuV1kzNlJCV3UxbVh1VGowS0laMklLNG5qRTZXM0taN3pGdmU2ck1JeEdacGNqdUE2Vi1SLUV0UlZ4OE1ObzdLOE1vbVMwaTduWnB2cTVwRlY3T09xcjU2SThTNkM4dG9fVko5NElWc0tiNzZEenRha3A2RjJvS1h1Q1R0dWhhMWYtRWVubUo0RFRZdkc1SkstM2o3Y1RfZV9OeWJ6SFgxUQ?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "AMAZON-BEDROCK-TRUSTED-ACCESS-2026",
+      "title": "Amazon Bedrock, Claude 모델 대상 기업용 신뢰 접근 API 출시",
+      "original_title": "Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models",
+      "date": "2026-11-23",
+      "lab": "Amazon",
+      "source_type": "공식",
+      "topic": "개발 도구",
+      "summary": "Amazon이 Amazon Bedrock을 통해 Claude 모델을 사용하는 기업 고객을 위한 'Trusted Access API'를 출시했습니다. 이 API는 기업용 프론티어 세이프가드와 데이터 제어 기능을 강화하여, 기업의 민감한 데이터가 모델 학습에 사용되지 않도록 보장하며 보안 표준을 준수합니다. 이를 통해 기업들이 보다 안전하게 고성능 파운데이션 모델을 통합하고 운영할 수 있는 환경을 제공합니다.",
+      "takeaway": "기업용 AI 도입의 핵심인 데이터 보안과 제어권을 강화하여 Claude 모델의 엔터프라이즈 시장 점유율을 확대하려는 전략으로 보입니다.",
+      "source_name": "Amazon Web Services",
+      "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNQ2ZUZUdmUDl2ejhwaEtRQm5xU0s3bGlZV3ZVS3pVUjlxS3duVWdzWXVyU0dWXy1MMW1jYjBZWjNpTTlXR2xuMXdNRWp2Q0dvSldtTWdWSFNlVm9IUG1oUGZnVFE4eDVtUlNPUHR5cFJ3Q3lGandOM1owSkdfRVdMUGdwSTNHVWswamNaRFZvOThvZS02cVR5VVE5QVBIMVNaSWgtZ0V4ZXdMSVRwSW8tMXh6MnNWc0lhdTVRbmFDZTdrQ3Jrb09XTVZBM2plbkowdzIxZU9qaG0wazVZS0s4WDlReTNOU20zYnBtdHZMODVtQm9qQk8zMHdlSWVYUnlwUnc?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "GOOGLE-GEMINI-TASKS-EXPANSION-2026",
+      "title": "Google, Gemini Tasks의 접근 권한 확대 및 기능 강화",
+      "original_title": "Google expands access to Gemini Tasks, which can help with calls, purchases",
+      "date": "2026-11-17",
+      "lab": "Google DeepMind",
+      "source_type": "공식",
+      "topic": "에이전트",
+      "summary": "Google이 전화 예약 및 상품 구매와 같은 실질적인 작업 수행 능력을 갖춘 'Gemini Tasks'의 사용자 접근 권한을 확대하고 있습니다. Gemini Tasks는 사용자의 요청을 기반으로 외부 서비스와 연동하여 실제적인 액션을 취하는 에이전트 기능을 수행합니다. 이를 통해 사용자는 AI와 대화하는 것을 넘어, 실제 생활의 복잡한 작업을 자동화하고 효율적으로 처리할 수 있게 됩니다.",
+      "takeaway": "AI 모델의 역할이 단순한 정보 제공자에서 실제 작업을 수행하는 '액션 에이전트'로 빠르게 진화하고 있음을 보여줍니다.",
+      "source_name": "TechCrunch",
+      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPa01kNklOVVFtVHM5aTFrWTB2TXJPX19IckFoYkdxQnNEd3ZoaHVlVmJtNUxGWFZiV09NcHFXNjlYV0doX1F5eWdzMjU1dDRtb21BRlh4TDhXejRoSzlKSHFvZHBNODlkT001UkZvaVAyMHN0NG9VNXlLMV81TXM1dXJtYndUcE9ReGRuR2h3bS1Zenl4d182RjViSWx6Q0RrTUl3V05OQXpDWU5I?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "OPENAI-DAYBREAK-RED-GOVCLOUD-20261104",
       "title": "OpenAI, 'Daybreak Red' AWS GovCloud(US-East) 제공 시작",
       "original_title": "",
