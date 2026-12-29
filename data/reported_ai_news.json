@@ -724,6 +724,14 @@
       "published_date": "2026-11-02",
       "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZ2VtNkRpTEd1M2w3YzYwUE9XV1BYblFJODQxWnhPVngzX2NHNkZjZV9fcTZwVWZpeWVYa3hmQ1hnbjR1M2p6b0FId28xR0xFaF9oLUQ5RU1fd0NXVDV1UTJPeERPZTU0UHkxbEtDNkRSdEFDVk9wazVKZjhsT1dNTTVNYTJOb19nVEdscGltelV1d1pRMjRLeXBvQUpVaHg3N0ow?oc=5",
       "recorded_at": "2026-12-27T05:43:50.612310+00:00"
+    },
+    "ANTHROPIC-CLAUDE-UMBER-FINCH-PRIVACY": {
+      "story_key": "ANTHROPIC-CLAUDE-UMBER-FINCH-PRIVACY",
+      "lab": "Anthropic",
+      "title": "Anthropic, 사용자 기기 무단 스캔 기능 삭제",
+      "published_date": "2026-12-29",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "recorded_at": "2026-12-29T11:18:04.448993+00:00"
     }
   },
   "seen_urls": {
@@ -1795,6 +1803,11 @@
     "https://news.google.com/rss/articles/CBMiT0FVX3lxTE53MjJqaUU3NkVIMmJ0eENIRGVXVGFYa29pVFlJWGFRUkhmU0hKaGQ2QlIweFlIMWxvcF95c1hRYjJ0THpnaVRHNEtEbDBWNkU?oc=5": "2026-12-29T07:18:02.476375+00:00",
     "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9CbnZFNVdXaTRYSzR3VFdQYldQMWpXQUsxQVpNTlNoNWk2SjVoQjBVSlNYX1hOV2lNMlR3QmpQUzQyYlE2TE5jOEFXOGtpQQ?oc=5": "2026-12-29T07:18:02.476375+00:00",
     "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9uVlI2Y0QtWXNiaGE1UlgtLXdmZDZhS0ZkMkd5b3pmMXFoVGRGNkZMTGRjS1ZhZmJhMTNiSTVXeWR6dE9ra0NmVnRBUHVzdw?oc=5": "2026-12-29T08:18:00.052210+00:00",
-    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1lcVlkZmFTQVJyNHZqZlhXZURFdVBfbVhjeFBhSGpLdEotU3BYSG5tUWl5b242TXRhV2tTR2s0UmMxYTUzQmcwdmxEUFNKQQ?oc=5": "2026-12-29T09:17:58.463365+00:00"
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1lcVlkZmFTQVJyNHZqZlhXZURFdVBfbVhjeFBhSGpLdEotU3BYSG5tUWl5b242TXRhV2tTR2s0UmMxYTUzQmcwdmxEUFNKQQ?oc=5": "2026-12-29T09:17:58.463365+00:00",
+    "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner": "2026-12-29T11:18:04.448993+00:00",
+    "https://news.google.com/rss/articles/CBMiakFVX3lxTFBVdTZlUWV5VThnOXRncTgxX0dXNVpoTm56NTNBTHAwSVFPdUdTUDBqSlRiYm02YkdpSG1yRnZHZ0R6SlNkakMxS3c3enZLUnFjZ0NObHpoRFhCOXdESkR1RlVxNThhVHpCS0E?oc=5": "2026-12-29T11:18:04.448993+00:00",
+    "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaVNjNzZWT3dKLVVwdlZ0dzUwTmYwNVBQSV8td2lNOUFqeDRjN3dXelV1RVMtRFljSFFnSVp3VFB2cmp3S0FoYkdkYXhRc1I5RE43dWo2NGVmeU1MNTNFcGdtQkx1OE9VQmpsNmMwUU1remdTaXl1cV81cFF2dlhhMXZwbGh3T2N1QXNVQWxqZlFuYXhQRjFEV2Z2QnhFdVJpVEFOOHdLbjQtem02eFBz?oc=5": "2026-12-29T11:18:04.448993+00:00",
+    "https://news.google.com/rss/articles/CBMigAFBVV95cUxQcmNJd2FkMk02MUEwMzZjVmZqb0RkY1JDYl9KR1RGbXVZY2h3Tk51SGxOQjAydS1HSzlSS1JVQ285RDN5QWxyNTZWeFNrMzJRMHdFRWoyNVZjeHdrTldJbzNiZEFaZW16aW1BYm8tN0dWel83eVZ6bl9xOHcwUXhZSA?oc=5": "2026-12-29T11:18:04.448993+00:00",
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQTU4dTB1eUs4eDBXZjgtOW5tRDBmeTBaZEtPN0d3VmFQdUFxdHpwM0NDU2pVZUNlVDdYQjhvN2JCRjdrSy12LU1lbm41cEpvY3pYSlY0M1AwUGRLYmNVa0d2LTlQemxDVnpIS2t4ZWJlT2FMT0Vqdk15VEpUUHdHN2V3?oc=5": "2026-12-29T11:18:04.448993+00:00"
   }
 }

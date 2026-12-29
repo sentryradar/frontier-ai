@@ -1,6 +1,20 @@
 {
   "items": [
     {
+      "id": "ANTHROPIC-CLAUDE-UMBER-FINCH-PRIVACY",
+      "title": "Anthropic, 사용자 기기 무단 스캔 기능 삭제",
+      "original_title": "Anthropic removes Claude feature that silently scanned your devices",
+      "date": "2026-12-29",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "AI 윤리",
+      "summary": "Anthropic이 Claude 데스크톱 앱에서 사용자 기기의 정보를 무단으로 수집하던 'Umber Finch' 모듈을 삭제했습니다. 해당 모듈은 일부 사용자의 하드웨어 사양과 보안 소프트웨어 및 사용자 활동 내역을 포함한 136개 데이터 필드를 수집한 것으로 드러났습니다. Anthropic은 이를 계정 부정 사용 방지를 위한 테스트였다고 설명하며, 12월 15일부터 27일까지 전체 계정의 10% 미만에서 실행되었다고 밝혔습니다. 현재 해당 코드를 앱에서 제거하고 수집된 데이터를 삭제 중이며, 향후 유사 테스트 진행 시 투명성을 높이겠다고 약속했습니다.",
+      "takeaway": "사용자 고지 없는 데이터 수집 시도가 개인정보 보호 논란과 신뢰도 하락으로 이어질 수 있음을 시사합니다.",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "is_followup": false
+    },
+    {
       "id": "OPENAI-GPT6-SOL-LUNA",
       "title": "OpenAI, GPT-6 Sol 및 Luna 모델 공개",
       "original_title": "",
