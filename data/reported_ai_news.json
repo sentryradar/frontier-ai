@@ -732,6 +732,14 @@
       "published_date": "2026-12-29",
       "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
       "recorded_at": "2026-12-29T11:18:04.448993+00:00"
+    },
+    "2026-12-29-ANTHROPIC-CLAUDE-FRAUD-TEST": {
+      "story_key": "ANTHROPIC-CLAUDE-FRAUD-TEST-DISABLED",
+      "lab": "Anthropic",
+      "title": "Anthropic, 스파이웨어 의혹 제기 후 숨겨진 Claude 사기 테스트 비활성화",
+      "published_date": "2026-12-29",
+      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWDB1bVRLQ0cwRnF4dENnZWlPVFZ3UGFHVmtscWlNSUFhVEwwcFVSWFNMQmNlN1dFcVVyai1qM1FubmJDVUhhUlMwbW82dFZVaExhWFJCR1NLeEZKWlIxU2VPemVDeVdaTTZ5RUl5d0NXZWViY0FMak9MN05peS1WVnJRRG0?oc=5",
+      "recorded_at": "2026-12-29T18:18:02.777212+00:00"
     }
   },
   "seen_urls": {
@@ -1825,6 +1833,8 @@
     "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html": "2026-12-29T17:18:23.258064+00:00",
     "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/": "2026-12-29T18:00:32.273679+00:00",
     "https://news.google.com/rss/articles/CBMibkFVX3lxTE9LaW5sX25ZLUJqVnBabjdDX2ZfMEktb3ozdllPSGNkVHJQNXp0S3dWLW9XaG0yQVVBc2NhMk1nbWVwcDZZLVRjQUdiNDVOZDI2VkVlenlZYUFNMWw5Yjc1N1Q3NVRubHV2RFNjdlRR?oc=5": "2026-12-29T18:00:32.273679+00:00",
-    "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Qak0zQ2dkSFF3dWpFR3hkTVNHR3JsbGZORnFrR0lfc0dLckVqT0dKZVlScmgzQjR2SGl2TWszQzh0WXV5bXIyWnhRTDFUOVhvWDZUMlBUVk1HSmdiblFvVW9fLVRIQzFN?oc=5": "2026-12-29T18:00:32.273679+00:00"
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Qak0zQ2dkSFF3dWpFR3hkTVNHR3JsbGZORnFrR0lfc0dLckVqT0dKZVlScmgzQjR2SGl2TWszQzh0WXV5bXIyWnhRTDFUOVhvWDZUMlBUVk1HSmdiblFvVW9fLVRIQzFN?oc=5": "2026-12-29T18:00:32.273679+00:00",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWDB1bVRLQ0cwRnF4dENnZWlPVFZ3UGFHVmtscWlNSUFhVEwwcFVSWFNMQmNlN1dFcVVyai1qM1FubmJDVUhhUlMwbW82dFZVaExhWFJCR1NLeEZKWlIxU2VPemVDeVdaTTZ5RUl5d0NXZWViY0FMak9MN05peS1WVnJRRG0?oc=5": "2026-12-29T18:18:02.777212+00:00",
+    "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9scGxJNFlRdTc3VE1yOWVadnlEVUxPWmJ3bDRtSUJKTGtmT0dZdzgzdmMyeU85MXYtM1FVc2V0ZklaU2loek9LbzI4LXRYdGRGb0hsZHBoRUh6MkRwNXBN?oc=5": "2026-12-29T18:18:02.777212+00:00"
   }
 }

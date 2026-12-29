@@ -15,6 +15,20 @@
       "is_followup": false
     },
     {
+      "id": "2026-12-29-ANTHROPIC-CLAUDE-FRAUD-TEST",
+      "title": "Anthropic, 스파이웨어 의혹 제기 후 숨겨진 Claude 사기 테스트 비활성화",
+      "original_title": "Anthropic disables hidden Claude fraud test after spyware accusations",
+      "date": "2026-12-29",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "안전성",
+      "summary": "Anthropic이 스파이웨어(spyware) 의혹이 제기된 이후 숨겨진 Claude 사기 탐지 테스트를 비활성화했습니다. Financial Times 보도에 따르면 이번 조치는 Claude 모델에 적용되었던 비공개 사기 테스트 기능을 둘러싼 논란 끝에 이루어졌습니다. 구체적인 테스트 방식이나 추가적인 기술적 세부 사항은 공개된 정보 내에서 확인되지 않았습니다.",
+      "takeaway": "프론티어 AI 모델의 사기 탐지 및 보안 기능이라 하더라도 비공개 방식으로 운영될 경우 사용자 신뢰와 프라이버시 논란으로 이어질 수 있음을 보여줍니다.",
+      "source_name": "Financial Times",
+      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWDB1bVRLQ0cwRnF4dENnZWlPVFZ3UGFHVmtscWlNSUFhVEwwcFVSWFNMQmNlN1dFcVVyai1qM1FubmJDVUhhUlMwbW82dFZVaExhWFJCR1NLeEZKWlIxU2VPemVDeVdaTTZ5RUl5d0NXZWViY0FMak9MN05peS1WVnJRRG0?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "OPENAI-GPT6-SOL-LUNA",
       "title": "OpenAI, GPT-6 Sol 및 Luna 모델 공개",
       "original_title": "",
