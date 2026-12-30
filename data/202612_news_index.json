@@ -1,6 +1,20 @@
 {
   "items": [
     {
+      "id": "ALIBABA-QWEN-AUDIO-4-2026",
+      "title": "Alibaba, 차세대 음성 AI 모델 Qwen-Audio-4 출시",
+      "original_title": "阿里发布新一代语音模型Qwen-Audio-4",
+      "date": "2026-12-30",
+      "lab": "Alibaba",
+      "source_type": "뉴스",
+      "topic": "모델 출시",
+      "summary": "Alibaba가 차세대 음성 AI 모델인 Qwen-Audio-4를 공식적으로 출시하였습니다. 해당 모델은 기존 버전 대비 음성 인식 및 처리 능력이 크게 향상된 새로운 세대의 모델로 보고되었습니다. 구체적인 벤치마크 성능 수치와 세부 기술 사양은 현재 공식 문서를 통해 업데이트되고 있습니다.",
+      "takeaway": "Alibaba가 음성 AI 모델 라인업을 강화하며 멀티모달 AI 경쟁력을 확대하고 있습니다.",
+      "source_name": "36kr.com",
+      "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE01dDQ5WUY5bXFPM2x2bEtCbThoZDBfbF9XX1JYcFduMlZZYXE0bk9HRk05RjJRSXFzWUlVU29yLUVXNmJBYlQxRVBLd2lRZUNKM0hFRTdvUk5tSzFqUl9VZw?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "ANTHROPIC-CLAUDE-UMBER-FINCH-PRIVACY",
       "title": "Anthropic, 사용자 기기 무단 스캔 기능 삭제",
       "original_title": "Anthropic removes Claude feature that silently scanned your devices",
