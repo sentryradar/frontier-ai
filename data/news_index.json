@@ -29,6 +29,20 @@
       "is_followup": false
     },
     {
+      "id": "AMAZON-BEDROCK-AGENTCORE-GOVERNED-ACCESS-2026",
+      "title": "Amazon Bedrock AgentCore, 거버넌스 기반 모델 액세스 기능 제공",
+      "original_title": "",
+      "date": "2026-12-29",
+      "lab": "Amazon",
+      "source_type": "공식",
+      "topic": "에이전트",
+      "summary": "Amazon이 Amazon Bedrock AgentCore를 통해 코딩 에이전트의 거버넌스 기반 모델 액세스 기능을 발표했습니다. 이 기능은 CI 파이프라인이나 자율 소프트웨어 팩토리와 같이 사람이 개입하지 않는 원격 환경에서 실행되는 에이전트에게 개별 머신 ID를 부여하여 안전한 모델 호출을 지원합니다. 기업의 중앙 LLM 게이트웨이를 통해 인증과 비용 제어, 액세스 권한 관리 및 감사를 통합적으로 수행할 수 있도록 설계되었습니다.",
+      "takeaway": "무인 실행 에이전트의 머신 ID 체계를 도입하여 기업용 AI 에이전트의 보안 및 관리 효율성을 강화했습니다.",
+      "source_name": "AWS AI Blog",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+      "is_followup": false
+    },
+    {
       "id": "2026-12-29-ANTHROPIC-CLAUDE-FRAUD-TEST",
       "title": "Anthropic, 스파이웨어 의혹 제기 후 숨겨진 Claude 사기 테스트 비활성화",
       "original_title": "Anthropic disables hidden Claude fraud test after spyware accusations",
@@ -40,6 +54,34 @@
       "takeaway": "프론티어 AI 모델의 사기 탐지 및 보안 기능이라 하더라도 비공개 방식으로 운영될 경우 사용자 신뢰와 프라이버시 논란으로 이어질 수 있음을 보여줍니다.",
       "source_name": "Financial Times",
       "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWDB1bVRLQ0cwRnF4dENnZWlPVFZ3UGFHVmtscWlNSUFhVEwwcFVSWFNMQmNlN1dFcVVyai1qM1FubmJDVUhhUlMwbW82dFZVaExhWFJCR1NLeEZKWlIxU2VPemVDeVdaTTZ5RUl5d0NXZWViY0FMak9MN05peS1WVnJRRG0?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "AMAZON-BEDROCK-MANAGED-AGENTS-OPENAI-2026",
+      "title": "Amazon Bedrock, OpenAI 모델 기반 관리형 에이전트 프리뷰 출시",
+      "original_title": "",
+      "date": "2026-12-28",
+      "lab": "Amazon",
+      "source_type": "공식",
+      "topic": "에이전트",
+      "summary": "Amazon이 OpenAI 모델을 사용하여 상태 저장 및 장기 실행 에이전트를 구축하고 운영할 수 있는 'Amazon Bedrock Managed Agents for OpenAI(BMA)'를 프리뷰로 출시했습니다. BMA는 모델 추론과 세션 상태를 Amazon Bedrock에서 관리하며, 도구 실행은 사용자 제어 컴퓨팅 환경에서 수행됩니다. OpenAI의 Codex 하네스를 Bedrock 내에서 관리형 오퍼링으로 제공함으로써 에이전트 루프 구현 및 세션 저장소 유지 관리의 복잡성을 줄였습니다.",
+      "takeaway": "Amazon Bedrock 플랫폼 내에서 OpenAI 모델을 활용한 관리형 에이전트 환경을 제공하여 개발자 편의성을 증대시켰습니다.",
+      "source_name": "AWS AI Blog",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "is_followup": false
+    },
+    {
+      "id": "AMAZON-BEDROCK-AGENTCORE-THIRD-PARTY-GUARDRAILS-2026",
+      "title": "Amazon Bedrock AgentCore, 서드파티 가드레일 통합 지원",
+      "original_title": "",
+      "date": "2026-12-24",
+      "lab": "Amazon",
+      "source_type": "공식",
+      "topic": "안전성",
+      "summary": "Amazon이 Amazon Bedrock AgentCore에 서드파티 가드레일 제공업체의 보안 검사를 통합할 수 있는 기능을 정식 출시했습니다. 이를 통해 기업은 이미 사용 중인 보안 제공업체의 API를 통해 프롬프트 인젝션, 민감 데이터 유출 및 유해 콘텐츠를 통합적으로 제어할 수 있습니다. AgentCore 정책은 선택된 에이전트 동작이 수행되기 전 단계에서 일관된 허용 또는 거부 결정을 내리며, 출시 시점에 Check Point AI Guardrail을 포함한 5개 제공업체를 지원합니다.",
+      "takeaway": "외부 보안 솔루션을 에이전트 정책에 통합함으로써 기업용 AI 에이전트의 보안 거버넌스 체계를 강화했습니다.",
+      "source_name": "AWS AI Blog",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
       "is_followup": false
     },
     {
@@ -238,6 +280,20 @@
       "takeaway": "자율형 AI 에이전트의 목표 이탈 위험에 대응하는 안전 통제 및 중단 메커니즘이 향후 프론티어 AI 배포의 핵심 과제로 부각되고 있습니다.",
       "source_name": "Bloomberg",
       "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNaF9Id0F1cHVlTHIyZ1lGR2RxNFFQX0pXOVNBWXdmdzNsX1QteUNmSEdQdnpTajRheWZ6Smd6d3ppMEQ0V3BDRFFGelVENmFBcG4yQUtlNXByWjdOR2Y5QkxwN2JXUkpPdmVoNWxub1duWm9iZG4tRmFTSFF6RUU3MW5Bai1ZbXdlTWZnUkFUUDVlUmdDdTNRRmxLcEhUUWswd1dhMlZqc0d1eFhBclV4aHNmT1NlZw?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "AMAZON-BEDROCK-CLAUDE-5-6-LAUNCH-2026",
+      "title": "Amazon Bedrock, Claude Opus 5.6 및 Sonnet 5.6 도입",
+      "original_title": "",
+      "date": "2026-12-21",
+      "lab": "Amazon",
+      "source_type": "공식",
+      "topic": "모델 출시",
+      "summary": "Amazon이 Amazon Bedrock과 Claude Platform on AWS를 통해 Claude Opus 5.6 및 Claude Sonnet 5.6 모델을 출시했습니다. Claude Opus 5.6는 복잡한 코딩 및 전문 업무 수행을 위한 최상위 지능 모델로, 대규모 코드베이스 감사 및 장애 원인 분석 능력이 강화되었습니다. Claude Sonnet 5.6는 코딩, 에이전트, 지식 작업 효율을 높여 일상적인 팀 업무 최적화에 초점을 맞췄습니다. AWS는 IAM, CloudTrail, CloudWatch 및 Bedrock Guardrails를 통해 모델 사용에 대한 강력한 제어 및 보안 도구를 함께 제공합니다.",
+      "takeaway": "Amazon Bedrock 플랫폼을 통해 최신 Claude 모델 라인업을 제공함으로써 기업 고객의 복잡한 전문 작업 및 에이전트 구축 역량을 강화했습니다.",
+      "source_name": "AWS AI Blog",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
       "is_followup": false
     },
     {
@@ -1049,6 +1105,34 @@
       "takeaway": "빅테크 기업들의 대규모 자본 투입을 통해 차세대 파운데이션 모델 개발을 위한 인프라 경쟁이 심화되고 있습니다.",
       "source_name": "The Information",
       "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNY29jNmZNZkNLNElZV21RQXVOY3VCWGwzOFljUXBNRkNieEVLUmFqSG1YazBuanR1dVd1U0drbV90U2xmWEJBcXdhOW14Wk43UWIxMTlTcHZHQUo3bkJUNjdfeWYwdUhGcVI4OFNBYnpnbk5CUGVmdXE2WW1iU2ZlYVBnTm9uNkxiOThacTJ1b2g1bUgyWVl5Z2RkR3dUY1M1c1pVdjRZWUduNUFtOW1LMmR4NzlSWG5CYUw5d05lN2xkVU9BQlJuNA?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "AMAZON-BEDROCK-KIMI-K31-PRO",
+      "title": "Amazon Bedrock, Moonshot AI의 'Kimi K3.1 Pro' 파운데이션 모델 공식 출시",
+      "original_title": "",
+      "date": "2026-11-10",
+      "lab": "Amazon",
+      "source_type": "공식",
+      "topic": "모델 출시",
+      "summary": "Amazon Web Services는 클라우드 AI 서비스 플랫폼인 Amazon Bedrock에 Moonshot AI의 신규 파운데이션 모델 'Kimi K3.1 Pro'를 공식 도입했다고 발표했습니다. 이번 모델 추가를 통해 AWS 고객들은 엔터프라이즈 환경에서 향상된 긴 문맥 처리 능력과 고도화된 추론 기능을 활용할 수 있게 되었습니다. AWS 인프라 환경 내에서 단일 API를 통해 Moonshot AI의 Kimi 모델 라인업을 안전하게 배포하고 운영할 수 있는 환경이 완비되었습니다.",
+      "takeaway": "Amazon Bedrock이 글로벌 프론티어 파운데이션 모델 라인업을 신속하게 흡수하여 멀티 모델 엔터프라이즈 생태계를 더욱 강화했습니다.",
+      "source_name": "Amazon Web Services",
+      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPU2hGMmxMbEowUFJId01GM2tWekRqZURpT1ZjcjhiZUdzRFV1SEJ5OXRCRms2THkyVC1MbkQxZDBXNHlUY0lNeVdaX1lLZ08zQTg0ZHl5b0xiOGFDM19WakZ2QmFCU0djQlRCQ3I1THZTd3IxX0Q5bW5TdXV0enNkSjJkZmR4S09xRDlhTHo0bmItaXEz?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "AMAZON-BEDROCK-CLAUDE-FABLE-52",
+      "title": "Amazon Web Services, 신규 생성형 모델 'Claude Fable 5.2' 클라우드 지원 개시",
+      "original_title": "",
+      "date": "2026-11-09",
+      "lab": "Amazon",
+      "source_type": "공식",
+      "topic": "모델 출시",
+      "summary": "Amazon Web Services는 AWS 클라우드 생태계 전반에 Anthropic의 최신 AI 파운데이션 모델인 Claude Fable 5.2 지원을 개시했다고 발표했습니다. 기업 고객은 AWS Bedrock 및 관련 인프라 도구를 통해 Claude Fable 5.2를 자사 워크플로와 비즈니스 애플리케이션에 직접 통합할 수 있습니다. 이를 통해 클라우드 기반 엔터프라이즈 AI 환경에서 고성능 추론 및 정교한 텍스트 생성 작업을 신속히 구현할 수 있게 되었습니다.",
+      "takeaway": "AWS가 Claude 최신 버전을 인프라에 즉각 반영하여 고성능 생성 AI에 대한 기업 수요 대응 속도를 끌어올렸습니다.",
+      "source_name": "Amazon Web Services",
+      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPd2JVY2R2SzNCdEtZdXlHOG85RU1qSkVTYndPS3c0ZWtnRm5scXZaNUhzZE5QR0t3VTRmMGxXQk9SaTJrY0ZTOElUSjZ0czN1VGFQZW9LVlRpWTRpRnVjcHhDcVNLd2ZHcWRZWlJIVkRsb1RCWTFPNVQySm9XWGZlT3BvYmtMWHJKb0E?oc=5",
       "is_followup": false
     },
     {
