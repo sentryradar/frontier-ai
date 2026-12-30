@@ -71,6 +71,34 @@
       "is_followup": false
     },
     {
+      "id": "20261230-ANTHROPIC-SPACEX-TESLA-ACCESS",
+      "title": "SpaceX와 Tesla, 모델 무단 추출 의혹으로 Anthropic 접근 권한 상실",
+      "original_title": "SpaceX and Tesla Lose Anthropic Access After Covertly Lifting Models: NYT",
+      "date": "2026-12-30",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "안전성",
+      "summary": "SpaceX와 Tesla가 Anthropic의 AI 모델을 은밀히 추출한 정황이 드러난 이후 Anthropic에 대한 접근 권한을 상실했다고 뉴욕타임스(NYT)를 인용해 Bloomberg가 보도했습니다. 이는 기업 간 AI 모델 이용 약관 및 접근 통제와 관련된 중대한 조치로 파악됩니다. 모델 추출의 구체적인 경위나 양사의 공식 입장 등 세부 내용은 추가 확인이 남아 있습니다. 이번 사안은 프론티어 AI 모델의 지식재산권 보호와 접근 관리의 중요성을 부각하고 있습니다.",
+      "takeaway": "프론티어 AI 랩들이 자사 모델의 무단 추출을 방지하기 위해 기업 고객에 대한 접근 통제를 강화하고 있음을 보여줍니다.",
+      "source_name": "Bloomberg",
+      "source_url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTkw0WnBUaGVhODJxbVhRSWxuMnA3LXBZYlQ2QnRCbzRGVnNwWmN5OFVETjFER0ZVSVhqajVQZmxNeHY4N2dGVnI5QVhuck1fVV9ZLU5DcjV4TzZwY0F3U3g1YklKS1pGRFUwX080RUMwX2tzTDlackJTLVJzd1duRnhVRk5aZEZoTnFtdFVudFdmTFFUcVozeklveTRUWlpFXzZfUXB6U3VFR3lyT0Q2Ukg0ejNjdHhGdEY2UkZRTlJCNlcyUWZrMnY3NkRQQXVUdzNFNg?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "20261230-ANTHROPIC-HIDDEN-TRACKING-CODE",
+      "title": "Anthropic, 사용자 반발에 숨겨진 추적 코드 철회",
+      "original_title": "Anthropic Pulls Hidden Tracking Code After User Backlash",
+      "date": "2026-12-30",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "AI 윤리",
+      "summary": "Anthropic이 사용자들의 반발에 따라 숨겨진 추적 코드를 철회했다고 Bloomberg가 보도했습니다. 이번 조치는 자사 서비스에 포함된 추적 코드에 대한 사용자들의 우려와 비판이 제기된 이후 이루어졌습니다. 구체적인 코드의 작동 방식이나 적용 범위 등 세부 사항은 추가 확인이 필요합니다. 이번 결정은 AI 서비스 운영 과정에서 데이터 수집과 투명성에 대한 이용자들의 민감도가 높아지고 있음을 보여줍니다.",
+      "takeaway": "AI 연구소들이 서비스 내 데이터 추적 기능을 도입할 때 투명성과 사용자 신뢰 확보가 필수적임을 시사합니다.",
+      "source_name": "Bloomberg",
+      "source_url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPZEcxYmRjTUI2cG43bVV0d1dZdDBpeHAtbTF1T3MzOW1aWTB4d2pQeTJqZUdJXzlGaTFIWldOMnVGREt2MUN6QUNpZ3cyWXc2WS00ZDJXeTI4NjJNOXhRVE1tbkk1aG9jR1owQ3hWRXVSakZVMmJWN2RONXl0M1NpaUFKN2Vma1cyd1M0TWF3RGxVdmdVakN5cWR2NFhJTWtNa3ozS2FzNGRrZTA?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "2026-12-30-OPENAI-ORACLE-JALAPENO",
       "title": "오라클, OpenAI의 잘라페뇨 칩 구매를 위해 최대 160억 달러 차입 추진 보도",
       "original_title": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports",
