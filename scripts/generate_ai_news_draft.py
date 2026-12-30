@@ -622,6 +622,9 @@ FRONTIER_LAB_KEYWORDS: tuple[str, ...] = (
     "azure openai",
     "microsoft copilot",
     "microsoft research",
+    "microsoft foundry",
+    "copilot studio",
+    "microsoft ignite",
     "mai-",
     "phi-4",
     "mistral",
@@ -996,6 +999,12 @@ def collect_ai_news_candidates(
                 "Apple": [
                     ("Apple ML Research", "https://machinelearning.apple.com/rss.xml"),
                 ],
+                "Microsoft AI": [
+                    ("Official Microsoft Blog", "https://blogs.microsoft.com/feed/"),
+                    ("Microsoft Research Blog", "https://www.microsoft.com/en-us/research/feed/"),
+                    ("Azure Blog", "https://azure.microsoft.com/en-us/blog/feed/"),
+                    ("Microsoft Foundry Blog", "https://devblogs.microsoft.com/foundry/feed/"),
+                ],
             }
             lab_backfill_queries: dict[str, list[tuple[str, str, str]]] = {
                 "Amazon": [
@@ -1009,9 +1018,9 @@ def collect_ai_news_candidates(
                     ("Google News Apple AI KR Backfill", '(애플 인텔리전스 OR 애플 AI OR "Apple Intelligence" OR 시리 AI) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)', "hl=ko&gl=KR&ceid=KR:ko"),
                 ],
                 "Microsoft AI": [
-                    ("Google News Microsoft AI Backfill", '("Microsoft AI" OR "Azure AI" OR "Microsoft Copilot" OR "MAI-" OR "Phi-4")', "hl=en-US&gl=US&ceid=US:en"),
-                    ("Google News Microsoft Official Backfill", '(site:blogs.microsoft.com OR site:microsoft.com/en-us/research) (AI OR Copilot OR Azure OR Agent)', "hl=en-US&gl=US&ceid=US:en"),
-                    ("Google News Microsoft AI KR Backfill", '(마이크로소프트 AI OR 코파일럿 OR "Azure AI" OR "Microsoft AI") (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)', "hl=ko&gl=KR&ceid=KR:ko"),
+                    ("Google News Microsoft AI Backfill", '("Microsoft AI" OR "Microsoft Foundry" OR "Azure AI" OR "Microsoft Copilot" OR "Copilot Studio")', "hl=en-US&gl=US&ceid=US:en"),
+                    ("Google News Microsoft Official Backfill", '(site:blogs.microsoft.com OR site:microsoft.com/en-us/research OR site:azure.microsoft.com) (AI OR Copilot OR Foundry OR Agent)', "hl=en-US&gl=US&ceid=US:en"),
+                    ("Google News Microsoft AI KR Backfill", '(마이크로소프트 AI OR 코파일럿 OR "Microsoft Foundry" OR "Azure AI") (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)', "hl=ko&gl=KR&ceid=KR:ko"),
                 ],
             }
             for lab_name in lab_filters:
@@ -1057,6 +1066,10 @@ def collect_ai_news_candidates(
         ("Meta Newsroom", "https://about.fb.com/news/feed/"),
         ("Apple ML Research", "https://machinelearning.apple.com/rss.xml"),
         ("AWS AI Blog", "https://aws.amazon.com/blogs/machine-learning/feed/"),
+        ("Official Microsoft Blog", "https://blogs.microsoft.com/feed/"),
+        ("Microsoft Research Blog", "https://www.microsoft.com/en-us/research/feed/"),
+        ("Azure Blog", "https://azure.microsoft.com/en-us/blog/feed/"),
+        ("Microsoft Foundry Blog", "https://devblogs.microsoft.com/foundry/feed/"),
         ("GitHub Blog", "https://github.blog/feed/"),
         ("TechCrunch", "https://techcrunch.com/category/artificial-intelligence/feed/"),
         ("Google News Grok/SpaceXSI", "https://news.google.com/rss/search?q=Grok+AI+OR+SpaceXSI+when:7d&hl=en-US&gl=US&ceid=US:en"),
@@ -1143,6 +1156,21 @@ def collect_ai_news_candidates(
     return candidates
 
 
+def _format_lab_filter_labels(lab_filters: tuple[str, ...]) -> str:
+    """Expand lab filter labels where product/division branding spans broader official names."""
+    expanded: list[str] = []
+    for lab in lab_filters:
+        if lab == "Microsoft AI":
+            expanded.append(
+                "Microsoft AI (Microsoft의 AI 제품·모델·클라우드·연구 전반: "
+                "Copilot, Copilot Studio, Microsoft Foundry, Azure AI, Microsoft Research, "
+                "MAI, Phi, AI 안전·규제 발표 모두 포함)"
+            )
+        else:
+            expanded.append(lab)
+    return ", ".join(expanded)
+
+
 def build_triage_prompt(
     active_story_keys: list[str],
     candidates: list[dict[str, str]],
@@ -1163,7 +1191,7 @@ def build_triage_prompt(
     active_keys_json = json.dumps(active_story_keys, ensure_ascii=False)
     candidates_json = json.dumps(compact_candidates, ensure_ascii=False, indent=2)
     lab_scope_rule = (
-        f"- [랩 필터 제한] 이번 실행은 반드시 다음 기업·연구소 관련 발표만 선택하십시오: {', '.join(lab_filters)}\n"
+        f"- [랩 필터 제한] 이번 실행은 반드시 다음 기업·연구소 관련 발표만 선택하십시오: {_format_lab_filter_labels(lab_filters)}\n"
         if lab_filters
         else ""
     )
@@ -1280,7 +1308,8 @@ def build_prompt(
     active_keys_text = ", ".join(active_story_keys) if active_story_keys else "없음"
     candidates_json = json.dumps(candidates, ensure_ascii=False, indent=2)
     lab_scope_line = (
-        f"- [랩 필터 제한] 이번 실행에서는 lab 필드가 {', '.join(lab_filters)}에 해당하는 카드만 생성하십시오.\n"
+        f"- [랩 필터 제한] 이번 실행에서는 lab 필드가 {', '.join(lab_filters)}에 해당하는 카드만 생성하십시오 "
+        f"(적용 범위: {_format_lab_filter_labels(lab_filters)}).\n"
         if lab_filters
         else ""
     )
