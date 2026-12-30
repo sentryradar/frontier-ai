@@ -15,6 +15,34 @@
       "is_followup": false
     },
     {
+      "id": "2026-12-30-OPENAI-ORACLE-JALAPENO",
+      "title": "오라클, OpenAI의 잘라페뇨 칩 구매를 위해 최대 160억 달러 차입 추진 보도",
+      "original_title": "Oracle borrowing up to $16 billion to buy OpenAI's Jalapeño chips, the Information reports",
+      "date": "2026-12-30",
+      "lab": "OpenAI",
+      "source_type": "뉴스",
+      "topic": "인프라",
+      "summary": "로이터는 디 인포메이션 보도를 인용해 오라클이 OpenAI의 잘라페뇨(Jalapeño) 칩을 구매하기 위해 최대 160억 달러 규모의 차입을 진행하고 있다고 전했습니다. 이번 보도는 프론티어 AI 인프라 구축 과정에서 대규모 컴퓨트 하드웨어 확보를 위한 자금 조달이 지속되고 있음을 보여줍니다. 다만 해당 차입 규모와 거래 조건에 대한 오라클과 OpenAI의 공식 확인 및 세부 내용은 아직 공개되지 않았습니다.",
+      "takeaway": "AI 모델 경쟁이 컴퓨트 인프라 확보를 위한 대규모 부채 조달과 자체 칩 생태계 확장으로 이어지고 있음을 시사합니다.",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYWE4UTVHdE9tWDYyRm8xOG5QTk9oOXFIYnZzXzY0a3VEbVRZUkZqWFFENmthTzRuWVdEUUQ0cEgzcTVaSzgtTVZnQmZjUmstd2JUajNoaHgweFhoNzZ3RWlLc2FCQXBINzhVV3I2d3lDdHlCRWxCampvNElTWi03dG05OUJ6ZVo4aHVPS1IxQlVZcmR1aldmZHVqaFpfcGRpakVnN2tVSjRzeGIxdjJGYXNrczhKWGZXN3RmUXFEM2o?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "2026-12-30-MISTRAL-CRASHTRAL",
+      "title": "Mistral AI, 물리 파운데이션 모델 '크래시트럴' 공개",
+      "original_title": "",
+      "date": "2026-12-30",
+      "lab": "Mistral AI",
+      "source_type": "공식",
+      "topic": "모델 출시",
+      "summary": "Mistral AI가 공식 채널을 통해 물리 파운데이션 모델인 'Mistral Crash Dynamics(Crashtral)'를 공개했습니다. 해당 모델은 충돌 역학을 비롯한 물리 영역을 겨냥한 파운데이션 모델로 소개되었습니다. 현재 제공된 공식 발표 제목 외의 세부 성능 지표나 기술 사양은 추가 확인이 필요합니다.",
+      "takeaway": "프론티어 AI 연구소가 범용 언어 모델을 넘어 물리 역학 등 특화 과학 영역의 파운데이션 모델로 적용 범위를 넓히고 있음을 보여줍니다.",
+      "source_name": "Mistral AI",
+      "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1NczhzZS0zN1YwdGJfSXkwVGZ1bmVKWmd1c3FNOUhpYTNxVkpkVm1oY2hVaXdzdWx3TEJ1Z2NKc1Frb1RsM2xFXzdxT0VKTUdDRmVzazlVOGpVMHc?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "ANTHROPIC-CLAUDE-UMBER-FINCH-PRIVACY",
       "title": "Anthropic, 사용자 기기 무단 스캔 기능 삭제",
       "original_title": "Anthropic removes Claude feature that silently scanned your devices",
@@ -995,6 +1023,20 @@
       "is_followup": false,
       "source_type": "공식",
       "original_title": ""
+    },
+    {
+      "id": "MISTRAL-VOXTRAL-TRANSCRIBE-3-2026",
+      "title": "Mistral AI, 음성 인식 모델 Voxtral Transcribe 3 공개",
+      "original_title": "",
+      "date": "2026-12-01",
+      "lab": "Mistral AI",
+      "source_type": "공식",
+      "topic": "모델 출시",
+      "summary": "Mistral AI가 새로운 음성 인식 모델인 Voxtral Transcribe 3를 출시하고 그 기술적 상세 내용을 공개했습니다. 해당 모델은 기존 버전 대비 전사 정확도를 높이고 처리 속도를 개선하여 다양한 언어 환경에서 효율적인 텍스트 변환을 지원합니다. 공식 블로그를 통해 모델의 내부 구조와 최적화 방식에 대한 기술적 분석이 함께 제공되었습니다.",
+      "takeaway": "Mistral AI가 음성-텍스트 변환 역량을 강화하며 멀티모달 AI 생태계 확장을 추진하고 있습니다.",
+      "source_name": "mistral.ai",
+      "source_url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9adE5GNy1hdlJtbWtubmowRlVHMTZrTjRQVXY2bXBYdFNUZ1ZIajVwNElwMWZzVzBVSGdaNXNTTXpVYXJQbXlaMlRqN2NlWC1heG9udE8xMVEyS1E0WWlxWHZlcVpudjZRQ3JPUQ?oc=5",
+      "is_followup": false
     },
     {
       "id": "2026-12-01-NVIDIA-GEONEMO-OPEN-TOOLKIT",
