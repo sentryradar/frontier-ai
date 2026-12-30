@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "SPACEXSI-ANTHROPIC-GROK-TRAIN-2026",
+      "title": "SpaceX, Grok 학습에 Anthropic AI 비밀리에 활용 의혹 제기",
+      "original_title": "SpaceX covertly used Anthropic AI to train Grok, New York Times reports",
+      "date": "2026-12-30",
+      "lab": "SpaceXSI",
+      "source_type": "뉴스",
+      "topic": "AI 윤리",
+      "summary": "SpaceX가 자사의 AI 모델인 Grok을 학습시키는 과정에서 Anthropic의 AI를 비밀리에 활용했다고 New York Times를 인용해 Reuters가 보도했습니다. 경쟁사의 파운데이션 모델을 모델 학습에 무단 또는 비공개로 사용했다는 의혹이 제기되면서 AI 기업 간 지식재산권 및 이용 약관 준수 논란이 불거졌습니다. 해당 사안에 대한 양사의 공식 입장 및 사실관계 검증이 남아 있습니다.",
+      "takeaway": "프론티어 AI 모델 개발 경쟁이 심화되면서 타사 모델 출력물을 활용한 학습 행위와 관련한 거버넌스 및 법적 분쟁 가능성이 커지고 있습니다.",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPOGU0OFkwd29QRjd0blh2REdMOC1sZGItYWcyeU02NlZ3OEdWaHZIbU9DOUE3ZzZSa3k1Tm9EdGMtUm9JLVdiTDhVaE1IazFWc001WnJ5enl5c3V4ZnhpX2FHQmlFanJyc1NwaXpabVVMV3dIcWplRmdZemdxWmlUTUtKaXNxanFhMDhSMEdfRjF5WjVMRXhaYTgyOEQ1ZmxucVg1UHNGWHNuNXhCWkx0NS04VHVzNzRSYWlEN2J4SWUwU3Bw?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "OPENAI-FOUNDATION-1BN-GRANT-2026",
+      "title": "OpenAI 재단, 10억 달러 규모 보조금 약정 목표 기한 조기 달성",
+      "original_title": "OpenAI Foundation beats time target for $1bn grant commitments",
+      "date": "2026-12-30",
+      "lab": "OpenAI",
+      "source_type": "뉴스",
+      "topic": "투자·파트너십",
+      "summary": "OpenAI 재단이 10억 달러 규모의 보조금 약정 목표를 당초 설정한 기한보다 앞당겨 달성했다고 Financial Times가 보도했습니다. 이번 발표는 OpenAI의 공익적 거버넌스 및 사회적 환원 프로그램이 예정보다 빠른 속도로 집행되고 있음을 보여줍니다. 구체적인 수혜 기관 및 세부 집행 내역은 추가적인 공식 자료를 통해 확인이 필요합니다.",
+      "takeaway": "OpenAI가 비영리 재단의 대규모 자금 집행을 가속화하며 AI 거버넌스 및 공익 활동 입지를 강화하고 있습니다.",
+      "source_name": "Financial Times",
+      "source_url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOVVBRRU91eUhYVFBDM29ybUtXcVAySmxRMVZKcm4wX3NXbFVTbERpallVVkZUZk5WY215UUpHLUhuVHRzRHZfWjhFT1RhNjZlQlplR2wyU1JhdU9MQVN2SVNVc2RYdjh2YXBxbmVaOUw1c282NkVqR0ZRM3R3UXVxMFlwdTM?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "GDM-GEMINI-HACK-CYBERSECURITY-2026",
+      "title": "Google Gemini 해킹 사태 이후 사이버 보안 관련 기술주 상승세",
+      "original_title": "Watch Cybersecurity Stocks Lift Tech After Google Gemini Hack",
+      "date": "2026-12-30",
+      "lab": "Google DeepMind",
+      "source_type": "뉴스",
+      "topic": "안전성",
+      "summary": "Google DeepMind의 Gemini와 관련된 해킹 사건이 발생한 이후 사이버 보안 관련 기술주들이 전반적인 상승세를 보였다고 Bloomberg가 보도했습니다. 이번 보안 사고는 프론티어 AI 모델과 연동된 인프라의 취약점 방어에 대한 시장의 경각심을 높이는 계기가 되었습니다. 정확한 침해 경로와 피해 규모에 대해서는 공식적인 조사 결과 발표가 남아 있습니다.",
+      "takeaway": "프론티어 AI 서비스의 보안 사고가 발생함에 따라 AI 인프라 방어 및 사이버 보안 솔루션에 대한 수요가 부각되고 있습니다.",
+      "source_name": "Bloomberg",
+      "source_url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPV0hKRTZMc2VwanhObnVUcktWSkFkYXkyaFJNdHJhSWRzQmdEZm4xTktRWHNZMi1OYmFCa1BiMTFlTVkwejRNN2VSR2VCal8tZ0dOWnpBVnFRTVdqSU9NWUwzQng0cnZ4anNjS1JLVlBIMlRnLXpaSURLN2RTWnJNdVJqNHJjN055OWZYclFkQmFUdw?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "ANTHROPIC-CLAUDE-MARKETPLACE-2026",
+      "title": "Anthropic, Claude Marketplace 공식 발표",
+      "original_title": "",
+      "date": "2026-12-30",
+      "lab": "Anthropic",
+      "source_type": "공식",
+      "topic": "기업 도입",
+      "summary": "Anthropic이 공식 웹사이트(claude.com)를 통해 Claude Marketplace를 공개했습니다. 이번 출시는 기업과 개발자가 Claude 생태계 내에서 다양한 도구와 애플리케이션을 탐색하고 도입할 수 있는 전용 플랫폼을 제공하는 데 목적이 있습니다. 세부적인 입점 파트너 목록과 과금 정책은 공식 플랫폼 안내를 통해 순차적으로 확인될 예정입니다.",
+      "takeaway": "Anthropic이 자체 모델 생태계를 확장하고 기업 고객의 워크플로우 통합을 가속화하기 위한 마켓플레이스 구축에 나섰습니다.",
+      "source_name": "claude.com",
+      "source_url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQmlMQ2JIMWlsOVMtXzlObkpkT1NUYkFfWU5lTnBnaFJUcXhnMjlyd2l6LVdETVlTQm9SUGFiV0tqR1JfNEpiWllXYnBLNnZWQ0JDWko5czJUQ243T2U5bW1laEN6MnZFRWNKVHc3Mjh6cmxkbEYxdmdKYU5kcTVHb3FvWXJVeHFjeHl3UjF4dXE0RHloQTJMYzlR?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "ALIBABA-QWEN-AUDIO-4-2026",
       "title": "Alibaba, 차세대 음성 AI 모델 Qwen-Audio-4 출시",
       "original_title": "阿里发布新一代语音模型Qwen-Audio-4",
@@ -40,6 +96,20 @@
       "takeaway": "프론티어 AI 연구소가 범용 언어 모델을 넘어 물리 역학 등 특화 과학 영역의 파운데이션 모델로 적용 범위를 넓히고 있음을 보여줍니다.",
       "source_name": "Mistral AI",
       "source_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1NczhzZS0zN1YwdGJfSXkwVGZ1bmVKWmd1c3FNOUhpYTNxVkpkVm1oY2hVaXdzdWx3TEJ1Z2NKc1Frb1RsM2xFXzdxT0VKTUdDRmVzazlVOGpVMHc?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "DEEPSEEK-HARNESS-LINUX-CLIENT-2026",
+      "title": "DeepSeek, 환경 설정 없는 공식 Linux 데스크톱 클라이언트 'DeepSeek Harness' 출시",
+      "original_title": "DeepSeek Harness Official Linux Desktop Client Released – No Environment Setup, Multi-Model Division of Labor Support After 3-Month Anticipation",
+      "date": "2026-12-29",
+      "lab": "DeepSeek",
+      "source_type": "뉴스",
+      "topic": "개발 도구",
+      "summary": "DeepSeek이 3개월간의 예고 끝에 공식 Linux 데스크톱 클라이언트인 DeepSeek Harness를 출시했다고 36Kr이 보도했습니다. 이 클라이언트는 별도의 복잡한 환경 설정 없이 즉시 실행할 수 있으며, 여러 모델이 작업을 분담해 처리하는 다중 모델 분업 기능을 지원합니다. 이를 통해 리눅스 기반 개발 환경에서의 로컬 및 멀티 모델 워크플로우 접근성이 높아질 것으로 보고되었습니다.",
+      "takeaway": "DeepSeek이 환경 설정 부담을 없앤 공식 리눅스 클라이언트와 다중 모델 분업 기능을 제공하며 개발자 도구 생태계를 확장하고 있습니다.",
+      "source_name": "36Kr",
+      "source_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9oLWRPN011V1NQN09FdmdRemhiVW9sMlZJbEY5bnNxMHZ4TzNSZEtmMDlHT01LX2RkZ3NPckZLNjdrbHhTRXl0cm9wbnpuNmplZ3pN?oc=5",
       "is_followup": false
     },
     {
