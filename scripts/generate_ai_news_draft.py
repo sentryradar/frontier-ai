@@ -450,10 +450,22 @@ def strip_publisher_suffix(title: str, source_name: str = "", source_url: str = 
 
 
 def normalize_publisher_name(source_name: str, source_url: str = "") -> str:
-    """Normalize foreign-script or regional publisher aliases into canonical outlet names."""
+    """Normalize foreign-script, regional, or misattributed official publisher names."""
     cleaned = str(source_name or "").strip()
-    host = urlparse(str(source_url or "")).netloc.lower()
+    parsed = urlparse(str(source_url or ""))
+    host = parsed.netloc.lower()
+    path = parsed.path.lower()
     lowered = cleaned.lower()
+    if host.endswith("azure.microsoft.com"):
+        return "Azure Blog"
+    if host.endswith("microsoft.com") and path.startswith("/en-us/research"):
+        return "Microsoft Research Blog"
+    if host.endswith("devblogs.microsoft.com") and path.startswith("/foundry"):
+        return "Microsoft Foundry Blog"
+    if host.endswith("blogs.microsoft.com"):
+        return "Official Microsoft Blog"
+    if host.endswith("aws.amazon.com"):
+        return "AWS AI Blog"
     if host.endswith("yna.co.kr") or any(k in cleaned for k in ("韓聯社", "韩联社")) or "yonhap" in lowered:
         return "연합뉴스"
     if host.endswith("reuters.com") or any(k in cleaned for k in ("路透社", "ロイター", "로이터")):
@@ -1945,6 +1957,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     is_range_bf = bool(args.backfill_mode or target_month or (start_date and end_date))
     lab_filters = tuple(x.strip() for x in args.lab_filter.split(",") if x.strip())
+    candidate_source_by_url: dict[str, str] = {}
 
     if args.dry_run_fixture:
         candidates = fixture_ai_news_items()
@@ -1959,6 +1972,11 @@ def main(argv: list[str] | None = None) -> int:
             ignore_seen_cache=bool(args.ignore_seen_cache),
             lab_filters=lab_filters,
         )
+        candidate_source_by_url = {
+            str(cand.get("url", "")).strip(): str(cand.get("source_name", "")).strip()
+            for cand in rss_candidates
+            if cand.get("url") and cand.get("source_name")
+        }
         if not rss_candidates:
             print("No new frontier AI news candidates detected; skipping Gemini API call.")
             print(
@@ -2072,7 +2090,10 @@ def main(argv: list[str] | None = None) -> int:
                 "topic": clean_topic,
                 "summary": item.summary,
                 "takeaway": item.takeaway,
-                "source_name": normalize_publisher_name(item.source_name, item.source_url),
+                "source_name": normalize_publisher_name(
+                    candidate_source_by_url.get(item.source_url, item.source_name),
+                    item.source_url,
+                ),
                 "source_url": item.source_url,
                 "is_followup": is_followup,
             },
