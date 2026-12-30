@@ -1064,6 +1064,12 @@ def collect_ai_news_candidates(
         gn_official_days = max(lookback_days, 7)
         feeds = [
         ("OpenAI Blog", "https://openai.com/news/rss.xml"),
+        ("Google News OpenAI", f"https://news.google.com/rss/search?q=(OpenAI+OR+ChatGPT+OR+%22GPT-6%22+OR+%22GPT-5%22)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Google DeepMind/Gemini", f"https://news.google.com/rss/search?q=(%22Google+DeepMind%22+OR+%22Google+Gemini%22+OR+%22Gemini+AI%22+OR+%22Google+AI%22)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News DeepSeek", f"https://news.google.com/rss/search?q=DeepSeek+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Mistral AI", f"https://news.google.com/rss/search?q=%22Mistral+AI%22+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Meta AI", f"https://news.google.com/rss/search?q=(%22Meta+AI%22+OR+%22Llama+4%22+OR+%22Llama+5%22)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News Amazon/AWS AI", f"https://news.google.com/rss/search?q=(%22Amazon+Bedrock%22+OR+%22AWS+AI%22+OR+%22Amazon+Nova%22+OR+%22Amazon+Q%22)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
         ("Google News Anthropic Official", f"https://news.google.com/rss/search?q=(site:anthropic.com+OR+site:claude.com)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
         ("Google News Anthropic/Claude", f"https://news.google.com/rss/search?q=(Anthropic+OR+Claude)+when:{gn_days}d&hl=en-US&gl=US&ceid=US:en"),
         ("Google News Moonshot/Kimi", f"https://news.google.com/rss/search?q=(Moonshot+OR+Kimi)+when:{gn_official_days}d&hl=en-US&gl=US&ceid=US:en"),
@@ -1213,7 +1219,7 @@ def build_triage_prompt(
         "[1. 포함 기준 (Include)]\n"
         "- 대상 14개 연구소·기업: OpenAI, Anthropic, Google DeepMind, NVIDIA(AI 모델·프레임워크·인프라 SW 한정), "
         "DeepSeek, Moonshot AI(Kimi), Meta AI, Perplexity, SpaceXSI(xAI), Microsoft AI, Apple, Amazon(AWS), Mistral AI, Alibaba(Qwen)\n"
-        "- 주제: 신규 모델 출시, API·가격 정책 변경, 추론·에이전트·멀티모달 기술 발표, AI 규제·안전·윤리, AI 데이터센터·클라우드 인프라, 주요 투자·파트너십\n"
+        "- 주제: 신규 모델 출시, API·가격 정책 변경, 추론·에이전트·멀티모달 기술 발표, AI 규제·안전·윤리, AI 사이버 보안 사고·해킹·모델 코드/가중치 유출·개인정보 침해, AI 데이터센터·클라우드 인프라, 주요 투자·파트너십\n"
         "- 단독 공식 발표나 단일 매체 기사라도 위 기준에 부합하는 실질적 뉴스라면 반드시 선택하십시오. 화제성(중복 보도 수)은 선택 기준이 아닙니다.\n"
         "- [공식 1차 출처 신규 출시 보호] source_tier가 'tier1_official'인 공식 블로그·뉴스룸에서 신규 모델·서비스·기능·플랫폼 출시"
         "(예: 'Introducing', 'Launching', 'preview', 'GA' 등)를 발표한 경우, 아래 [최근 14일 기보도 스토리 키]에 동일 플랫폼의 다른 모델·기능 기사가 있더라도 "
@@ -1331,7 +1337,7 @@ def build_prompt(
         + lab_scope_line
         + "- 대상 조직: OpenAI, Anthropic, Google DeepMind, NVIDIA(AI 모델·소프트웨어·AI 플랫폼만), "
         "DeepSeek, Moonshot AI, Meta AI, Perplexity, xAI, Microsoft AI, Apple, Amazon, Mistral AI, Alibaba\n"
-        "- 대상 주제: 파운데이션 모델, 추론 모델, 에이전트 프레임워크/API, 모델 가격 및 컨텍스트 변경, AI 검색·개발도구, AI 규제, AI 윤리(저작권·편향성·딥페이크·거버넌스)\n\n"
+        "- 대상 주제: 파운데이션 모델, 추론 모델, 에이전트 프레임워크/API, 모델 가격 및 컨텍스트 변경, AI 검색·개발도구, AI 규제, AI 윤리(저작권·편향성·딥페이크·거버넌스), AI 사이버 보안 사고·해킹·모델 코드/가중치 유출·개인정보 침해(topic은 '안전성' 또는 'AI 윤리')\n\n"
         "엄격한 제외 범위 (하나라도 해당하면 절대 포함하지 말 것):\n"
         "- NVIDIA 반도체·GPU 칩·HBM·파운드리 등 하드웨어 칩 뉴스 (NVIDIA는 오직 AI 모델·소프트웨어·AI 플랫폼 소식만 수록)\n"
         "- 피지컬 AI / 로보틱스 / 휴머노이드 / 자율주행 하드웨어\n"
