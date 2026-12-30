@@ -606,7 +606,24 @@ FRONTIER_LAB_KEYWORDS: tuple[str, ...] = (
     "microsoft ai",
     "copilot",
     "apple intelligence",
+    "apple ai",
+    "apple ml",
+    "apple foundation",
+    "core ml",
+    "siri ai",
+    "mlx",
     "bedrock",
+    "amazon nova",
+    "amazon q",
+    "sagemaker",
+    "trainium",
+    "aws ai",
+    "azure ai",
+    "azure openai",
+    "microsoft copilot",
+    "microsoft research",
+    "mai-",
+    "phi-4",
     "mistral",
     "qwen",
     "alibaba",
@@ -958,6 +975,7 @@ def collect_ai_news_candidates(
     start_date: str = "",
     end_date: str = "",
     ignore_seen_cache: bool = False,
+    lab_filters: tuple[str, ...] = (),
 ) -> list[dict[str, str]]:
     """Pre-check public RSS and Atom feeds for unseen frontier AI candidates."""
     is_range_mode = bool((start_date and end_date) or target_month)
@@ -968,17 +986,58 @@ def collect_ai_news_candidates(
             if (start_date and end_date)
             else _month_5day_windows(target_month)
         )
-        base_queries = [
-            ("Google News Labs Backfill A", "(OpenAI OR Anthropic OR DeepMind OR Gemini OR Claude OR GPT)", "hl=en-US&gl=US&ceid=US:en"),
-            ("Google News Labs Backfill B", "(DeepSeek OR Kimi OR Grok OR Mistral OR Qwen OR Perplexity)", "hl=en-US&gl=US&ceid=US:en"),
-            ("Google News AI KR Backfill", "(OpenAI OR 앤트로픽 OR 딥마인드 OR 제미나이 OR 클로드 OR 딥시크 OR AI 윤리 OR AI 규제) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)", "hl=ko&gl=KR&ceid=KR:ko"),
-            ("Google News AI CN Backfill", "(DeepSeek OR Kimi OR Qwen OR 通义千问) (site:jiqizhixin.com OR site:qbitai.com OR site:36kr.com)", "hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
-        ]
-        feeds = [
-            (f"{lbl} ({w_start[5:]}~{w_end[5:]})", f"https://news.google.com/rss/search?q={urllib.parse.quote(f'{q} after:{w_start} before:{w_end}')}&{loc}")
-            for lbl, q, loc in base_queries
-            for w_start, w_end in windows
-        ]
+        if lab_filters:
+            feeds = []
+            lab_filter_set = {lab.strip() for lab in lab_filters if lab.strip()}
+            lab_direct_feeds: dict[str, list[tuple[str, str]]] = {
+                "Amazon": [
+                    ("AWS AI Blog", "https://aws.amazon.com/blogs/machine-learning/feed/"),
+                ],
+                "Apple": [
+                    ("Apple ML Research", "https://machinelearning.apple.com/rss.xml"),
+                ],
+            }
+            lab_backfill_queries: dict[str, list[tuple[str, str, str]]] = {
+                "Amazon": [
+                    ("Google News Amazon AI Backfill", '("Amazon Bedrock" OR "Amazon Nova" OR "Amazon Q" OR "AWS AI" OR "AWS Trainium")', "hl=en-US&gl=US&ceid=US:en"),
+                    ("Google News Amazon Official Backfill", '(site:aws.amazon.com/blogs/machine-learning OR site:aboutamazon.com) (AI OR Bedrock OR Nova OR Agent)', "hl=en-US&gl=US&ceid=US:en"),
+                    ("Google News Amazon AI KR Backfill", '(아마존 AI OR AWS 베드록 OR "Amazon Bedrock" OR "AWS AI") (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)', "hl=ko&gl=KR&ceid=KR:ko"),
+                ],
+                "Apple": [
+                    ("Google News Apple AI Backfill", '("Apple Intelligence" OR "Apple AI" OR "Apple ML" OR "Apple Foundation Models")', "hl=en-US&gl=US&ceid=US:en"),
+                    ("Google News Apple Official Backfill", '(site:machinelearning.apple.com OR site:apple.com/newsroom) (AI OR Intelligence OR ML OR Siri)', "hl=en-US&gl=US&ceid=US:en"),
+                    ("Google News Apple AI KR Backfill", '(애플 인텔리전스 OR 애플 AI OR "Apple Intelligence" OR 시리 AI) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)', "hl=ko&gl=KR&ceid=KR:ko"),
+                ],
+                "Microsoft AI": [
+                    ("Google News Microsoft AI Backfill", '("Microsoft AI" OR "Azure AI" OR "Microsoft Copilot" OR "MAI-" OR "Phi-4")', "hl=en-US&gl=US&ceid=US:en"),
+                    ("Google News Microsoft Official Backfill", '(site:blogs.microsoft.com OR site:microsoft.com/en-us/research) (AI OR Copilot OR Azure OR Agent)', "hl=en-US&gl=US&ceid=US:en"),
+                    ("Google News Microsoft AI KR Backfill", '(마이크로소프트 AI OR 코파일럿 OR "Azure AI" OR "Microsoft AI") (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)', "hl=ko&gl=KR&ceid=KR:ko"),
+                ],
+            }
+            for lab_name in lab_filters:
+                if lab_name not in lab_filter_set:
+                    continue
+                feeds.extend(lab_direct_feeds.get(lab_name, []))
+                for lbl, q, loc in lab_backfill_queries.get(lab_name, []):
+                    for w_start, w_end in windows:
+                        feeds.append(
+                            (
+                                f"{lbl} ({w_start[5:]}~{w_end[5:]})",
+                                f"https://news.google.com/rss/search?q={urllib.parse.quote(f'{q} after:{w_start} before:{w_end}')}&{loc}",
+                            )
+                        )
+        else:
+            base_queries = [
+                ("Google News Labs Backfill A", "(OpenAI OR Anthropic OR DeepMind OR Gemini OR Claude OR GPT)", "hl=en-US&gl=US&ceid=US:en"),
+                ("Google News Labs Backfill B", "(DeepSeek OR Kimi OR Grok OR Mistral OR Qwen OR Perplexity)", "hl=en-US&gl=US&ceid=US:en"),
+                ("Google News AI KR Backfill", "(OpenAI OR 앤트로픽 OR 딥마인드 OR 제미나이 OR 클로드 OR 딥시크 OR AI 윤리 OR AI 규제) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)", "hl=ko&gl=KR&ceid=KR:ko"),
+                ("Google News AI CN Backfill", "(DeepSeek OR Kimi OR Qwen OR 通义千问) (site:jiqizhixin.com OR site:qbitai.com OR site:36kr.com)", "hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
+            ]
+            feeds = [
+                (f"{lbl} ({w_start[5:]}~{w_end[5:]})", f"https://news.google.com/rss/search?q={urllib.parse.quote(f'{q} after:{w_start} before:{w_end}')}&{loc}")
+                for lbl, q, loc in base_queries
+                for w_start, w_end in windows
+            ]
     else:
         gn_days = max(lookback_days, 3)
         gn_official_days = max(lookback_days, 7)
@@ -1087,6 +1146,7 @@ def collect_ai_news_candidates(
 def build_triage_prompt(
     active_story_keys: list[str],
     candidates: list[dict[str, str]],
+    lab_filters: tuple[str, ...] = (),
 ) -> str:
     """Build ultra-compact Stage 1 triage prompt for Gemini 3.5 Flash Lite."""
     compact_candidates = [
@@ -1102,6 +1162,11 @@ def build_triage_prompt(
     ]
     active_keys_json = json.dumps(active_story_keys, ensure_ascii=False)
     candidates_json = json.dumps(compact_candidates, ensure_ascii=False, indent=2)
+    lab_scope_rule = (
+        f"- [랩 필터 제한] 이번 실행은 반드시 다음 기업·연구소 관련 발표만 선택하십시오: {', '.join(lab_filters)}\n"
+        if lab_filters
+        else ""
+    )
     return (
         '아래 RSS/Atom 신규 후보 목록에서 카드 브리핑으로 작성할 가치가 있는 후보의 idx만 선별하여 '
         '{"selected_indices": [...]} 형식으로 반환하십시오.\n\n'
@@ -1109,13 +1174,19 @@ def build_triage_prompt(
         "- 대상 14개 연구소·기업: OpenAI, Anthropic, Google DeepMind, NVIDIA(AI 모델·프레임워크·인프라 SW 한정), "
         "DeepSeek, Moonshot AI(Kimi), Meta AI, Perplexity, SpaceXSI(xAI), Microsoft AI, Apple, Amazon(AWS), Mistral AI, Alibaba(Qwen)\n"
         "- 주제: 신규 모델 출시, API·가격 정책 변경, 추론·에이전트·멀티모달 기술 발표, AI 규제·안전·윤리, AI 데이터센터·클라우드 인프라, 주요 투자·파트너십\n"
-        "- 단독 공식 발표나 단일 매체 기사라도 위 기준에 부합하는 실질적 뉴스라면 반드시 선택하십시오. 화제성(중복 보도 수)은 선택 기준이 아닙니다.\n\n"
-        "[2. 제외 기준 (Exclude)]\n"
+        "- 단독 공식 발표나 단일 매체 기사라도 위 기준에 부합하는 실질적 뉴스라면 반드시 선택하십시오. 화제성(중복 보도 수)은 선택 기준이 아닙니다.\n"
+        "- [공식 1차 출처 신규 출시 보호] source_tier가 'tier1_official'인 공식 블로그·뉴스룸에서 신규 모델·서비스·기능·플랫폼 출시"
+        "(예: 'Introducing', 'Launching', 'preview', 'GA' 등)를 발표한 경우, 아래 [최근 14일 기보도 스토리 키]에 동일 플랫폼의 다른 모델·기능 기사가 있더라도 "
+        "대상 모델·파트너·서비스가 다르면 별도의 신규 사건으로 반드시 선택하십시오"
+        "(예: Bedrock Claude Managed Agents와 Bedrock Managed Agents for OpenAI는 서로 다른 별도 사건).\n"
+        + lab_scope_rule
+        + "\n[2. 제외 기준 (Exclude)]\n"
         "- 휴머노이드·로보틱스·피지컬 AI·자율주행 로보택시\n"
         "- 임상시험·병원 AI·의료기기·웨트랩·신약 개발·유전체 등 바이오/의료 AI\n"
         "- NVIDIA의 반도체 칩·웨이퍼·파운드리·HBM·TSMC 등 순수 하드웨어 칩셋 기사\n"
         "- 미확인 루머, 찌라시, 사생활, 단순 칼럼·의견 기사, 출시 전 예고/추측성 기사\n"
-        "- 아래 [최근 14일 기보도 스토리 키]의 단순 재보도 (단, '출시·가격 변경·규제'에 해당하는 실질적 후속 사실이 추가된 경우는 포함)\n\n"
+        "- 아래 [최근 14일 기보도 스토리 키]와 완전히 동일한 발표·사건의 단순 재보도 "
+        "(단, 동일 플랫폼이라도 대상 모델·서비스·파트너가 다른 신규 출시이거나 '출시·가격 변경·규제'에 해당하는 실질적 후속 사실이 추가된 경우는 반드시 포함)\n\n"
         "[3. 동일 사건 중복 제거 및 출처 신뢰도 우선순위]\n"
         "- 여러 후보가 동일한 사건·발표를 다루는 경우, 반드시 가장 권위 있는 출처 딱 1건만 선택하십시오.\n"
         "- 출처 신뢰도 우선순위: tier1_official(공식 연구소·정부 기관) > tier2_wire(Reuters·Bloomberg·WSJ·FT·연합뉴스·Nikkei 등 1차 통신사/경제지) > tier3_media(TechCrunch·The Verge·CNBC·Ars Technica·Wired 등 IT/경제 전문지)\n"
@@ -1184,6 +1255,7 @@ def build_prompt(
     target_month: str = "",
     start_date: str = "",
     end_date: str = "",
+    lab_filters: tuple[str, ...] = (),
 ) -> str:
     """Build deterministic Stage 2 drafting prompt grounded solely on triaged candidates."""
     today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -1207,10 +1279,16 @@ def build_prompt(
         period_line = f"오늘 날짜(UTC): {today_utc}. 탐색 대상 기간: {cutoff_date} ~ {today_utc}.\n\n"
     active_keys_text = ", ".join(active_story_keys) if active_story_keys else "없음"
     candidates_json = json.dumps(candidates, ensure_ascii=False, indent=2)
+    lab_scope_line = (
+        f"- [랩 필터 제한] 이번 실행에서는 lab 필드가 {', '.join(lab_filters)}에 해당하는 카드만 생성하십시오.\n"
+        if lab_filters
+        else ""
+    )
     return (
         period_line
         + "포함 범위 (오직 아래 프론티어 랩 및 컴퓨트 인프라 주제만 수집):\n"
-        "- 대상 조직: OpenAI, Anthropic, Google DeepMind, NVIDIA(AI 모델·소프트웨어·AI 플랫폼만), "
+        + lab_scope_line
+        + "- 대상 조직: OpenAI, Anthropic, Google DeepMind, NVIDIA(AI 모델·소프트웨어·AI 플랫폼만), "
         "DeepSeek, Moonshot AI, Meta AI, Perplexity, xAI, Microsoft AI, Apple, Amazon, Mistral AI, Alibaba\n"
         "- 대상 주제: 파운데이션 모델, 추론 모델, 에이전트 프레임워크/API, 모델 가격 및 컨텍스트 변경, AI 검색·개발도구, AI 규제, AI 윤리(저작권·편향성·딥페이크·거버넌스)\n\n"
         "엄격한 제외 범위 (하나라도 해당하면 절대 포함하지 말 것):\n"
@@ -1552,6 +1630,7 @@ def triage_ai_news_candidates(
     client: Any,
     active_story_keys: list[str],
     candidates: list[dict[str, str]],
+    lab_filters: tuple[str, ...] = (),
 ) -> tuple[list[dict[str, str]], list[dict[str, str]], str, bool]:
     """Stage 1: Use Gemini 3.5 Flash Lite to select worthy candidate indices in 80-item batches."""
     triage_model = resolve_triage_model()
@@ -1576,7 +1655,7 @@ def triage_ai_news_candidates(
             raw_json, used_model = call_gemini_with_retry_and_fallback(
                 client=client,
                 system_instruction=system_instruction,
-                prompt=build_triage_prompt(active_story_keys, chunk),
+                prompt=build_triage_prompt(active_story_keys, chunk, lab_filters=lab_filters),
                 schema=schema,
                 models=[triage_model],
                 max_output_tokens=1024,
@@ -1627,6 +1706,7 @@ def request_gemini_ai_news(
     target_month: str = "",
     start_date: str = "",
     end_date: str = "",
+    lab_filters: tuple[str, ...] = (),
 ) -> tuple[list[AiNewsItem], str, bool, set[str], set[str], int]:
     """Stage 2: Call Gemini fallback chain in mega-batches (up to 35 triaged items per call)."""
     system_instruction = (
@@ -1682,6 +1762,7 @@ def request_gemini_ai_news(
                     target_month=target_month,
                     start_date=start_date,
                     end_date=end_date,
+                    lab_filters=lab_filters,
                 ),
                 schema=schema,
                 max_output_tokens=8192,
@@ -1783,6 +1864,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Enable extended 22m time budget and non-fatal partial-save retries.",
     )
     parser.add_argument(
+        "--lab-filter",
+        default="",
+        help="Optional comma-separated lab names to restrict range backfill (e.g. 'Amazon' or 'Microsoft AI').",
+    )
+    parser.add_argument(
         "--dry-run-fixture",
         action="store_true",
         help="Run offline verification with deterministic fixture data.",
@@ -1829,6 +1915,7 @@ def main(argv: list[str] | None = None) -> int:
         args.start_date, args.end_date, target_month, now_utc.date()
     )
     is_range_bf = bool(args.backfill_mode or target_month or (start_date and end_date))
+    lab_filters = tuple(x.strip() for x in args.lab_filter.split(",") if x.strip())
 
     if args.dry_run_fixture:
         candidates = fixture_ai_news_items()
@@ -1841,6 +1928,7 @@ def main(argv: list[str] | None = None) -> int:
             start_date=start_date,
             end_date=end_date,
             ignore_seen_cache=bool(args.ignore_seen_cache),
+            lab_filters=lab_filters,
         )
         if not rss_candidates:
             print("No new frontier AI news candidates detected; skipping Gemini API call.")
@@ -1860,6 +1948,7 @@ def main(argv: list[str] | None = None) -> int:
                 client=client,
                 active_story_keys=active_story_keys,
                 candidates=rss_candidates,
+                lab_filters=lab_filters,
             )
         )
         quota_exhausted = triage_quota_hit
@@ -1884,6 +1973,7 @@ def main(argv: list[str] | None = None) -> int:
                 target_month=target_month,
                 start_date=start_date,
                 end_date=end_date,
+                lab_filters=lab_filters,
             )
             quota_exhausted = quota_exhausted or draft_quota_hit
         else:
@@ -1901,6 +1991,9 @@ def main(argv: list[str] | None = None) -> int:
         item.title = normalize_official_company_names(item.title)
         item.summary = normalize_official_company_names(enforce_formal_korean_style(item.summary))
         item.takeaway = normalize_official_company_names(enforce_formal_korean_style(item.takeaway))
+        if lab_filters and item.lab not in lab_filters:
+            print(f"[SKIP lab_filter mismatch] {item.item_id} ({item.lab})")
+            continue
         if item.item_id in reported_map or item.item_id in existing_ids:
             print(f"[SKIP duplicate item_id] {item.item_id}")
             continue

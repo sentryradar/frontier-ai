@@ -23,6 +23,11 @@ on:
         required: false
         default: false
         type: boolean
+      lab_filter:
+        description: "특정 기업·연구소만 백필 (쉼표 구분, 예: Amazon, Apple, Microsoft AI; 비우면 전체)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: write
@@ -62,6 +67,7 @@ jobs:
           END_DATE: ${{ github.event.inputs.end_date }}
           IGNORE_SEEN: ${{ github.event.inputs.ignore_seen_cache }}
           ALLOW_BIG_FALLBACK: ${{ github.event.inputs.allow_big_fallback }}
+          LAB_FILTER: ${{ github.event.inputs.lab_filter }}
           GEMINI_HTTP_TIMEOUT: "110"
           GEMINI_WALL_TIMEOUT: "135"
         run: |
@@ -70,16 +76,19 @@ jobs:
           else
             export GEMINI_MODEL_CHAIN="gemma-4-31b-it"
           fi
-          EXTRA_FLAGS=""
+          EXTRA_ARGS=()
           if [ "$IGNORE_SEEN" = "true" ]; then
-            EXTRA_FLAGS="--ignore-seen-cache"
+            EXTRA_ARGS+=(--ignore-seen-cache)
           fi
-          echo "Running range backfill: ${START_DATE} ~ ${END_DATE} | chain=${GEMINI_MODEL_CHAIN} | ignore_seen=${IGNORE_SEEN}"
+          if [ -n "$LAB_FILTER" ]; then
+            EXTRA_ARGS+=(--lab-filter "$LAB_FILTER")
+          fi
+          echo "Running range backfill: ${START_DATE} ~ ${END_DATE} | chain=${GEMINI_MODEL_CHAIN} | ignore_seen=${IGNORE_SEEN} | lab_filter=${LAB_FILTER:-ALL}"
           python scripts/generate_ai_news_draft.py \
             --start-date "$START_DATE" \
             --end-date "$END_DATE" \
             --backfill-mode \
-            $EXTRA_FLAGS || true
+            "${EXTRA_ARGS[@]}" || true
 
       - name: Auto-union merge, shard, and PR merge to main (up to 3 attempts)
         env:
