@@ -283,6 +283,20 @@
       "is_followup": false
     },
     {
+      "id": "MSFT-FOUNDRY-GPT-ADA-2026",
+      "title": "Microsoft AI, Microsoft Foundry에 OpenAI GPT-Ada 프라이빗 프리뷰 도입",
+      "original_title": "",
+      "date": "2026-12-21",
+      "lab": "Microsoft AI",
+      "source_type": "공식",
+      "topic": "모델 출시",
+      "summary": "Microsoft AI는 공식 Azure 블로그를 통해 OpenAI의 GPT-Ada 모델이 Microsoft Foundry에 도입된다고 발표했습니다. 이번 도입은 선정된 고객 그룹을 대상으로 한 프라이빗 프리뷰 형태로 진행됩니다. GPT-Ada는 기존 6.3 Astra 모델과 함께 Microsoft Foundry에서 제공되어 복잡한 문제 해결을 위한 프론티어 지능을 지원하는 것으로 소개되었습니다.",
+      "takeaway": "Microsoft Foundry가 OpenAI의 최신 모델을 프라이빗 프리뷰로 순차 편입하며 엔터프라이즈 AI 플랫폼 경쟁력을 강화하고 있습니다.",
+      "source_name": "Financial Times",
+      "source_url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/",
+      "is_followup": false
+    },
+    {
       "id": "AMAZON-BEDROCK-CLAUDE-5-6-LAUNCH-2026",
       "title": "Amazon Bedrock, Claude Opus 5.6 및 Sonnet 5.6 도입",
       "original_title": "",
@@ -1108,6 +1122,20 @@
       "is_followup": false
     },
     {
+      "id": "MSFT-RESEARCH-DORMANT-NEURONS-BACKDOOR-2026",
+      "title": "Microsoft AI, AI 에이전트 백도어를 위한 휴면 뉴런 재프로그래밍 연구 공개",
+      "original_title": "",
+      "date": "2026-11-10",
+      "lab": "Microsoft AI",
+      "source_type": "공식",
+      "topic": "안전성",
+      "summary": "Microsoft Research는 공식 블로그를 통해 AI 에이전트에 백도어를 삽입하는 새로운 공격 기법인 휴면 뉴런 재프로그래밍에 관한 연구를 공개했습니다. 'Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents'라는 제목으로 발표된 이 연구는 AI 보안, 프라이버시 및 암호학 분야의 일환으로 다뤄졌습니다. 구체적인 공격 메커니즘과 방어책에 대해서는 추가적인 원문 및 독립적 검증이 필요합니다.",
+      "takeaway": "AI 에이전트의 모델 내부 뉴런 수준에서 발생하는 잠재적 백도어 위협에 대한 보안 검증의 중요성이 부각되고 있습니다.",
+      "source_name": "Financial Times",
+      "source_url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+      "is_followup": false
+    },
+    {
       "id": "ANTHROPIC-INVESTMENT-DEALS-2026",
       "title": "Anthropic, 마이크로소프트 및 구글과 100억 달러 규모 신규 계약 체결",
       "original_title": "Anthropic Discloses Over $10 Billion in New Deals with Microsoft, Google",
@@ -1150,6 +1178,34 @@
       "is_followup": false
     },
     {
+      "id": "MSFT-IREN-DELAY-20261105",
+      "title": "AI 데이터센터 기업 IREN, Microsoft AI 공급 일정 연기 및 150억 달러 투자 계획 발표",
+      "original_title": "AI data center firm IREN delays Microsoft AI deliveries, plans $15 billion spending push",
+      "date": "2026-11-05",
+      "lab": "Microsoft AI",
+      "source_type": "뉴스",
+      "topic": "인프라",
+      "summary": "AI 데이터센터 기업 IREN이 Microsoft AI에 대한 공급 일정을 연기한 것으로 Reuters가 보도했습니다. 이와 함께 IREN은 총 150억 달러 규모의 지출 확대 계획을 추진하고 있습니다. 해당 보도는 Microsoft AI의 컴퓨트 인프라 확보 일정에 변동이 생겼음을 시사하며, 구체적인 지연 기간이나 세부 계약 조건에 대한 추가 정보는 제공된 내용에 포함되지 않았습니다.",
+      "takeaway": "대규모 AI 데이터센터 인프라 구축 과정에서 공급 일정 지연과 대규모 자본 지출 확대가 동시에 진행되고 있음을 보여줍니다.",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSnlxQ1JoQmdtMWZ4UzhHRWJacmNRTGNCeDJmTWRRV2xpdU9xUzY2MzhVSklqMkNxeG93QVNnRUZCYUxvVUNBaHVta2lPS2VxMDlxQnZvandHTXZQVk1LNmVTakZxTzJjcHFGbjBwUHd0ajBwdl9HUERfaEsyWGNicU9yeklKMldtNldLMk5rNWpRNnMyWXY1QUNVa3lLU21tcXEwbXUzMFUzTTZtNnRN?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "MSFT-COPILOT-CLAUDE-EU-BOUNDARY-2026",
+      "title": "Microsoft AI, Microsoft Copilot 내 Claude 모델을 EU 데이터 경계에 편입",
+      "original_title": "",
+      "date": "2026-11-05",
+      "lab": "Microsoft AI",
+      "source_type": "공식",
+      "topic": "AI 규제",
+      "summary": "Microsoft AI는 Microsoft Copilot에 통합된 Anthropic의 Claude 모델들을 유럽연합(EU) 데이터 경계(EU Data Boundary) 내에 편입한다고 발표했습니다. 이번 조치는 유럽 지역 기업 고객의 데이터 레지던시 및 규제 준수 요구에 대응하기 위한 것입니다. 구체적인 적용 일정과 세부 서비스 범위는 공식 발표 원문을 통한 확인이 필요합니다.",
+      "takeaway": "Microsoft AI가 타사 프론티어 모델까지 EU 데이터 경계로 편입하며 유럽 내 엔터프라이즈 규제 대응 역량을 높이고 있습니다.",
+      "source_name": "Microsoft",
+      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPN3JXMmhWdWpKOXBXd3IzMFl3akZud1NzUjU4dzZqYVlKaWEtalNWYWdaU3ZpSTh5V09GZGtGQ1FoZXlaQzJCS1d2LTVwUGQzX2hocDNxdElTUTFFUWpFeHRUTUFubjl4M3ZwYWNiUldvZ3RpeHdxNk5jT1d2UGh3MFNyTjRlTGRqa2JvXzc2SThsNkNyYmdkaXpzRGtVc2oyeFVUU2xEalRTMWFheDh1bzBkbWNFcGdxeVQwVGp1c3RlRWhl?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "2026-11-05-ANTHROPIC-CLAUDE-PERSONAL-FINANCE",
       "title": "Anthropic, Claude에 개인 금융 기능 출시",
       "original_title": "Anthropic rolls out personal finance feature for Claude",
@@ -1175,6 +1231,20 @@
       "takeaway": "프론티어 AI 모델의 정부 전용 클라우드 리전 확장을 통해 공공 부문 도입 접근성이 단계적으로 높아지고 있습니다.",
       "source_name": "OpenAI",
       "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBfSGtkS2Q0MmxhT1R5Qy1HcFg4LVE4YWxWT0Jqd0JGZWN4bzRIX1FLN2c4bDYyVEpfSUVnR1VNWE5zNTRJeWNfdmE1MnRvdkZWQk9KcVc5T3NJbkpFNzU3bg?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "MSFT-NV-FRONTIER-LAUNCHPAD-20261103",
+      "title": "Microsoft AI와 NVIDIA, 영국·아일랜드 AI 소프트웨어 기업 지원 프로그램 출범",
+      "original_title": "",
+      "date": "2026-11-03",
+      "lab": "Microsoft AI",
+      "source_type": "공식",
+      "topic": "투자·파트너십",
+      "summary": "Microsoft AI와 NVIDIA가 영국 및 아일랜드 지역의 AI 중심 소프트웨어 기업을 지원하기 위한 'Frontier Launchpad' 프로그램을 공식 출범했습니다. Microsoft UK Stories 발표에 따르면 이번 이니셔티브는 양사가 협력해 차세대 AI 소프트웨어 기업들의 성장을 촉진하는 것을 목표로 합니다. 프로그램의 구체적인 지원 규모나 참여 기준 등 세부 사항은 제공된 발표 요약 외에 추가 확인이 필요합니다.",
+      "takeaway": "Microsoft AI와 NVIDIA의 협력이 모델 및 인프라 공급을 넘어 지역 AI 소프트웨어 생태계 육성으로 확장되고 있습니다.",
+      "source_name": "Microsoft UK Stories",
+      "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNU29BNnZZV19UdXU2dlFtUElSc1F6cFQ0SWJrWHJmNWFia0FraVN3YlRjY255LVc0ejE3T2NfX2ZJazBjTXNqbmdJR05KN3Q5dEhJWl8tOG80MXpLQkNLYjdDaE85djd4RzYzdHgxLXFCSk5yTG5YeVdPTGlYdjRKdlJwcmxMX19rLTB4S0FNV2hmNlYtMHVQTE9wczJqbkdIUTJkYm5PcmdzUXlOTHJmaWRya1hKeHZxTHZ2MEFrdkREd0NTTE5pLW0yN1NGSUE5R1FvRmpKc1NlZmtyQmJiMGU2akhjbkhvSWc?oc=5",
       "is_followup": false
     },
     {

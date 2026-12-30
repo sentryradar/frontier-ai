@@ -283,6 +283,20 @@
       "is_followup": false
     },
     {
+      "id": "MSFT-FOUNDRY-GPT-ADA-2026",
+      "title": "Microsoft AI, Microsoft Foundry에 OpenAI GPT-Ada 프라이빗 프리뷰 도입",
+      "original_title": "",
+      "date": "2026-12-21",
+      "lab": "Microsoft AI",
+      "source_type": "공식",
+      "topic": "모델 출시",
+      "summary": "Microsoft AI는 공식 Azure 블로그를 통해 OpenAI의 GPT-Ada 모델이 Microsoft Foundry에 도입된다고 발표했습니다. 이번 도입은 선정된 고객 그룹을 대상으로 한 프라이빗 프리뷰 형태로 진행됩니다. GPT-Ada는 기존 6.3 Astra 모델과 함께 Microsoft Foundry에서 제공되어 복잡한 문제 해결을 위한 프론티어 지능을 지원하는 것으로 소개되었습니다.",
+      "takeaway": "Microsoft Foundry가 OpenAI의 최신 모델을 프라이빗 프리뷰로 순차 편입하며 엔터프라이즈 AI 플랫폼 경쟁력을 강화하고 있습니다.",
+      "source_name": "Financial Times",
+      "source_url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/",
+      "is_followup": false
+    },
+    {
       "id": "AMAZON-BEDROCK-CLAUDE-5-6-LAUNCH-2026",
       "title": "Amazon Bedrock, Claude Opus 5.6 및 Sonnet 5.6 도입",
       "original_title": "",
