@@ -122,7 +122,7 @@
       "topic": "안전성",
       "summary": "Microsoft Research는 공식 블로그를 통해 AI 에이전트에 백도어를 삽입하는 새로운 공격 기법인 휴면 뉴런 재프로그래밍에 관한 연구를 공개했습니다. 'Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents'라는 제목으로 발표된 이 연구는 AI 보안, 프라이버시 및 암호학 분야의 일환으로 다뤄졌습니다. 구체적인 공격 메커니즘과 방어책에 대해서는 추가적인 원문 및 독립적 검증이 필요합니다.",
       "takeaway": "AI 에이전트의 모델 내부 뉴런 수준에서 발생하는 잠재적 백도어 위협에 대한 보안 검증의 중요성이 부각되고 있습니다.",
-      "source_name": "Financial Times",
+      "source_name": "Microsoft Research Blog",
       "source_url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
       "is_followup": false
     },
