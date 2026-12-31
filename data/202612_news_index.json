@@ -43,6 +43,34 @@
       "is_followup": false
     },
     {
+      "id": "GDM-GEMINI-CODE-LEAK-20261230",
+      "title": "해커에 의한 Gemini AI 코드 유출 사고 발생",
+      "original_title": "Watch Hacker steals Gemini AI code, alarming security experts",
+      "date": "2026-12-30",
+      "lab": "Google DeepMind",
+      "source_type": "뉴스",
+      "topic": "안전성",
+      "summary": "해커가 Google DeepMind의 Gemini AI 모델 코드를 탈취하는 보안 사고가 발생했습니다. 이번 유출 사고로 인해 보안 전문가들 사이에서 인공지능 모델의 핵심 설계 및 구현 방식이 노출되었을 가능성에 대한 우려가 커지고 있습니다. 해당 사건은 최신 프론티어 모델의 코드 보안 관리 체계에 대한 심각한 경고로 받아들여지고 있습니다.",
+      "takeaway": "프론티어 모델의 소스 코드 유출은 모델의 취약점 노출과 복제 가능성을 높이는 심각한 보안 위협입니다.",
+      "source_name": "Bloomberg",
+      "source_url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQbnZfY0dadHEteGFwUTk5N1JuOV80UHpTRUdrUXduYVFJOXNHNGdQbWZxcDE3VGtxVlp0OThlYWc1MVFESzJkVHBkVWtfLUkza1FxSlBUSDYzWVB5VllqNTFVTUlsb3Q4T3JucTZiTGVCWGVMLUVhVG00QXR5M2E5Y19PWVFxT0gycnZXM01jLU5HSzcyeEhYRkFjSU8zZVc5VUxQaXlQVzNibmtZRFE?oc=5",
+      "is_followup": false
+    },
+    {
+      "id": "ANTHROPIC-HACKING-ATTEMPT-20261230",
+      "title": "Anthropic, Google AI 보안 사고 시점과 유사한 해킹 시도 감지",
+      "original_title": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+      "date": "2026-12-30",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "안전성",
+      "summary": "Anthropic은 Google DeepMind의 Gemini AI 코드 유출 사고가 발생한 시점과 유사한 시기에 여러 차례의 해킹 시도를 감지했습니다. 내부 소식통에 따르면 해당 공격 시도는 모두 성공하지 못했으며, 모델 코드나 데이터의 유출은 발생하지 않은 것으로 보고되었습니다. 이는 여러 프론티어 AI 기업들을 겨냥한 조직적인 사이버 공격 가능성을 시사합니다.",
+      "takeaway": "주요 AI 연구소들을 대상으로 한 동시다발적인 공격 시도는 AI 모델 자산 보호를 위한 범기관적 보안 강화가 필요함을 보여줍니다.",
+      "source_name": "Reuters",
+      "source_url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX05MT29RcFNrRTZMVUxnZ1FTaTdaSnJVZFU3UVdwU0xqdUNmUVF6OU5Md3Q4aTBGU2dueVJNNGpkSEpMM3VNOWNZUUk5emltUXZnNzVnSkNNZzdKdUZHY1hna2p1UHA3VTd3MVEteVFIWW1XMUxac01qWnJ2a0ZpbjhLWlFtRTdheXJNcVhHdFdJOThEZlNKOU1jeS0xb2NGNHVMYjBTZ2p3Sm9ESFRzNmxFYmJ2eUs2aDNhQ1hlMG1MNlQwcDRKTlBGdnBZRUFyRGc?oc=5",
+      "is_followup": false
+    },
+    {
       "id": "ANTHROPIC-CLAUDE-MARKETPLACE-2026",
       "title": "Anthropic, Claude Marketplace 공식 발표",
       "original_title": "",
