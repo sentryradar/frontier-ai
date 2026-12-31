@@ -1051,6 +1051,7 @@ def collect_ai_news_candidates(
             base_queries = [
                 ("Google News Labs Backfill A", "(OpenAI OR Anthropic OR DeepMind OR Gemini OR Claude OR GPT)", "hl=en-US&gl=US&ceid=US:en"),
                 ("Google News Labs Backfill B", "(DeepSeek OR Kimi OR Grok OR Mistral OR Qwen OR Perplexity)", "hl=en-US&gl=US&ceid=US:en"),
+                ("Google News Labs Backfill C", '(\"Amazon Bedrock\" OR \"AWS AI\" OR \"Apple Intelligence\" OR \"Microsoft AI\" OR \"Microsoft Foundry\" OR \"Meta AI\")', "hl=en-US&gl=US&ceid=US:en"),
                 ("Google News AI KR Backfill", "(OpenAI OR 앤트로픽 OR 딥마인드 OR 제미나이 OR 클로드 OR 딥시크 OR AI 윤리 OR AI 규제) (site:www.yna.co.kr OR site:zdnet.co.kr OR site:etnews.com)", "hl=ko&gl=KR&ceid=KR:ko"),
                 ("Google News AI CN Backfill", "(DeepSeek OR Kimi OR Qwen OR 通义千问) (site:jiqizhixin.com OR site:qbitai.com OR site:36kr.com)", "hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
             ]
@@ -1456,6 +1457,15 @@ def is_model_unavailable_error(exc: Exception) -> bool:
     )
 
 
+def is_bad_request_error(exc: Exception) -> bool:
+    """Detect HTTP 400 / invalid_request client errors so fallback chain and batch-skip can recover."""
+    text = f"{type(exc).__name__} {exc}".lower()
+    return any(
+        m in text
+        for m in ("400", "invalid_request", "invalid argument", "badrequesterror", "createinteractionclienterror")
+    )
+
+
 def _create_genai_client(api_key: str) -> Any:
     """Create google-genai Client with SDK-internal retries disabled to prevent 429 storms."""
     from google import genai  # pylint: disable=import-outside-toplevel
@@ -1574,6 +1584,12 @@ def call_gemini_with_retry_and_fallback(
                         continue
                     print(
                         f"[Fallback] {model_name} failed after {max_attempts} attempts ({type(exc).__name__}: {err_snippet}); switching to next fallback model.",
+                        flush=True,
+                    )
+                    break
+                if is_bad_request_error(exc):
+                    print(
+                        f"[Fallback] {model_name} rejected request with 400 ({err_snippet}); switching to next fallback model.",
                         flush=True,
                     )
                     break
@@ -1816,7 +1832,7 @@ def request_gemini_ai_news(
                 gemma_min_interval=gemma_interval,
             )
         except Exception as exc:  # noqa: BLE001
-            if not (isinstance(exc, QuotaExhaustedError) or is_retryable_api_error(exc)):
+            if not (isinstance(exc, QuotaExhaustedError) or is_retryable_api_error(exc) or is_bad_request_error(exc)):
                 raise
             failed_batches += 1
             consecutive_failures += 1
