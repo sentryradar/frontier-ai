@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "ANTHROPIC-DATA-LEAK-SIFT-2027",
+      "title": "Anthropic, 제3자 플랫폼 Sift로의 사용자 데이터 무단 전송으로 인한 프라이버시 침해 인정",
+      "original_title": "Anthropic says it ‘unintentionally’ and sent chat and location data to a third party",
+      "date": "2027-01-01",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "안전성",
+      "summary": "Anthropic은 부정 행위 방지 플랫폼인 Sift에 사용자 채팅 제목, 프로젝트 및 아티팩트 제목, 위치 데이터를 의도치 않게 전송했다고 공식 인정했습니다. 해당 데이터 전송은 2024년 6월부터 2026년 12월까지 웹 및 데스크톱 앱 사용자 전 계획에 걸쳐 발생했으며, 모바일 앱의 경우 2025년 9월부터 2026년 7월까지 위치 정보가 공유되었습니다. 특히 채팅 제목의 경우 Claude가 자동 생성한 요약뿐만 아니라 사용자의 프롬프트를 그대로 인용한 경우가 포함되어 개인정보 유출 가능성이 확인되었습니다. 현재 Anthropic은 Sift와 협력하여 해당 정보를 삭제하는 작업을 진행 중입니다.",
+      "takeaway": "부정 행위 방지 시스템 도입 과정에서 발생한 데이터 오전송으로 인해 장기간에 걸쳐 광범위한 사용자 프라이버시 침해 사고가 발생했습니다.",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "is_followup": false
+    }
+  ]
+}
