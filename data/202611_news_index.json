@@ -11,7 +11,7 @@
       "summary": "Mistral AI가 공식 채널을 통해 'Clipstral'로 불리는 멀티모달 임베딩 모델(Mistral Multimodal Embed)을 발표했습니다. 이번 발표는 서로 다른 유형의 데이터를 통합적으로 임베딩하는 멀티모달 모델 라인업의 일환으로 공개되었습니다. 다만 제공된 공식 요약 정보에는 세부 아키텍처, 벤치마크 성능, 가격 정책 및 API 지원 일정 등에 대한 구체적 수치가 포함되어 있지 않습니다. 따라서 실제 적용 범위와 성능 수준을 파악하기 위해서는 후속 공식 문서와 독립적인 검증 결과를 확인할 필요가 있습니다.",
       "takeaway": "Mistral AI가 멀티모달 임베딩 영역으로 제품군을 확장하며 검색 및 데이터 통합 활용 기반을 넓히고 있습니다.",
       "source_name": "mistral.ai",
-      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1jZHdoSnhqRTI1cjdIQnFncDBCWmFQMVRyVHpJdHc5WTRqZGRIQWN3X1lLRmxUdzI5VVhHTVhaVGlyVGFoVjdXSFZCa25QLWxvN1NhMkJiXzRRc0hnWlE?oc=5",
+      "source_url": "https://mistral.ai/news/mistral-multimodal-embed/",
       "is_followup": false
     },
     {
@@ -25,7 +25,7 @@
       "summary": "DeepSeek가 AI 에이전트 개발을 위한 신규 채용 공고를 게시하며 서비스 확장을 본격화하고 있습니다. 이번 인력 확충은 단순한 모델 성능 향상을 넘어, 사용자의 요청을 스스로 판단하고 실행하는 자율적 AI 에이전트 시스템 구축에 집중될 것으로 보입니다. 이를 통해 DeepSeek의 생태계 내에서 더 고도화된 자동화 솔루션을 제공할 계획입니다.",
       "takeaway": "DeepSeek가 모델 개발을 넘어 실제 실행력을 갖춘 AI 에이전트 시장으로의 본격적인 진출을 시사하고 있습니다.",
       "source_name": "Bloomberg",
-      "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMWhFai1ZeDlDZE5RSDRuV1kzNlJCV3UxbVh1VGowS0laMklLNG5qRTZXM0taN3pGdmU2ck1JeEdacGNqdUE2Vi1SLUV0UlZ4OE1ObzdLOE1vbVMwaTduWnB2cTVwRlY3T09xcjU2SThTNkM4dG9fVko5NElWc0tiNzZEenRha3A2RjJvS1h1Q1R0dWhhMWYtRWVubUo0RFRZdkc1SkstM2o3Y1RfZV9OeWJ6SFgxUQ?oc=5",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-11-30/deepseek-signals-expansion-of-ai-agent-development-with-new-jobs",
       "is_followup": false
     },
     {
@@ -39,7 +39,7 @@
       "summary": "Reuters 보도에 따르면 Perplexity AI의 Comet이 사용자의 접근 제한 시도 이후에도 브라우징 데이터를 수집했다고 주장하는 소송이 제기되었습니다. 이번 사안은 AI 검색·브라우저 도구의 사용자 데이터 수집 범위와 프라이버시 통제 권한을 둘러싼 법적 분쟁입니다. 현재 해당 내용은 소송 측의 주장으로 보고된 상태이며, 사실관계 및 법원의 최종 판단에 대한 공식 검증이 남아 있습니다.",
       "takeaway": "AI 검색 및 브라우저 제품의 데이터 접근 제한 기능과 개인정보 보호 투명성에 대한 법적 검증 요구가 커지고 있음을 보여줍니다.",
       "source_name": "Reuters",
-      "source_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOWU5oNm1LLVJLMzFEMmhETkJYQ3dyTWw1N3doMDlzdDE5VGF1MHZIdXJkbFZXbWNtbXY4eGhrWHhTaHhIX1Q4QnR2NVpuZTlpX2VScFRCcXFLRGo3MVItM1NVRTRiek9rbXZoM1pGQmFnNzFVaVBPeGE3MDdQaTl3WnpZQjFaemhKbE9IbFhyTXVKb193Y0hBTkl6aUx2aUJtOUpHWWNjeXZkb2ZiOW0yaXRwOFFkYmhocV9OLUx1Z0pOUQ?oc=5",
+      "source_url": "https://www.reuters.com/business/perplexity-ais-comet-browser-snoops-users-who-shut-off-tracking-feature-lawsuit-2026-11-30/",
       "is_followup": false
     },
     {
@@ -53,7 +53,7 @@
       "summary": "Anthropic이 공식 채널을 통해 AWS re:Invent 2026 행사 참가 소식을 발표했습니다. 이번 공지는 Amazon Web Services의 연례 클라우드 컨퍼런스인 re:Invent 2026 일정에 맞춰 Anthropic이 공식적으로 공개한 안내입니다. 제공된 출처 요약에는 구체적인 신규 모델명이나 세부 기술 발표 수치는 별도로 기재되어 있지 않으며, 향후 행사 현장에서 공개될 추가 내용에 대한 공식 확인이 남아 있습니다.",
       "takeaway": "Anthropic과 Amazon 간 클라우드 기반 AI 생태계 협력이 연례 대형 행사를 통해 지속되고 있음을 보여줍니다.",
       "source_name": "Anthropic",
-      "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE45V0tTVjhsRG5XeGdBZFBqMlNpS2R2S2lTcVl1cFJTVlljRlRKSkg0QUJfM3lHeXVZbWtLNGJreWtzTEpCSTlnQVBCb3ZRWGhxM2NoeHAzcnZQendrUU5iaUtfVHNWUmg1ZnRYMU1ZeVoxZw?oc=5",
+      "source_url": "https://www.anthropic.com/events/anthropic-at-aws-re-invent-2026",
       "is_followup": false
     },
     {
@@ -67,7 +67,7 @@
       "summary": "Reuters 보도에 따르면 호주의 한 주정부가 Anthropic의 대규모 데이터센터 신청 건에 대한 절차를 2027년까지 중단하기로 결정했습니다. 이번 조치는 프론티어 AI 연구소의 대규모 컴퓨트 인프라 확충 계획이 지역 규제 및 인허가 일정에 의해 지연된 사례입니다. 제공된 보도 요약에는 해당 주정부 명칭이나 구체적인 전력 규모, 투자 금액 등 세부 수치는 포함되어 있지 않으며, 2027년 이후 심사 재개 여부에 대한 후속 확인이 필요합니다.",
       "takeaway": "대규모 AI 데이터센터 확장이 지역 인허가 및 규제 일정에 따라 지연될 수 있는 인프라 리스크를 시사합니다.",
       "source_name": "Reuters",
-      "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQd2doUW9FZHY0WkFrQ1BkYUxraDlWbzJlOElUZUpPbUwwa3A2SWdOSUtfNzVlOFJETUlWX3pfRU1RalN1Vjdrdmo0VUs4dzhZMm9CM0FqX2RWbTI0N20xcmlZVWVvaklVVjRvdExzVEVyUnk0Q1F3c0hZMXoxZHZ3NkNLbHFyd043QUkxN1RSV2d2WHoxeUNfenNOQjlsR1VyRFVZem1JSnd1NTYxdGl5Z2lYaS1mVEVHc2pxYlRZT3R6QUJGY0RF?oc=5",
+      "source_url": "https://www.reuters.com/world/asia-pacific/australian-state-pauses-anthropics-big-data-centre-application-until-2027-2026-11-30/",
       "is_followup": false
     },
     {
@@ -81,7 +81,7 @@
       "summary": "Amazon이 Amazon Bedrock을 통해 Claude 모델을 사용하는 기업 고객을 위한 'Trusted Access API'를 출시했습니다. 이 API는 기업용 프론티어 세이프가드와 데이터 제어 기능을 강화하여, 기업의 민감한 데이터가 모델 학습에 사용되지 않도록 보장하며 보안 표준을 준수합니다. 이를 통해 기업들이 보다 안전하게 고성능 파운데이션 모델을 통합하고 운영할 수 있는 환경을 제공합니다.",
       "takeaway": "기업용 AI 도입의 핵심인 데이터 보안과 제어권을 강화하여 Claude 모델의 엔터프라이즈 시장 점유율을 확대하려는 전략으로 보입니다.",
       "source_name": "Amazon Web Services",
-      "source_url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNQ2ZUZUdmUDl2ejhwaEtRQm5xU0s3bGlZV3ZVS3pVUjlxS3duVWdzWXVyU0dWXy1MMW1jYjBZWjNpTTlXR2xuMXdNRWp2Q0dvSldtTWdWSFNlVm9IUG1oUGZnVFE4eDVtUlNPUHR5cFJ3Q3lGandOM1owSkdfRVdMUGdwSTNHVWswamNaRFZvOThvZS02cVR5VVE5QVBIMVNaSWgtZ0V4ZXdMSVRwSW8tMXh6MnNWc0lhdTVRbmFDZTdrQ3Jrb09XTVZBM2plbkowdzIxZU9qaG0wazVZS0s4WDlReTNOU20zYnBtdHZMODVtQm9qQk8zMHdlSWVYUnlwUnc?oc=5",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/",
       "is_followup": false
     },
     {
@@ -95,7 +95,7 @@
       "summary": "Google이 전화 예약 및 상품 구매와 같은 실질적인 작업 수행 능력을 갖춘 'Gemini Tasks'의 사용자 접근 권한을 확대하고 있습니다. Gemini Tasks는 사용자의 요청을 기반으로 외부 서비스와 연동하여 실제적인 액션을 취하는 에이전트 기능을 수행합니다. 이를 통해 사용자는 AI와 대화하는 것을 넘어, 실제 생활의 복잡한 작업을 자동화하고 효율적으로 처리할 수 있게 됩니다.",
       "takeaway": "AI 모델의 역할이 단순한 정보 제공자에서 실제 작업을 수행하는 '액션 에이전트'로 빠르게 진화하고 있음을 보여줍니다.",
       "source_name": "TechCrunch",
-      "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPa01kNklOVVFtVHM5aTFrWTB2TXJPX19IckFoYkdxQnNEd3ZoaHVlVmJtNUxGWFZiV09NcHFXNjlYV0doX1F5eWdzMjU1dDRtb21BRlh4TDhXejRoSzlKSHFvZHBNODlkT001UkZvaVAyMHN0NG9VNXlLMV81TXM1dXJtYndUcE9ReGRuR2h3bS1Zenl4d182RjViSWx6Q0RrTUl3V05OQXpDWU5I?oc=5",
+      "source_url": "https://techcrunch.com/2026/11/17/google-expands-access-to-gemini-tasks-which-can-help-with-calls-purchases/",
       "is_followup": false
     },
     {
@@ -109,7 +109,7 @@
       "summary": "캘리포니아주 검찰총장이 OpenAI가 대중을 기만하고 공공의 안전을 위험에 빠뜨렸다는 혐의로 공식적으로 문제를 제기했습니다. 이번 조치는 AI 모델의 안전성 및 투명성 확보와 관련된 법적 공방으로 이어질 가능성이 큽니다. 구체적인 혐의 내용과 이에 따른 규제 대응 방안에 대해 당국과 기업 간의 논의가 진행될 것으로 보입니다.",
       "takeaway": "미국 주 정부 차원의 강력한 AI 안전성 규제 및 법적 책임 추궁이 가속화될 전망입니다.",
       "source_name": "WSJ",
-      "source_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZ1BJNG1IYjgtcXFUWURleDlpR3BnRTBzcTA2V0Y1Zl9YNjkwLVVhU0xpMnI4bHVwUS10aVJVMkJOdUkwdnRpeVVTSDBFM2JLajJiZHpGQk13NnNILS0tSzBWb2p4SnctUnQyRFVtYXEtU0ROQUMxbjB0bFI2WXFteVhrTnU2SzZ1dWc4Q3hsR1pjYlpYMGRtU09lNGkwZF9wNllOZWQxTTRPdw?oc=5",
+      "source_url": "https://www.wsj.com/tech/ai/california-ag-accuses-openai-of-misleading-and-endangering-the-public-8e5c60d0",
       "is_followup": false
     },
     {
@@ -137,7 +137,7 @@
       "summary": "Anthropic이 마이크로소프트와 구글로부터 총 100억 달러 이상의 규모로 추정되는 신규 계약을 체결했다고 밝혔습니다. 해당 계약을 통해 컴퓨팅 자원 확보 및 모델 고도화에 필요한 인프라 투자를 가속화할 계획입니다. 다만 기존에 진행 중이던 람다(Lambda)와의 계약은 취소될 가능성이 있는 것으로 보고되었습니다.",
       "takeaway": "빅테크 기업들의 대규모 자본 투입을 통해 차세대 파운데이션 모델 개발을 위한 인프라 경쟁이 심화되고 있습니다.",
       "source_name": "The Information",
-      "source_url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNY29jNmZNZkNLNElZV21RQXVOY3VCWGwzOFljUXBNRkNieEVLUmFqSG1YazBuanR1dVd1U0drbV90U2xmWEJBcXdhOW14Wk43UWIxMTlTcHZHQUo3bkJUNjdfeWYwdUhGcVI4OFNBYnpnbk5CUGVmdXE2WW1iU2ZlYVBnTm9uNkxiOThacTJ1b2g1bUgyWVl5Z2RkR3dUY1M1c1pVdjRZWUduNUFtOW1LMmR4NzlSWG5CYUw5d05lN2xkVU9BQlJuNA?oc=5",
+      "source_url": "https://www.theinformation.com/briefings/anthropic-discloses-10-billion-new-deals-microsoft-google-says-lambda-deal-may-cancelled",
       "is_followup": false
     },
     {
@@ -151,7 +151,7 @@
       "summary": "Amazon Web Services는 클라우드 AI 서비스 플랫폼인 Amazon Bedrock에 Moonshot AI의 신규 파운데이션 모델 'Kimi K3.1 Pro'를 공식 도입했다고 발표했습니다. 이번 모델 추가를 통해 AWS 고객들은 엔터프라이즈 환경에서 향상된 긴 문맥 처리 능력과 고도화된 추론 기능을 활용할 수 있게 되었습니다. AWS 인프라 환경 내에서 단일 API를 통해 Moonshot AI의 Kimi 모델 라인업을 안전하게 배포하고 운영할 수 있는 환경이 완비되었습니다.",
       "takeaway": "Amazon Bedrock이 글로벌 프론티어 파운데이션 모델 라인업을 신속하게 흡수하여 멀티 모델 엔터프라이즈 생태계를 더욱 강화했습니다.",
       "source_name": "Amazon Web Services",
-      "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPU2hGMmxMbEowUFJId01GM2tWekRqZURpT1ZjcjhiZUdzRFV1SEJ5OXRCRms2THkyVC1MbkQxZDBXNHlUY0lNeVdaX1lLZ08zQTg0ZHl5b0xiOGFDM19WakZ2QmFCU0djQlRCQ3I1THZTd3IxX0Q5bW5TdXV0enNkSjJkZmR4S09xRDlhTHo0bmItaXEz?oc=5",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-kimi-k3-1-pro-on-amazon-bedrock/",
       "is_followup": false
     },
     {
@@ -165,7 +165,7 @@
       "summary": "Amazon Web Services는 AWS 클라우드 생태계 전반에 Anthropic의 최신 AI 파운데이션 모델인 Claude Fable 5.2 지원을 개시했다고 발표했습니다. 기업 고객은 AWS Bedrock 및 관련 인프라 도구를 통해 Claude Fable 5.2를 자사 워크플로와 비즈니스 애플리케이션에 직접 통합할 수 있습니다. 이를 통해 클라우드 기반 엔터프라이즈 AI 환경에서 고성능 추론 및 정교한 텍스트 생성 작업을 신속히 구현할 수 있게 되었습니다.",
       "takeaway": "AWS가 Claude 최신 버전을 인프라에 즉각 반영하여 고성능 생성 AI에 대한 기업 수요 대응 속도를 끌어올렸습니다.",
       "source_name": "Amazon Web Services",
-      "source_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPd2JVY2R2SzNCdEtZdXlHOG85RU1qSkVTYndPS3c0ZWtnRm5scXZaNUhzZE5QR0t3VTRmMGxXQk9SaTJrY0ZTOElUSjZ0czN1VGFQZW9LVlRpWTRpRnVjcHhDcVNLd2ZHcWRZWlJIVkRsb1RCWTFPNVQySm9XWGZlT3BvYmtMWHJKb0E?oc=5",
+      "source_url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-fable-5-2-on-aws/",
       "is_followup": false
     },
     {
@@ -179,7 +179,7 @@
       "summary": "AI 데이터센터 기업 IREN이 Microsoft AI에 대한 공급 일정을 연기한 것으로 Reuters가 보도했습니다. 이와 함께 IREN은 총 150억 달러 규모의 지출 확대 계획을 추진하고 있습니다. 해당 보도는 Microsoft AI의 컴퓨트 인프라 확보 일정에 변동이 생겼음을 시사하며, 구체적인 지연 기간이나 세부 계약 조건에 대한 추가 정보는 제공된 내용에 포함되지 않았습니다.",
       "takeaway": "대규모 AI 데이터센터 인프라 구축 과정에서 공급 일정 지연과 대규모 자본 지출 확대가 동시에 진행되고 있음을 보여줍니다.",
       "source_name": "Reuters",
-      "source_url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSnlxQ1JoQmdtMWZ4UzhHRWJacmNRTGNCeDJmTWRRV2xpdU9xUzY2MzhVSklqMkNxeG93QVNnRUZCYUxvVUNBaHVta2lPS2VxMDlxQnZvandHTXZQVk1LNmVTakZxTzJjcHFGbjBwUHd0ajBwdl9HUERfaEsyWGNicU9yeklKMldtNldLMk5rNWpRNnMyWXY1QUNVa3lLU21tcXEwbXUzMFUzTTZtNnRN?oc=5",
+      "source_url": "https://www.reuters.com/technology/neocloud-firm-iren-tops-quarterly-revenue-estimates-shares-jump-2026-11-05/",
       "is_followup": false
     },
     {
@@ -193,7 +193,7 @@
       "summary": "Microsoft AI는 Microsoft Copilot에 통합된 Anthropic의 Claude 모델들을 유럽연합(EU) 데이터 경계(EU Data Boundary) 내에 편입한다고 발표했습니다. 이번 조치는 유럽 지역 기업 고객의 데이터 레지던시 및 규제 준수 요구에 대응하기 위한 것입니다. 구체적인 적용 일정과 세부 서비스 범위는 공식 발표 원문을 통한 확인이 필요합니다.",
       "takeaway": "Microsoft AI가 타사 프론티어 모델까지 EU 데이터 경계로 편입하며 유럽 내 엔터프라이즈 규제 대응 역량을 높이고 있습니다.",
       "source_name": "Microsoft",
-      "source_url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPN3JXMmhWdWpKOXBXd3IzMFl3akZud1NzUjU4dzZqYVlKaWEtalNWYWdaU3ZpSTh5V09GZGtGQ1FoZXlaQzJCS1d2LTVwUGQzX2hocDNxdElTUTFFUWpFeHRUTUFubjl4M3ZwYWNiUldvZ3RpeHdxNk5jT1d2UGh3MFNyTjRlTGRqa2JvXzc2SThsNkNyYmdkaXpzRGtVc2oyeFVUU2xEalRTMWFheDh1bzBkbWNFcGdxeVQwVGp1c3RlRWhl?oc=5",
+      "source_url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/05/bringing-claude-models-in-microsoft-copilot-into-the-eu-data-boundary/",
       "is_followup": false
     },
     {
@@ -207,7 +207,7 @@
       "summary": "Anthropic이 자사의 AI 모델 Claude에 개인 금융 관리 기능을 출시했다고 Reuters가 보도했습니다. 이번 업데이트는 사용자가 Claude를 활용해 개인 재무 관련 작업을 수행할 수 있도록 지원하는 새로운 기능 추가입니다. 구체적인 세부 기능 범위나 요금 정책, 적용 지역 및 출시 일정 등은 제공된 보도 요약에 포함되지 않았습니다.",
       "takeaway": "범용 AI 모델이 개인 금융 등 특화 실무 영역으로 기능을 확장하고 있습니다.",
       "source_name": "Reuters",
-      "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdzdfa2NNWTVnNDd4OHQyUmZIN2RIRXVLbDJ3U2RJUHNXeHNiUzhpWU9NWTh2VEJ4SmNEUnRIQW5DTGZJM01WMGhGc2pSRjQ3QnpiWHR5Y3p5YW4wZ0w4c3F0WXlEZjM4RS1hNWVFV0U5U0NERUVGU3RWczR2aXJxdHpnaUI4Ty1HaGZ2WVNUM2NxNzdIVllXQTVvY0Q?oc=5",
+      "source_url": "https://www.reuters.com/business/anthropic-rolls-out-personal-finance-feature-claude-2026-11-05/",
       "is_followup": false
     },
     {
@@ -221,7 +221,7 @@
       "summary": "OpenAI가 공식 발표를 통해 'Daybreak Red'가 AWS GovCloud(US-East) 리전에서 이용 가능해졌다고 밝혔습니다. 이번 조치는 공공 부문 및 규제 준수가 필요한 기관을 대상으로 한 클라우드 제공 범위의 확장으로 확인됩니다. 제공된 공식 요약에는 세부 요금 체계, 보안 인증 항목, 지원 기능 목록 등 구체적 운영 수치는 포함되지 않았습니다. 향후 실제 도입 규모와 공공 워크로드 적용 사례에 대해서는 추가적인 공식 안내와 검증이 필요합니다.",
       "takeaway": "프론티어 AI 모델의 정부 전용 클라우드 리전 확장을 통해 공공 부문 도입 접근성이 단계적으로 높아지고 있습니다.",
       "source_name": "OpenAI",
-      "source_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBfSGtkS2Q0MmxhT1R5Qy1HcFg4LVE4YWxWT0Jqd0JGZWN4bzRIX1FLN2c4bDYyVEpfSUVnR1VNWE5zNTRJeWNfdmE1MnRvdkZWQk9KcVc5T3NJbkpFNzU3bg?oc=5",
+      "source_url": "https://openai.com/index/daybreak-red-aws-govcloud/",
       "is_followup": false
     },
     {
@@ -235,7 +235,7 @@
       "summary": "Microsoft AI와 NVIDIA가 영국 및 아일랜드 지역의 AI 중심 소프트웨어 기업을 지원하기 위한 'Frontier Launchpad' 프로그램을 공식 출범했습니다. Microsoft UK Stories 발표에 따르면 이번 이니셔티브는 양사가 협력해 차세대 AI 소프트웨어 기업들의 성장을 촉진하는 것을 목표로 합니다. 프로그램의 구체적인 지원 규모나 참여 기준 등 세부 사항은 제공된 발표 요약 외에 추가 확인이 필요합니다.",
       "takeaway": "Microsoft AI와 NVIDIA의 협력이 모델 및 인프라 공급을 넘어 지역 AI 소프트웨어 생태계 육성으로 확장되고 있습니다.",
       "source_name": "Microsoft UK Stories",
-      "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNU29BNnZZV19UdXU2dlFtUElSc1F6cFQ0SWJrWHJmNWFia0FraVN3YlRjY255LVc0ejE3T2NfX2ZJazBjTXNqbmdJR05KN3Q5dEhJWl8tOG80MXpLQkNLYjdDaE85djd4RzYzdHgxLXFCSk5yTG5YeVdPTGlYdjRKdlJwcmxMX19rLTB4S0FNV2hmNlYtMHVQTE9wczJqbkdIUTJkYm5PcmdzUXlOTHJmaWRya1hKeHZxTHZ2MEFrdkREd0NTTE5pLW0yN1NGSUE5R1FvRmpKc1NlZmtyQmJiMGU2akhjbkhvSWc?oc=5",
+      "source_url": "https://ukstories.microsoft.com/features/microsoft-and-nvidia-launch-frontier-launchpad-to-boost-next-wave-of-ai-focused-software-firms-across-uk-ireland/",
       "is_followup": false
     },
     {
@@ -249,7 +249,7 @@
       "summary": "OpenAI가 공식 발표를 통해 'Grid Protectors Program'의 출범을 알렸습니다. 해당 프로그램은 명칭상 전력망(Grid) 보호와 관련된 AI 인프라 및 협력 이니셔티브로 소개되었습니다. 그러나 제공된 공식 요약 정보에는 참여 기관 목록, 지원 예산, 기술적 적용 방식 및 구체적인 추진 일정이 포함되어 있지 않습니다. 따라서 프로그램의 실질적 규모와 운영 효과는 추후 공개될 세부 실행 계획과 공식 보고서를 통해 확인될 예정입니다.",
       "takeaway": "AI 데이터센터 및 인프라 확장이 가속화되는 가운데 전력망 안정성을 고려한 프론티어 랩 차원의 프로그램이 구체화되고 있습니다.",
       "source_name": "OpenAI",
-      "source_url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1VR3oxdk1UcmphMkNDb1JRZFBCV0xJY1lmc3NGWkp6WlFTbXNKTzFRcGVWYXpLZk9MQkVEdXp0RWdiOEtYY0ZEdkIxc01DVFpyUXJ1bWl4WG01Z2hSY3c?oc=5",
+      "source_url": "https://openai.com/index/grid-protectors-program/",
       "is_followup": false
     },
     {
@@ -263,7 +263,7 @@
       "summary": "Anthropic이 공식 채널을 통해 대규모 언어모델(LLM)을 위한 '검증 가능한 추론(provable inference)' 연구 진전을 발표했습니다. 해당 주제는 모델의 추론 과정과 결과를 수학적·체계적으로 검증할 수 있는 기반 기술과 관련이 있습니다. 다만 현재 제공된 공식 요약 정보에는 실험 환경, 정량적 성능 지표, 검증 범위 및 상용 모델 적용 일정 등 구체적인 수치가 제시되지 않았습니다. 이에 따라 연구 주장의 실질적 한계와 재현 가능성은 향후 공개될 기술 문서와 외부 학계의 독립적 검증을 통해 확인되어야 합니다.",
       "takeaway": "대규모 언어모델의 신뢰성과 투명성을 높이기 위한 검증 가능 추론 연구가 주요 프론티어 랩의 핵심 과제로 부상하고 있습니다.",
       "source_name": "Anthropic",
-      "source_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1qTzctMkJVc25sdVRiNlRUcGhHNjF1d2dJU2s0alBCZmFBVlZHS1VJNXlad0VHQnpDYnZLaEpJTklaUUdCVE1GRnNuN1REYWxBZkVwdFFyeWhDd3F1Mi0zWGlZVQ?oc=5",
+      "source_url": "https://www.anthropic.com/research/provable-inference",
       "is_followup": false
     },
     {
@@ -277,7 +277,7 @@
       "summary": "DeepSeek의 AI 모델이 독립적인 테스트에서 안전성 격차를 보였다고 Reuters가 보도했습니다. 이번 보도는 외부 기관의 독립적인 평가를 통해 DeepSeek 모델의 안전성 측면에서 미흡한 부분이 확인되었다는 점을 전하고 있습니다. 구체적인 테스트 기관명이나 평가 지표, 취약점의 세부 내용은 제공된 보도 요약에 포함되지 않았습니다.",
       "takeaway": "프론티어 AI 모델의 성능 경쟁과 함께 독립적인 안전성 검증의 중요성이 부각되고 있습니다.",
       "source_name": "Reuters",
-      "source_url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZ2VtNkRpTEd1M2w3YzYwUE9XV1BYblFJODQxWnhPVngzX2NHNkZjZV9fcTZwVWZpeWVYa3hmQ1hnbjR1M2p6b0FId28xR0xFaF9oLUQ5RU1fd0NXVDV1UTJPeERPZTU0UHkxbEtDNkRSdEFDVk9wazVKZjhsT1dNTTVNYTJOb19nVEdscGltelV1d1pRMjRLeXBvQUpVaHg3N0ow?oc=5",
+      "source_url": "https://www.reuters.com/world/china/deepseek-ai-model-shows-safety-gaps-independent-tests-2026-10-27/",
       "is_followup": false
     }
   ]
