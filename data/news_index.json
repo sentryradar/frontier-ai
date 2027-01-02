@@ -1,6 +1,62 @@
 {
   "items": [
     {
+      "id": "OPENAI-PARTNER-EXCLUSIVE-MODELS-2027",
+      "title": "OpenAI, 일부 파트너사에 비공개 고급 AI 모델 제공",
+      "original_title": "OpenAI offers some partners advanced AI models unavailable to public",
+      "date": "2027-01-01",
+      "lab": "OpenAI",
+      "source_type": "뉴스",
+      "topic": "기업 도입",
+      "summary": "OpenAI가 일반 대중에게는 공개되지 않은 고급 AI 모델을 일부 파트너사에 제공하고 있는 것으로 AFP 통신을 통해 보도되었습니다. 이번 조치는 기업 및 전략적 파트너를 대상으로 한 비공개 모델 제공 사례로 확인되었습니다. 구체적인 파트너사 명단이나 제공 모델의 세부 사양 및 가격 조건은 해당 보도를 통해 추가로 공개되지 않았습니다.",
+      "takeaway": "프론티어 AI 모델의 상용화 과정에서 일반 공개에 앞서 전략적 파트너사에 선별적으로 고급 모델을 제공하는 이원화 전략이 나타나고 있습니다.",
+      "source_name": "AFP.com",
+      "source_url": "https://www.afp.com/de/node/3859103",
+      "is_followup": false
+    },
+    {
+      "id": "ANTHROPIC-DATA-LEAK-SIFT-2027",
+      "title": "Anthropic, 제3자 플랫폼 Sift로의 사용자 데이터 무단 전송으로 인한 프라이버시 침해 인정",
+      "original_title": "Anthropic says it ‘unintentionally’ and sent chat and location data to a third party",
+      "date": "2027-01-01",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "안전성",
+      "summary": "Anthropic은 부정 행위 방지 플랫폼인 Sift에 사용자 채팅 제목, 프로젝트 및 아티팩트 제목, 위치 데이터를 의도치 않게 전송했다고 공식 인정했습니다. 해당 데이터 전송은 2024년 6월부터 2026년 12월까지 웹 및 데스크톱 앱 사용자 전 계획에 걸쳐 발생했으며, 모바일 앱의 경우 2025년 9월부터 2026년 7월까지 위치 정보가 공유되었습니다. 특히 채팅 제목의 경우 Claude가 자동 생성한 요약뿐만 아니라 사용자의 프롬프트를 그대로 인용한 경우가 포함되어 개인정보 유출 가능성이 확인되었습니다. 현재 Anthropic은 Sift와 협력하여 해당 정보를 삭제하는 작업을 진행 중입니다.",
+      "takeaway": "부정 행위 방지 시스템 도입 과정에서 발생한 데이터 오전송으로 인해 장기간에 걸쳐 광범위한 사용자 프라이버시 침해 사고가 발생했습니다.",
+      "source_name": "The Verge",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "is_followup": false
+    },
+    {
+      "id": "ANTHROPIC-CLAUDE-SOCIALAPI-PLUGIN-2027",
+      "title": "Anthropic, Claude 마켓플레이스에 SocialAPI 플러그인 공개",
+      "original_title": "",
+      "date": "2027-01-01",
+      "lab": "Anthropic",
+      "source_type": "공식",
+      "topic": "에이전트",
+      "summary": "Anthropic이 Claude 마켓플레이스를 통해 소셜 미디어 관리 자동화를 지원하는 SocialAPI 플러그인을 공개했습니다. 해당 플러그인은 api.social-api.ai와 연동되는 1개의 커넥터와 10개의 스킬로 구성되어 있습니다. 주요 기능으로는 브랜드 보이스 프로필 구축, 인스타그램 및 페이스북 댓글 자동화, 게시물 오류 진단, 인박스 분류, 성과 보고서 작성 및 일정 예약 등이 포함됩니다.",
+      "takeaway": "Claude 마켓플레이스가 외부 API 커넥터와 특화 스킬을 결합해 기업의 실무 워크플로우를 직접 자동화하는 에이전트 생태계로 확장되고 있습니다.",
+      "source_name": "claude.com",
+      "source_url": "https://claude.com/marketplace/plugins/socialapi",
+      "is_followup": false
+    },
+    {
+      "id": "ANTHROPIC-CLAUDE-DATA-SHARING-APOLOGY-2027",
+      "title": "Anthropic, Claude 채팅 및 위치 데이터 공유에 대해 사과",
+      "original_title": "Anthropic Apologizes for Sharing Claude Chat and Location Data",
+      "date": "2027-01-01",
+      "lab": "Anthropic",
+      "source_type": "뉴스",
+      "topic": "AI 윤리",
+      "summary": "Anthropic이 Claude의 채팅 내역 및 위치 데이터를 공유한 사안에 대해 공식 사과했다고 Bloomberg가 보도했습니다. 이번 사안은 AI 서비스 운영 과정에서 사용자 대화 기록과 위치 정보가 외부로 공유된 개인정보 관련 이슈입니다. 구체적인 유출 경위와 영향받은 사용자 규모 등 세부 사항은 추가 확인이 필요합니다.",
+      "takeaway": "프론티어 AI 서비스의 사용자 데이터 및 위치 정보 처리에 대한 투명성과 보안 거버넌스 강화 요구가 커지고 있습니다.",
+      "source_name": "Bloomberg",
+      "source_url": "https://www.bloomberg.com/news/articles/2027-01-01/anthropic-apologizes-for-sharing-claude-chat-and-location-data",
+      "is_followup": false
+    },
+    {
       "id": "SPACEXSI-ANTHROPIC-GROK-TRAIN-2026",
       "title": "SpaceX, Grok 학습에 Anthropic AI 비밀리에 활용 의혹 제기",
       "original_title": "SpaceX covertly used Anthropic AI to train Grok, New York Times reports",
